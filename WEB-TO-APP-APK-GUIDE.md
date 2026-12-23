@@ -1,6 +1,16 @@
-# Build the Yasin Islamic Search APK with WebToApp
+# Build the Yasin Islamic Search APK
 
-Short, accurate, step-by-step guide to build an Android APK for **Yasin Islamic Search** using **[shiaho777/web-to-app](https://github.com/shiaho777/web-to-app)** — with the **WhatsApp Copy userscript (v3.2.0)** and ready-to-share messages for **WhatsApp & Facebook**.
+> **Recommended — Clean Native APK (GitHub Actions, Zero White Bar!):**
+> This repo now builds a **tiny, signed, full-screen native Android APK** automatically on GitHub Actions — **no PC specs needed, no ugly white top bar / close button, proper Android safe areas, and built-in Fatwa WhatsApp Copy userscript v3.2.0** (with native Android clipboard & persistent link toggle across all 76 fatwa sites).
+> - Download the latest APK from **[GitHub Releases](https://github.com/yasinULLAH/yasin-search/releases/latest)**.
+> - Rebuild anytime via GitHub → **Actions** → **Build Android APK & Release** → **Run workflow**.
+> - *(Optional for seamless future updates over older APKs: add repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.)*
+
+---
+
+## Alternative: Manual Build with WebToApp
+
+Short, accurate, step-by-step guide if you still want to build using **[shiaho777/web-to-app](https://github.com/shiaho777/web-to-app)** — with the **WhatsApp Copy userscript (v3.2.0)** and ready-to-share messages for **WhatsApp & Facebook**.
 
 ---
 

@@ -28,7 +28,7 @@ jobs:
           cp icon-192.png android/app/src/main/assets/icon-192.png
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
