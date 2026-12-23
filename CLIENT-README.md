@@ -198,6 +198,19 @@
   - View Prompt (پرامپٹ دیکھیں)
 - **Prompt Preview Box**: پرامپٹ کا متن۔
 
+#### 8.6.1 جواب کا معیار (Link + Format Contract)
+
+ہر لانچ میں دو سخت ہدایات شامل ہوتی ہیں:
+
+- **Link Contract**: ہر حوالہ لازماً clickable Markdown لنک کی صورت میں ہوگا —
+  `[ادارہ — فتویٰ کا عنوان (Fatwa No. 12345)](https://direct-fatwa-page-url)`۔
+  صرف نام یا صرف فتویٰ نمبر لکھنا منع ہے؛ جس حوالے کا working direct link نہ ہو وہ جواب سے حذف ہو جائے گا۔
+  تصدیق نہ ہو سکنے والے حوالے آخر میں ایک بار `⚠ unverified / غیر مُتحقَّق` کے طور پر الگ لکھے جائیں گے۔
+- **Answer Structure**: طے شدہ ترتیب — خلاصہ (verdict پہلے، bold) → تفصیلِ حکم → شرائط و استثنائیں → دلائل (اگر style میں ہوں) → مصادر و روابط → نوٹ۔
+- **Language**:
+  - **Auto** پر اردو سوال → اردو headings، عربی سوال → عربی headings، انگریزی سوال → انگریزی headings۔
+  - **Both Urdu & English** پر دونوں زبانیں۔
+
 Google AI Mode دبانے پر ایک موڈل کھلتا ہے جس میں دو آپشنز ہیں:
 - **Option 1**: Google AI Mode میں پرامپٹ URL کے ساتھ کھولیں (Google کا consent screen آ سکتا ہے — نیچے اسکرول کریں اور "Yes, continue" ٹیپ کریں)۔
 - **Option 2**: پرامپٹ خودکار copy ہو جاتا ہے اور Gemini full-screen کھلتا ہے — Ctrl+V سے paste کریں اور Enter دبائیں (کوئی consent warning نہیں)۔

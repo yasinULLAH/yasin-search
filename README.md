@@ -25,7 +25,7 @@ Open the web link in Chrome/Edge (HTTPS) and tap **Install App** for the PWA —
 
 - **Multi-site Google Search** — search up to 70 verified Sunni sources in batched `site:` queries (32-word Google limit guard with configurable batch size).
 - **Sect / Madhab / Source Scoping** — quick packs (Classic 17, All Sunni, Deobandi, Barelvi, Salafi, etc.) plus a searchable Sources Directory and custom sites/presets.
-- **AI Summary Launcher** — builds a strict, sect-scoped research prompt with selected source URLs, then launches **Google AI Mode**, **Perplexity**, or **ChatGPT**, or copies the prompt for Gemini paste mode.
+- **AI Summary Launcher** — builds a strict, sect-scoped research prompt with selected source URLs plus a non-negotiable link + formatting contract (every citation must be a clickable direct fatwa URL, fixed bilingual answer skeleton), then launches **Google AI Mode**, **Perplexity**, or **ChatGPT**, or copies the prompt for Gemini paste mode.
 - **Normal Google Search** — unrestricted Google search in one click.
 - **Hubs & Guide** — IslamQA.org and Darulifta.info sub-hub browsers plus corpus statistics.
 - **History & Bookmarks** — grouped, deduplicated recent searches with per-action re-run, saved queries, presets, and JSON backup/restore.

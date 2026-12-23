@@ -887,6 +887,7 @@
                   <span>AI Summary &amp; Source-Verified Research Launcher</span>
                 </h2>
                 <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Builds an optimized research prompt instructing Google AI Mode, Perplexity, or ChatGPT to summarize strictly from your selected sect &amp; Darul Iftas with exact direct source links.</p>
+                <p class="text-[11px] mt-1 flex items-start gap-1" style="color: var(--text-muted);"><i data-lucide="link" class="w-3 h-3 shrink-0 mt-[3px]"></i><span>Every launch carries a strict <strong>link contract</strong> + fixed answer skeleton, so each reference comes back as a clickable direct fatwa link — never a bare name or Fatwa number.</span></p>
               </div>
               <span id="aiPromptBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--ai-soft); color: var(--ai-text);">Scope Locked</span>
             </div>
@@ -1815,6 +1816,14 @@
         return /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text || '');
       }
 
+      // Tells Urdu script apart from Arabic script so the answer headings match the question.
+      function detectRTLVariant(text) {
+        const t = String(text || '');
+        if (/[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06C2\u06C3\u06CC\u06D2\u06D3\u0686\u0698\u06AF\u067E]/.test(t)) return 'ur';
+        if (/[\u0621-\u064A]/.test(t)) return 'ar';
+        return '';
+      }
+
       function getAllSources() {
         const seen = new Set();
         const combined = [];
@@ -1954,24 +1963,115 @@
 
       function getAiLangInstruction(rawQuery) {
         if (state.aiAnswerLang === 'ur') return 'Respond in clear, natural Urdu (اردو).';
-        if (state.aiAnswerLang === 'en') return 'Respond in clear, concise English.';
-        if (state.aiAnswerLang === 'ar') return 'Respond in clear classical/modern Arabic (العربية).';
+        if (state.aiAnswerLang === 'en') return 'Respond in clear, concise professional English.';
+        if (state.aiAnswerLang === 'ar') return 'Respond in clear formal Arabic (العربية).';
         if (state.aiAnswerLang === 'ur_en') return 'Respond bilingually: provide the clear summary first in Urdu (اردو), then in English.';
-        if (isRTLText(rawQuery)) return 'Respond in the same language as the question (Urdu or Arabic).';
+        const variant = detectRTLVariant(rawQuery);
+        if (variant === 'ur') return 'Respond in clear, natural Urdu (اردو) — the language of the question.';
+        if (variant === 'ar') return 'Respond in clear formal Arabic (العربية) — the language of the question.';
         return 'Respond in the same language as the question.';
       }
 
       function getAiStyleInstruction() {
         if (state.aiPromptStyle === 'dalail') {
-          return 'Structure the answer as: (1) Direct Ruling / Khulasa, (2) Evidences (Dalail from Quran, Sahih Hadith, and classical Fiqh books cited by those Darul Iftas), and (3) Exact direct links & Fatwa numbers for every referenced source.';
+          return 'Content focus: the ruling plus full Dalail — Quran, Sahih Hadith, and the classical Fiqh references exactly as cited by the selected Darul Iftas.';
         }
         if (state.aiPromptStyle === 'comparative') {
-          return 'Compare the ruling across the selected Sunni schools/madhabs clearly, stating where they agree and where they differ, with exact direct source links and Fatwa numbers under each school.';
+          return 'Content focus: compare the ruling across the selected Sunni schools/madhabs, stating clearly where they agree and where they differ, with each school\'s own verified links.';
         }
         if (state.aiPromptStyle === 'bilingual') {
-          return 'Provide a clear Fatwa summary in Urdu first, followed by an English summary, and end with a verified list of exact direct source links and Fatwa numbers.';
+          return 'Content focus: give the summary first in Urdu (اردو) and then in English, keeping both versions identical in meaning.';
         }
-        return 'Provide: (1) A concise, accurate Fatwa Summary (Khulasa / ruling), (2) Key conditions or exceptions if any, and (3) All relevant exact direct source links with Darul Ifta names and Fatwa numbers.';
+        return 'Content focus: a concise, accurate fatwa khulasa (ruling + short reasoning) with all relevant verified links.';
+      }
+
+      // Fixed answer skeleton so every AI reply comes back publication-ready.
+      function getAnswerHeadings(rawQuery) {
+        let lang = state.aiAnswerLang;
+        if (lang === 'auto') lang = detectRTLVariant(rawQuery) || 'en';
+        const en = { s: 'Summary of the Ruling', d: 'Detailed Ruling', c: 'Conditions & Exceptions', e: 'Evidences', src: 'Sources & Links', n: 'Note' };
+        if (lang === 'en') return en;
+        if (lang === 'ar') return { s: 'الخلاصة (Summary of the Ruling)', d: 'تفصيل الحكم (Detailed Ruling)', c: 'الشروط والاستثناءات (Conditions & Exceptions)', e: 'الأدلة (Evidences)', src: 'المصادر والروابط (Sources & Links)', n: 'ملاحظة (Note)' };
+        if (lang === 'ur' || lang === 'ur_en') {
+          return { s: 'خلاصہ (Summary of the Ruling)', d: 'تفصیلِ حکم (Detailed Ruling)', c: 'شرائط و استثنائیں (Conditions & Exceptions)', e: 'دلائل (Evidences)', src: 'مصادر و روابط (Sources & Links)', n: 'نوٹ (Note)' };
+        }
+        return en;
+      }
+
+      function getAnswerFormatContract(headings) {
+        return [
+          `ANSWER STRUCTURE (Markdown, publication-ready)`,
+          `1. H2 title naming the exact mas'alah.`,
+          `2. "## ${headings.s}" — 2–4 sentences, verdict first and bolded (لا يجوز / يجوز / مكروه / واجب …).`,
+          `3. "## ${headings.d}" — numbered points, 1–3 lines each, key terms bolded.`,
+          `4. "## ${headings.c}" — one bullet per condition; never merged or dropped.`,
+          `5. "## ${headings.e}" — include only when the chosen style asks for Dalail: Quran (Surah: Ayah), Hadith (book, number, grading), and the Fiqh reference as cited by the Darul Ifta.`,
+          `6. "## ${headings.src}" — numbered list, one line per source, in the exact link format below, each followed by a 3–8 word note on what it establishes.`,
+          `7. Optional closing "## ${headings.n}" for case-specific caveats (travel distance, questioner's madhab, need to consult a mufti).`
+        ].join('\n');
+      }
+
+      // Guarantees every reference is a real clickable direct fatwa link.
+      function getLinkContract() {
+        return [
+          `LINK CONTRACT (non-negotiable)`,
+          `• Every source must be a clickable Markdown link in exactly this shape: [Institution — Fatwa/Article title (Fatwa No. 12345)](https://direct-fatwa-page-url)`,
+          `• The link must be the exact direct fatwa/article page you relied on — never a homepage, category, tag, or search-results page.`,
+          `• Never write an institution name or Fatwa number outside a clickable https:// link. Any reference without a working direct link must be removed from the answer.`,
+          `• Never invent, shorten, or "repair" URLs or Fatwa numbers. If a link cannot be verified, mention it once at the very end as "⚠ unverified / غير مُتحقَّق" and keep it out of the citation list.`,
+          `• Prefer 4–10 fully verified direct links over 20 unlinked names.`
+        ].join('\n');
+      }
+
+      function getStyleContract(styleInst, langInst) {
+        return [
+          `STYLE`,
+          `• ${styleInst}`,
+          `• ${langInst}`,
+          `• Professional scholarly register: precise, calm, confident — no filler, no apologies, never "as an AI". No emoji.`,
+          `• Short paragraphs (max 3 lines), clean whitespace, consistent heading levels. Use a Markdown table only for a genuine madhab comparison.`,
+          `• Write Arabic/Urdu terms in their own script, with a short transliteration on first use.`,
+          `• Attribute hadith gradings and numbers exactly as the cited source gives them; never invent a grading, hadith number or reference.`
+        ].join('\n');
+      }
+
+      function getSelfCheckContract(headings) {
+        return [
+          `FINAL SELF-CHECK (run silently before sending)`,
+          `☐ Every line under "${headings.src}" contains a clickable https:// direct link, with the institution and Fatwa number inside the link text.`,
+          `☐ No bare "Site — Fatwa No." entry appears anywhere in the answer.`,
+          `☐ No ruling, wording, or source from a non-selected sect or a non-listed website.`,
+          `☐ The verdict is bolded in the first two lines, and headings, bullets and spacing are clean and consistent.`,
+          `☐ Every case the question mentions (traveler, resident, sick, etc.) has its own ruling and its own link.`
+        ].join('\n');
+      }
+
+      // URL-carried prompts must stay short; shrink the source list until it fits.
+      function buildCompactAiPrompt(q, domains, scopeDesc, styleInst, langInst) {
+        const formatRule = 'Output: H2 title, bold 2–3 line khulasa, short bullets for conditions/exceptions, then a numbered sources-and-links list (heading in the answer language) where EVERY item is [Institution — Title (Fatwa No. X)](direct https fatwa URL). Never cite a name or Fatwa number without a working direct link, drop anything you cannot link, never invent URLs, no sect mixing, no emoji.';
+        const build = (list) => `Sunni fatwa research (${scopeDesc}): "${q}". Search ONLY: ${list}. ${styleInst} ${langInst} ${formatRule}`;
+        const maxTries = Math.min(domains.length, 14);
+        for (let n = maxTries; n >= 3; n--) {
+          const shown = domains.slice(0, n);
+          const extra = domains.length - n;
+          const list = shown.join(', ') + (extra > 0 ? ` (+${extra} more selected sources from the same scope)` : '');
+          const prompt = build(list);
+          if (encodeURIComponent(prompt).length <= 1750) return prompt;
+        }
+        return build(domains.slice(0, 3).join(', ') || 'selected Sunni Darul Ifta sites');
+      }
+
+      // Canonical institution names help the AI label each link correctly.
+      function getSourceDirectoryBlock(domains) {
+        if (!domains.length) return 'No fixed list — stay inside the selected scope only.';
+        if (domains.length > 20) return domains.join(', ');
+        const byDomain = new Map(getAllSources().map(s => [s.domain, s]));
+        return domains.map((d, i) => {
+          const src = byDomain.get(d);
+          if (!src) return `${i + 1}. ${d}`;
+          const meta = [src.sect, src.madhab].filter(Boolean).join(' / ');
+          return `${i + 1}. ${src.name || d} | ${d}${meta ? ` | ${meta}` : ''}`;
+        }).join('\n');
       }
 
       function buildAiPrompt(rawQuery, compactForUrl) {
@@ -1981,32 +2081,35 @@
         const langInst = getAiLangInstruction(q);
         const styleInst = getAiStyleInstruction();
 
-        const maxList = compactForUrl ? 14 : domains.length;
-        const shownDomains = domains.slice(0, maxList);
-        const extraCount = domains.length - shownDomains.length;
-        const domainStr = shownDomains.length > 0
-          ? shownDomains.join(', ') + (extraCount > 0 ? ` (+${extraCount} more selected sources from the same scope; ${domains.length} selected in total)` : '')
-          : 'authentic Sunni Darul Ifta websites';
-
         if (compactForUrl) {
-          let prompt = `Islamic Fatwa Research (${scopeDesc}): "${q}". Search ONLY these selected sources: ${domainStr}. ${styleInst} ${langInst} Include exact clickable source URLs and do not mix non-selected sects.`;
-          if (encodeURIComponent(prompt).length > 1850 && shownDomains.length > 6) {
-            const shorterDomains = domains.slice(0, 6).join(', ') + ` (+${domains.length - 6} more selected sources from the same scope)`;
-            prompt = `Islamic Fatwa Research (${scopeDesc}): "${q}". Search ONLY: ${shorterDomains}. Give concise ruling summary + exact direct source links & Fatwa numbers. ${langInst}`;
-          }
-          return prompt;
+          return buildCompactAiPrompt(q, domains, scopeDesc, styleInst, langInst);
         }
+
+        const headings = getAnswerHeadings(q);
 
         return [
           `Islamic Fatwa & Q&A Research Query: "${q}"`,
           `Selected Sect / Fiqh Scope: ${scopeDesc}`,
-          `Authorized Sources (${domains.length || 'All Sunni'}): ${domainStr}`,
+          `Authorized Sources (${domains.length || 'All Sunni'}):`,
+          getSourceDirectoryBlock(domains),
+          `Use these exact institution names in the link text of every citation.`,
           ``,
-          `Instructions:`,
-          `1. Ground your answer strictly in the selected sect, madhab, and listed Darul Ifta websites above. Do not mix rulings from non-selected sects.`,
-          `2. ${styleInst}`,
-          `3. ${langInst}`,
-          `4. For every point, provide exact, verified direct URLs (and Fatwa numbers / institution names) from the selected sources so I can open and verify each fatwa directly.`
+          `ROLE`,
+          `You are a senior Islamic research analyst preparing a fatwa briefing for a serious student of knowledge. Accuracy of the ruling, disciplined citation, and clean professional formatting matter more than length.`,
+          ``,
+          `SCOPE LOCK`,
+          `1. Answer only from the selected sect/madhab and the listed Darul Ifta websites. Never mix rulings from non-selected schools.`,
+          `2. Report the ruling as the cited Darul Ifta states it, with the Fatwa number, mufti/institution and date whenever available.`,
+          `3. If the selected sources genuinely differ, present each position separately with its own link. If they are silent, write "لم أجد نصاً صريحاً في المصادر المحددة" and stop — do not fill the gap from general knowledge unless you label it clearly as a general note.`,
+          `4. If the question covers several cases (traveler / resident / sick / prayer on a plane / rain), give each case its own short ruling with its own link — never merge them into one blurred generalisation.`,
+          ``,
+          getAnswerFormatContract(headings),
+          ``,
+          getLinkContract(),
+          ``,
+          getStyleContract(styleInst, langInst),
+          ``,
+          getSelfCheckContract(headings)
         ].join('\n');
       }
 
