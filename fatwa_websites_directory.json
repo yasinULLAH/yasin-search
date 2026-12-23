@@ -1,0 +1,4906 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T09:12:59.524905+00:00",
+  "source_repo_stats_updated_at": "2026-12-21T07:36:55.407871+00:00",
+  "scope_policy": "Sunni sources only (Deobandi, Barelvi / Ahle Sunnat, Salafi / Ahl-e-Hadees, Hanafi, Shafi'i, Maliki, Hanbali, Multi-Madhab). Non-Sunni sources are permanently excluded.",
+  "summary": {
+    "total_corpus_datasets": 41,
+    "completed_corpus_datasets": 41,
+    "shared_hub_orchestrator_folders": 1,
+    "total_corpus_records": 887874,
+    "total_dataset_bytes": 6460885583,
+    "total_dataset_human": "6.02 GB",
+    "unique_domains_in_corpus_and_hubs": 58,
+    "islamqa_org_sub_institutions": 47,
+    "darulifta_info_institutions": 14,
+    "deferred_islamqa_info_language_mirrors": 11,
+    "deferred_islamqa_info_estimated_urls": 24782,
+    "additional_candidate_and_watchlist_sites": 20,
+    "by_sect_and_fiqh": [
+      {
+        "sect": "Deobandi",
+        "fiqh": "Hanafi",
+        "folders": 23,
+        "completed_folders": 23,
+        "completed_records": 519269,
+        "remaining_records": 0,
+        "dataset_bytes": 3665833721
+      },
+      {
+        "sect": "Salafi / Ahl-e-Hadees",
+        "fiqh": "none",
+        "folders": 10,
+        "completed_folders": 10,
+        "completed_records": 138229,
+        "remaining_records": 0,
+        "dataset_bytes": 1294048707
+      },
+      {
+        "sect": "Sunni (Multi-Madhab)",
+        "fiqh": "Multi",
+        "folders": 1,
+        "completed_folders": 1,
+        "completed_records": 97641,
+        "remaining_records": 0,
+        "dataset_bytes": 522179170
+      },
+      {
+        "sect": "Sunni (Multi-Madhab)",
+        "fiqh": "Multi-Madhab",
+        "folders": 2,
+        "completed_folders": 2,
+        "completed_records": 96520,
+        "remaining_records": 0,
+        "dataset_bytes": 676678639
+      },
+      {
+        "sect": "Sunni (Multi-Scholar)",
+        "fiqh": "Multi",
+        "folders": 1,
+        "completed_folders": 1,
+        "completed_records": 17076,
+        "remaining_records": 0,
+        "dataset_bytes": 116375263
+      },
+      {
+        "sect": "Barelvi (Ahle Sunnat)",
+        "fiqh": "Hanafi",
+        "folders": 2,
+        "completed_folders": 2,
+        "completed_records": 16730,
+        "remaining_records": 0,
+        "dataset_bytes": 172949722
+      },
+      {
+        "sect": "Sunni (Multi-Madhab)",
+        "fiqh": "Hanafi / Shafi'i / Maliki",
+        "folders": 1,
+        "completed_folders": 1,
+        "completed_records": 1939,
+        "remaining_records": 0,
+        "dataset_bytes": 11049816
+      },
+      {
+        "sect": "Sunni (Hanafi)",
+        "fiqh": "Hanafi",
+        "folders": 1,
+        "completed_folders": 1,
+        "completed_records": 470,
+        "remaining_records": 0,
+        "dataset_bytes": 1770545
+      }
+    ],
+    "by_language": {
+      "ur": 516161,
+      "en": 215876,
+      "ar": 138528,
+      "fr": 7867,
+      "id": 5974,
+      "tr": 3439,
+      "hi": 29
+    },
+    "by_format": {
+      "text_qa": 662759,
+      "pdf": 223946,
+      "image_answer": 356,
+      "full_book": 813
+    }
+  },
+  "corpus_sources": [
+    {
+      "folder": "jamia_uloom_islamia_banuri_town_karachi",
+      "institution": "Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town",
+      "domain": "banuri.edu.pk",
+      "website": "https://www.banuri.edu.pk/",
+      "location": "Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 68830
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T05:52:36.402705+00:00",
+      "completed_records": 68830,
+      "remaining_records": 0,
+      "failed_count": 112,
+      "discovered_count": 68942,
+      "format_counts": {
+        "text_qa": 68830,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 523333371,
+      "dataset_total_human": "499.09 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Standard",
+      "notes": "Edge-cached at Cloudflare (x-page-cache: HIT)."
+    },
+    {
+      "folder": "darulifta_ahlesunnat_dawateislami_fatwaqa",
+      "institution": "Darul Ifta Ahlesunnat (Dawat-e-Islami)",
+      "domain": "fatwaqa.com",
+      "website": "https://www.fatwaqa.com/",
+      "location": "Karachi, Pakistan (HQ)",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Barelvi (Ahle Sunnat)",
+      "corpus_sect_label": "Barelvi (Ahle Sunnat)",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "language_counts": {
+        "ur": 13722,
+        "en": 592
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T06:56:05.101484+00:00",
+      "completed_records": 14314,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 14314,
+      "format_counts": {
+        "text_qa": 14314,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 158117869,
+      "dataset_total_human": "150.79 MB",
+      "exclude_from_totals": false,
+      "alternate_platform": "daruliftaahlesunnat.net",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Standard",
+      "notes": "Dynamic Laravel origin behind Cloudflare."
+    },
+    {
+      "folder": "darulifta_al_ikhlas_karachi",
+      "institution": "Darulifta Al-Ikhlas",
+      "domain": "alikhlasonline.com",
+      "website": "https://alikhlasonline.com/",
+      "location": "Gulshan-e-Iqbal, Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "language_counts": {
+        "ur": 13449,
+        "en": 1282
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T05:35:07.745504+00:00",
+      "completed_records": 14731,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 14731,
+      "format_counts": {
+        "text_qa": 14731,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 101619344,
+      "dataset_total_human": "96.91 MB",
+      "exclude_from_totals": false,
+      "darulifta_info_slug": "alikhlas",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Standard",
+      "notes": "Dynamic ASP.NET origin behind Cloudflare."
+    },
+    {
+      "folder": "darul_uloom_deoband",
+      "institution": "Darul Uloom Deoband — Darul Ifta",
+      "domain": "darulifta-deoband.com",
+      "website": "https://darulifta-deoband.com/",
+      "location": "Deoband, UP, India",
+      "country_region": "India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "browser_authenticated_plus_offline",
+      "languages": [
+        "ur",
+        "en",
+        "hi"
+      ],
+      "language_counts": {
+        "en": 13530,
+        "ur": 56723,
+        "hi": 29
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-17T10:13:36.870292+00:00",
+      "completed_records": 70282,
+      "remaining_records": 0,
+      "failed_count": 141,
+      "discovered_count": 45029,
+      "format_counts": {
+        "text_qa": 70282,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 297808909,
+      "dataset_total_human": "284.01 MB",
+      "exclude_from_totals": false,
+      "darulifta_info_slug": "deoband",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Cloudflare managed challenge (403 Cf-Mitigated)",
+      "notes": "Completed 2026-12-17: 70,282 records (34,716 live-scraped via browser-authenticated deoband_fast.py + 3-PC browser collector shards + 35,566 unique legacy oldData rows; 45,028/45,029 discovered URLs covered)."
+    },
+    {
+      "folder": "jamia_binoria_aalamia_onlinefatawa",
+      "institution": "Darul Ifta Jamia Binoria Aalamia",
+      "domain": "onlinefatawa.com",
+      "website": "https://www.onlinefatawa.com/",
+      "location": "Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "language_counts": {
+        "ur": 16935
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T10:30:34.290154+00:00",
+      "completed_records": 16935,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 16935,
+      "format_counts": {
+        "text_qa": 14847,
+        "pdf": 2088,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 109545782,
+      "dataset_total_human": "104.47 MB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "onlinefatawa",
+      "mirror_url": "https://darulifta.info/d/onlinefatawa",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference (via darulifta.info)",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Origin server HTTP 503; scraped via darulifta.info mirror (dar_slugs=['onlinefatawa'])."
+    },
+    {
+      "folder": "jamia_darul_uloom_karachi",
+      "institution": "Darul Ifta Jamia Darul Uloom Karachi",
+      "domain": "darululoomkarachi.edu.pk",
+      "website": "https://darululoomkarachi.edu.pk/",
+      "location": "Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 1035
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T08:20:06.379680+00:00",
+      "completed_records": 1035,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 1035,
+      "format_counts": {
+        "text_qa": 1,
+        "pdf": 1034,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 1456484,
+      "dataset_total_human": "1.39 MB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "darululoomkarachi",
+      "mirror_url": "https://darulifta.info/d/darululoomkarachi",
+      "alternate_portal": "onlinedarulifta.com",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference (via darulifta.info)",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Official portal is form-only; 1,035 fatwas scraped via darulifta.info mirror (dar_slugs=['darululoomkarachi'])."
+    },
+    {
+      "folder": "jamia_ashrafia_lahore",
+      "institution": "Darul Ifta Jamia Ashrafia Lahore",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/d/ashrafia",
+      "location": "Lahore, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 983
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T08:09:16.656116+00:00",
+      "completed_records": 983,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 983,
+      "format_counts": {
+        "text_qa": 976,
+        "pdf": 7,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 4899448,
+      "dataset_total_human": "4.67 MB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "ashrafia",
+      "mirror_url": "https://darulifta.info/d/ashrafia",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Scraped via darulifta.info (dar_slugs=['ashrafia'])."
+    },
+    {
+      "folder": "darul_uloom_waqf_deoband",
+      "institution": "Darul Ifta Darul Uloom Waqf Deoband",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/d/deobandw",
+      "location": "Deoband, UP, India",
+      "country_region": "India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 825
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:56:34.778530+00:00",
+      "completed_records": 825,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 825,
+      "format_counts": {
+        "text_qa": 825,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 3654984,
+      "dataset_total_human": "3.49 MB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "deobandw",
+      "mirror_url": "https://darulifta.info/d/deobandw",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Scraped via darulifta.info (dar_slugs=['deobandw'])."
+    },
+    {
+      "folder": "darul_ifta_sadiqabad",
+      "institution": "Darul Ifta Sadiqabad",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/d/daruliftasadiqabad",
+      "location": "Sadiqabad, Punjab, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 91
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:48:09.259761+00:00",
+      "completed_records": 91,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 91,
+      "format_counts": {
+        "text_qa": 0,
+        "pdf": 91,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 121044,
+      "dataset_total_human": "118.21 KB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "daruliftasadiqabad",
+      "mirror_url": "https://darulifta.info/d/daruliftasadiqabad",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Scraped via darulifta.info (dar_slugs=['daruliftasadiqabad'])."
+    },
+    {
+      "folder": "jamia_khairul_madaris_multan",
+      "institution": "Darul Ifta Jamia Khair-ul-Madaris",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/d/khairulmadaris",
+      "location": "Multan, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 56
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:46:27.330921+00:00",
+      "completed_records": 56,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 56,
+      "format_counts": {
+        "text_qa": 0,
+        "pdf": 56,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 76987,
+      "dataset_total_human": "75.18 KB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "khairulmadaris",
+      "mirror_url": "https://darulifta.info/d/khairulmadaris",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Scraped via darulifta.info (dar_slugs=['khairulmadaris'])."
+    },
+    {
+      "folder": "jamia_ashraful_madaris_karachi",
+      "institution": "Darul Ifta Jamia Ashraful Madaris",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/d/ashrafulmadaris",
+      "location": "Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 32
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:46:00.982951+00:00",
+      "completed_records": 32,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 32,
+      "format_counts": {
+        "text_qa": 0,
+        "pdf": 32,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 43513,
+      "dataset_total_human": "42.49 KB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "ashrafulmadaris",
+      "mirror_url": "https://darulifta.info/d/ashrafulmadaris",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Scraped via darulifta.info (dar_slugs=['ashrafulmadaris'])."
+    },
+    {
+      "folder": "jamia_darul_uloom_yaseenul_quran_karachi",
+      "institution": "Darul Ifta Jamia Darul Uloom Yaseenul Quran",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/d/yaseenulquran",
+      "location": "Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 28
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:45:44.953602+00:00",
+      "completed_records": 28,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 28,
+      "format_counts": {
+        "text_qa": 0,
+        "pdf": 28,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 38681,
+      "dataset_total_human": "37.77 KB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "yaseenulquran",
+      "mirror_url": "https://darulifta.info/d/yaseenulquran",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Scraped via darulifta.info (dar_slugs=['yaseenulquran'])."
+    },
+    {
+      "folder": "darul_uloom_haqqania_akora_khattak",
+      "institution": "Darul Ifta Darul Uloom Haqqania",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/d/haqqania",
+      "location": "Akora Khattak, KP, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "hub_mirror",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 6
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:45:28.942581+00:00",
+      "completed_records": 6,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 6,
+      "format_counts": {
+        "text_qa": 0,
+        "pdf": 6,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 7651,
+      "dataset_total_human": "7.47 KB",
+      "exclude_from_totals": false,
+      "hosted_on": "darulifta.info",
+      "mirror_slug": "haqqania",
+      "mirror_url": "https://darulifta.info/d/haqqania",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Scraped via darulifta.info (dar_slugs=['haqqania'])."
+    },
+    {
+      "folder": "darulifta_info_multi_darulifta",
+      "institution": "Darulifta.info Multi-Institution Hub (Shared Scraper for 9 Missing Darul Iftas)",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/",
+      "location": "Multi-institution (Pakistan & India)",
+      "country_region": "Pakistan / India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "aggregator_hub_shared_orchestrator",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 19991
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T10:30:34.398956+00:00",
+      "completed_records": 19991,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 19991,
+      "format_counts": {
+        "text_qa": 16649,
+        "pdf": 3342,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 59912269,
+      "dataset_total_human": "57.14 MB",
+      "exclude_from_totals": true,
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "Shared scraper orchestrator that exports each of the 9 missing institutions into its own folder (skipping the 5 already-completed origins)."
+    },
+    {
+      "folder": "jamia_farooqia_karachi",
+      "institution": "Darul Ifta Jamia Farooqia",
+      "domain": "farooqia.com",
+      "website": "https://farooqia.com/",
+      "location": "Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 3861
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:22:33.639267+00:00",
+      "completed_records": 3861,
+      "remaining_records": 0,
+      "failed_count": 3,
+      "discovered_count": 3864,
+      "format_counts": {
+        "text_qa": 3861,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 26864366,
+      "dataset_total_human": "25.62 MB",
+      "exclude_from_totals": false,
+      "darulifta_info_slug": "farooqia",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "notes": "robots.txt Content-Signal: search=yes,ai-train=no,use=reference."
+    },
+    {
+      "folder": "jamia_usmania_peshawar",
+      "institution": "Darul Ifta Jamia Usmania",
+      "domain": "usmaniapsh.com",
+      "website": "https://usmaniapsh.com/",
+      "location": "Peshawar, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 7613
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:37:20.633468+00:00",
+      "completed_records": 7613,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 7613,
+      "format_counts": {
+        "text_qa": 7613,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 56273556,
+      "dataset_total_human": "53.67 MB",
+      "exclude_from_totals": false,
+      "darulifta_info_slug": "usmaniapsh",
+      "robots_policy": "Standard",
+      "notes": "XML sitemap-driven Urdu archive."
+    },
+    {
+      "folder": "almuftionline_jamiatur_rasheed_karachi",
+      "institution": "Al Mufti Online — Darul Ifta Jamiatur Rasheed",
+      "domain": "almuftionline.com",
+      "website": "https://almuftionline.com/",
+      "location": "Karachi, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 16294,
+        "en": 135
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T06:44:23.869100+00:00",
+      "completed_records": 16429,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": null,
+      "format_counts": {
+        "text_qa": 16429,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 184854338,
+      "dataset_total_human": "176.29 MB",
+      "exclude_from_totals": false,
+      "darulifta_info_slug": "jamiaturrasheed",
+      "robots_policy": "Standard",
+      "notes": "WordPress Yoast sitemap across 17 post sitemaps."
+    },
+    {
+      "folder": "askmahad_mahad_ul_faqeer_jhang",
+      "institution": "Ask Mahad — Mahad-ul-Faqeer Al-Islami",
+      "domain": "askmahad.org",
+      "website": "https://www.askmahad.org/",
+      "location": "Jhang, Pakistan",
+      "country_region": "Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "language_counts": {
+        "ur": 2684,
+        "en": 345
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:26:35.210739+00:00",
+      "completed_records": 3029,
+      "remaining_records": 0,
+      "failed_count": 427,
+      "discovered_count": 3456,
+      "format_counts": {
+        "text_qa": 3029,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 15823056,
+      "dataset_total_human": "15.09 MB",
+      "exclude_from_totals": false,
+      "robots_policy": "Standard",
+      "notes": "Sequential qas_id archive (some low IDs empty/deleted)."
+    },
+    {
+      "folder": "al_jamiatul_ashrafia_mubarakpur",
+      "institution": "Darul Ifta Al-Jamiatul Ashrafia",
+      "domain": "aljamiatulashrafia.in",
+      "website": "https://aljamiatulashrafia.in/darul-ifta.php",
+      "location": "Mubarakpur, Azamgarh, UP, India",
+      "country_region": "India",
+      "sect": "Sunni",
+      "sub_sect": "Barelvi (Ahle Sunnat)",
+      "corpus_sect_label": "Barelvi (Ahle Sunnat)",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "language_counts": {
+        "ur": 1208,
+        "en": 1208
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-13T07:45:14.341335+00:00",
+      "completed_records": 2416,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 2416,
+      "format_counts": {
+        "text_qa": 2060,
+        "pdf": 0,
+        "image_answer": 356,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 14831853,
+      "dataset_total_human": "14.14 MB",
+      "exclude_from_totals": false,
+      "robots_policy": "Standard",
+      "notes": "Text questions with scanned JPG answer sheets (answer_image_url)."
+    },
+    {
+      "folder": "islamqa_org_hub",
+      "institution": "IslamQA.org — Multi-Madhab Fatwa Hub",
+      "domain": "islamqa.org",
+      "website": "https://islamqa.org/",
+      "location": "Global aggregator (47 Darul Iftas)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Madhab",
+      "corpus_sect_label": "Sunni (Multi-Madhab)",
+      "fiqh_madhab": "Multi",
+      "corpus_fiqh_label": "Multi",
+      "source_type": "aggregator_hub",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 97641
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T03:48:33.935864+00:00",
+      "completed_records": 97641,
+      "remaining_records": 0,
+      "failed_count": 6,
+      "discovered_count": 97647,
+      "format_counts": {
+        "text_qa": 97641,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 522179170,
+      "dataset_total_human": "497.99 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (WP REST API disabled)",
+      "sub_institutions_count": 47,
+      "madhab_breakdown": {
+        "Hanafi": 90604,
+        "Shafi'i": 6578,
+        "Maliki": 277,
+        "Hanbali": 182
+      },
+      "notes": "COMPLETED 2026-12-14: 97,641/97,647 records (6 blank stubs skipped). Sitemap-driven (20 pages x 5,000), class-first parser with marker fallback. Hanafi 90,609 / Shafi'i 6,578 / Maliki 278 / Hanbali 182. WP REST API disabled (401)."
+    },
+    {
+      "folder": "darul_ifta_birmingham",
+      "institution": "Darul Ifta Birmingham",
+      "domain": "daruliftabirmingham.co.uk",
+      "website": "https://daruliftabirmingham.co.uk/",
+      "location": "Birmingham, United Kingdom",
+      "country_region": "United Kingdom",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 9547
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T07:53:05.035930+00:00",
+      "completed_records": 9547,
+      "remaining_records": 0,
+      "failed_count": 4,
+      "discovered_count": 9551,
+      "format_counts": {
+        "text_qa": 9547,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 68985662,
+      "dataset_total_human": "65.79 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Plain Apache",
+      "robots_policy": "Permissive (126 B)",
+      "notes": "Campaign 2 (Colab-friendly). WordPress core sitemap wp-sitemap-posts-post-1..5.xml = 9,551 fatwas. Markers parser + pre-2020 legacy basmala parser. ~3,400 records are new vs the islamqa.org mirror."
+    },
+    {
+      "folder": "islamqa_info_urdu",
+      "institution": "Islam Q&A — Urdu (islamqa.info)",
+      "domain": "islamqa.info",
+      "website": "https://islamqa.info/ur",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 9069
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T07:07:09.689494+00:00",
+      "completed_records": 9069,
+      "remaining_records": 0,
+      "failed_count": 1,
+      "discovered_count": 9070,
+      "format_counts": {
+        "text_qa": 9069,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 122722762,
+      "dataset_total_human": "117.04 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamqa.info",
+      "language_code": "ur",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (Disallow: /_next/)",
+      "notes": "Campaign 2 — RUN LOCALLY (Cloudflare-fronted, datacenter IPs unreliable). Exactly 9,070 Urdu answers; shared numeric IDs give free en<->ur parallel pairs. Parsed from JSON-LD QAPage."
+    },
+    {
+      "folder": "seekersguidance_answers",
+      "institution": "SeekersGuidance Answers",
+      "domain": "seekersguidance.org",
+      "website": "https://seekersguidance.org/answers/",
+      "location": "Global (Hanafi + Shafi'i scholars)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Scholar",
+      "corpus_sect_label": "Sunni (Multi-Scholar)",
+      "fiqh_madhab": "Multi",
+      "corpus_fiqh_label": "Multi",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 17076
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T06:00:51.811292+00:00",
+      "completed_records": 17076,
+      "remaining_records": 0,
+      "failed_count": 10,
+      "discovered_count": 17085,
+      "format_counts": {
+        "text_qa": 17076,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 116375263,
+      "dataset_total_human": "110.98 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "UA-sensitive (WP REST API 403)",
+      "madhab_breakdown": {
+        "Unspecified / General": 11638,
+        "Hanafi": 4309,
+        "Shafi'i": 1110,
+        "Maliki": 65,
+        "Hanbali": 3
+      },
+      "notes": "Campaign 2 — RUN LOCALLY (Cloudflare + UA-sensitive: 403 to python-requests UA, 429 on bursts). 17,085 answers from post-sitemap1..21.xml. ~8,660 overlap with islamqa.org mirror."
+    },
+    {
+      "folder": "jamiat_ulama_kzn",
+      "institution": "Jamiatul Ulama KZN — Fatwa Department",
+      "domain": "jamiat.org.za",
+      "website": "https://jamiat.org.za/",
+      "location": "Durban, South Africa",
+      "country_region": "South Africa",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 1533
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T06:34:16.942363+00:00",
+      "completed_records": 1533,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 1537,
+      "format_counts": {
+        "text_qa": 1533,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 13056640,
+      "dataset_total_human": "12.45 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "LiteSpeed",
+      "robots_policy": "Permissive (85 B); WP REST API open",
+      "notes": "Campaign 2 (Colab-friendly). WP REST API open: Fatwa category tree (18 sub-cats) = 1,537 unique fatwas out of 6,381 mixed posts. Not jamiatulama.org (India)."
+    },
+    {
+      "folder": "darulfiqh_com",
+      "institution": "Darul Fiqh (Mufti Faraz Adam)",
+      "domain": "darulfiqh.com",
+      "website": "https://darulfiqh.com/",
+      "location": "United Kingdom",
+      "country_region": "United Kingdom",
+      "sect": "Sunni",
+      "sub_sect": "Hanafi",
+      "corpus_sect_label": "Sunni (Hanafi)",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 470
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T06:42:56.423737+00:00",
+      "completed_records": 470,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 470,
+      "format_counts": {
+        "text_qa": 470,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 1770545,
+      "dataset_total_human": "1.69 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Plain Apache",
+      "robots_policy": "Permissive (171 B)",
+      "specialty": "Islamic finance / muamalat",
+      "notes": "Campaign 2 (Colab-friendly, ~15 min). Islamic finance / muamalat niche via df_qa-sitemap.xml (470 Q&A — the real archive size, not the 2k-5k earlier estimate). df_qa REST exposes metadata but no body."
+    },
+    {
+      "folder": "assimalhakeem_net",
+      "institution": "Sheikh Assim Al-Hakeem",
+      "domain": "assimalhakeem.net",
+      "website": "https://www.assimalhakeem.net/",
+      "location": "Jeddah, Saudi Arabia (Global English Q&A)",
+      "country_region": "Saudi Arabia (Global English)",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 23320
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T08:42:38.806472+00:00",
+      "completed_records": 23320,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 25297,
+      "format_counts": {
+        "text_qa": 23320,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 75226211,
+      "dataset_total_human": "71.74 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Plain Apache",
+      "robots_policy": "Permissive (388 B)",
+      "notes": "Campaign 3 #1 (Colab-friendly, plain Apache, no CDN). 25,297 Q&A posts across wp-sitemap-posts-post-1..13.xml."
+    },
+    {
+      "folder": "islamqa_info_english",
+      "institution": "Islam Q&A — English (islamqa.info)",
+      "domain": "islamqa.info",
+      "website": "https://islamqa.info/en",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 15834
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T08:35:07.243295+00:00",
+      "completed_records": 15834,
+      "remaining_records": 0,
+      "failed_count": 1,
+      "discovered_count": 15835,
+      "format_counts": {
+        "text_qa": 15834,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 148146511,
+      "dataset_total_human": "141.28 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamqa.info",
+      "language_code": "en",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (Disallow: /_next/)",
+      "notes": "15,835 English answers via /sitemaps/en/answers/1/sitemap.xml, parsed from JSON-LD QAPage."
+    },
+    {
+      "folder": "mathabah_org",
+      "institution": "Mathabah Institute (Mufti Yusuf Badat)",
+      "domain": "mathabah.org",
+      "website": "https://mathabah.org/qa/",
+      "location": "Toronto, Canada",
+      "country_region": "Canada",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 706
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T08:36:44.466199+00:00",
+      "completed_records": 706,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 706,
+      "format_counts": {
+        "text_qa": 706,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 5817513,
+      "dataset_total_human": "5.55 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Hostinger CDN (hcdn)",
+      "robots_policy": "Permissive (219 B); WP REST API open",
+      "notes": "Open WordPress REST API Q&A archive (category id 70 tree)."
+    },
+    {
+      "folder": "dar_alifta_org",
+      "institution": "Dar al-Ifta al-Misriyyah (English)",
+      "domain": "dar-alifta.org",
+      "website": "https://www.dar-alifta.org/en/fatwa",
+      "location": "Cairo, Egypt",
+      "country_region": "Egypt",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Madhab",
+      "corpus_sect_label": "Sunni (Multi-Madhab)",
+      "fiqh_madhab": "Hanafi / Shafi'i / Maliki",
+      "corpus_fiqh_label": "Hanafi / Shafi'i / Maliki",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 1939
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T09:01:12.736449+00:00",
+      "completed_records": 1939,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 1939,
+      "format_counts": {
+        "text_qa": 1939,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 11049816,
+      "dataset_total_human": "10.54 MB",
+      "exclude_from_totals": false,
+      "robots_policy": "Permissive (553 B)",
+      "notes": "1,939 curated English fatwas across 65 categories on dar-alifta.org/en/fatwa."
+    },
+    {
+      "folder": "islamweb_english",
+      "institution": "IslamWeb Fatwa Center — English",
+      "domain": "islamweb.net",
+      "website": "https://www.islamweb.net/en/fatawa/",
+      "location": "Doha, Qatar (Global English Q&A)",
+      "country_region": "Qatar",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Madhab",
+      "corpus_sect_label": "Sunni (Multi-Madhab)",
+      "fiqh_madhab": "Multi-Madhab",
+      "corpus_fiqh_label": "Multi-Madhab",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 29025
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T04:21:23.230564+00:00",
+      "completed_records": 29025,
+      "remaining_records": 0,
+      "failed_count": 69,
+      "discovered_count": 29251,
+      "format_counts": {
+        "text_qa": 29025,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 176724449,
+      "dataset_total_human": "168.54 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamweb.net",
+      "language_code": "en",
+      "cdn_fronting": "IIS",
+      "robots_policy": "Permissive (40 B)",
+      "notes": "Paginated English fatwa archive (?tab=1&page=1..1952 and ?tab=2&page=1..84). 29,182 completed, 69 permanently gone (HTTP 404)."
+    },
+    {
+      "folder": "fatwa_online_com",
+      "institution": "Fatwa-Online",
+      "domain": "fatwa-online.com",
+      "website": "https://www.fatwa-online.com/category/fatwa/",
+      "location": "Global (Salafi / Ahl-e-Hadees English)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "en"
+      ],
+      "language_counts": {
+        "en": 1693
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T09:18:50.441994+00:00",
+      "completed_records": 1693,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 1978,
+      "format_counts": {
+        "text_qa": 1693,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 5307884,
+      "dataset_total_human": "5.06 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "LiteSpeed",
+      "robots_policy": "Permissive (909 B)",
+      "notes": "English translations of Permanent Committee, Ibn Baaz, al-Uthaymeen, al-Albaani, and al-Fawzaan."
+    },
+    {
+      "folder": "binbaz_org_sa",
+      "institution": "Shaykh Ibn Baz Official Archive",
+      "domain": "binbaz.org.sa",
+      "website": "https://binbaz.org.sa/fatwas",
+      "location": "Saudi Arabia (binbaz.org.sa)",
+      "country_region": "Saudi Arabia",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "ar"
+      ],
+      "language_counts": {
+        "ar": 24129
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T10:05:18.574616+00:00",
+      "completed_records": 24129,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 24133,
+      "format_counts": {
+        "text_qa": 24129,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 125740990,
+      "dataset_total_human": "119.92 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (58 B)",
+      "notes": "Arabic official fatwa archive across /fatwas/kind/1..4 (Majmoo Fatawa & Noor ala ad-Darb)."
+    },
+    {
+      "folder": "binothaimeen_net",
+      "institution": "Shaykh Ibn Uthaymeen Official Archive",
+      "domain": "binothaimeen.net",
+      "website": "https://binothaimeen.net/",
+      "location": "Saudi Arabia (binothaimeen.net)",
+      "country_region": "Saudi Arabia",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "ar"
+      ],
+      "language_counts": {
+        "ar": 14278
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-14T10:33:05.768439+00:00",
+      "completed_records": 14278,
+      "remaining_records": 0,
+      "failed_count": 4,
+      "discovered_count": 16793,
+      "format_counts": {
+        "text_qa": 14278,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 238287011,
+      "dataset_total_human": "227.25 MB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (1,248 B)",
+      "notes": "Structured Arabic Q&A from shekhapi.binothaimeen.net JSON REST API + sitemap.xml (16,793 unique UUIDs)."
+    },
+    {
+      "folder": "islamqa_info_arabic",
+      "institution": "Islam Q&A — Arabic (islamqa.info)",
+      "domain": "islamqa.info",
+      "website": "https://islamqa.info/ar",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "ar"
+      ],
+      "language_counts": {
+        "ar": 32626
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T04:33:15.601970+00:00",
+      "completed_records": 32626,
+      "remaining_records": 0,
+      "failed_count": 4,
+      "discovered_count": 32630,
+      "format_counts": {
+        "text_qa": 32626,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 408235829,
+      "dataset_total_human": "389.32 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamqa.info",
+      "language_code": "ar",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (Disallow: /_next/)",
+      "notes": "32,630 Arabic answers via /sitemaps/ar/answers/1..2/sitemap.xml, parsed from JSON-LD QAPage."
+    },
+    {
+      "folder": "islamqa_info_french",
+      "institution": "Islam Q&A — French (islamqa.info)",
+      "domain": "islamqa.info",
+      "website": "https://islamqa.info/fr",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "fr"
+      ],
+      "language_counts": {
+        "fr": 7867
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T05:28:34.009867+00:00",
+      "completed_records": 7867,
+      "remaining_records": 0,
+      "failed_count": 2,
+      "discovered_count": 7869,
+      "format_counts": {
+        "text_qa": 7867,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 73328380,
+      "dataset_total_human": "69.93 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamqa.info",
+      "language_code": "fr",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (Disallow: /_next/)",
+      "notes": "7,869 French answers via /sitemaps/fr/answers/1/sitemap.xml, parsed from JSON-LD QAPage."
+    },
+    {
+      "folder": "islamqa_info_indonesian",
+      "institution": "Islam Q&A — Indonesian (islamqa.info)",
+      "domain": "islamqa.info",
+      "website": "https://islamqa.info/id",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "id"
+      ],
+      "language_counts": {
+        "id": 5974
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T05:37:35.670176+00:00",
+      "completed_records": 5974,
+      "remaining_records": 0,
+      "failed_count": 1,
+      "discovered_count": 5975,
+      "format_counts": {
+        "text_qa": 5974,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 64494159,
+      "dataset_total_human": "61.51 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamqa.info",
+      "language_code": "id",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (Disallow: /_next/)",
+      "notes": "5,975 Indonesian answers via /sitemaps/id/answers/1/sitemap.xml, parsed from JSON-LD QAPage."
+    },
+    {
+      "folder": "islamqa_info_turkish",
+      "institution": "Islam Q&A — Turkish (islamqa.info)",
+      "domain": "islamqa.info",
+      "website": "https://islamqa.info/tr",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "country_region": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "corpus_sect_label": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "corpus_fiqh_label": "none",
+      "source_type": "standalone_website",
+      "languages": [
+        "tr"
+      ],
+      "language_counts": {
+        "tr": 3439
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T05:42:53.109243+00:00",
+      "completed_records": 3439,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 3439,
+      "format_counts": {
+        "text_qa": 3439,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 32558970,
+      "dataset_total_human": "31.05 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamqa.info",
+      "language_code": "tr",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Permissive (Disallow: /_next/)",
+      "notes": "3,439 Turkish answers via /sitemaps/tr/answers/1/sitemap.xml, parsed from JSON-LD QAPage."
+    },
+    {
+      "folder": "sabeel_ur_rashad_bangalore",
+      "institution": "Darul Uloom Sabeel-ur-Rashad — Bangalore",
+      "domain": "sabeelurrashad.com",
+      "website": "https://www.sabeelurrashad.com/",
+      "location": "Bangalore, India",
+      "country_region": "India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "standalone_website",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 119
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T04:38:46.546351+00:00",
+      "completed_records": 119,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 119,
+      "format_counts": {
+        "text_qa": 119,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 747299,
+      "dataset_total_human": "729.78 KB",
+      "exclude_from_totals": false,
+      "cdn_fronting": "LiteSpeed",
+      "robots_policy": "Permissive (224 B)",
+      "notes": "119 Urdu Q&A posts from post-sitemap.xml, with clean سوال / جواب question-answer structure."
+    },
+    {
+      "folder": "islamweb_arabic",
+      "institution": "IslamWeb Fatwa Center — Arabic",
+      "domain": "islamweb.net",
+      "website": "https://www.islamweb.net/ar/fatawa/",
+      "location": "Doha, Qatar (Global Arabic Q&A)",
+      "country_region": "Qatar",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Madhab",
+      "corpus_sect_label": "Sunni (Multi-Madhab)",
+      "fiqh_madhab": "Multi-Madhab",
+      "corpus_fiqh_label": "Multi-Madhab",
+      "source_type": "standalone_website",
+      "languages": [
+        "ar"
+      ],
+      "language_counts": {
+        "ar": 67495
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T08:10:28.883313+00:00",
+      "completed_records": 67495,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": 67495,
+      "format_counts": {
+        "text_qa": 67495,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 499954190,
+      "dataset_total_human": "476.79 MB",
+      "exclude_from_totals": false,
+      "platform_group": "islamweb.net",
+      "language_code": "ar",
+      "cdn_fronting": "IIS",
+      "robots_policy": "Permissive (40 B)",
+      "notes": "Paginated Arabic fatwa archive. Discovery over ?pageno=1..~10775 yields 67,495 unique fatwa URLs (the earlier 161,624 figure was a pages x 15 estimate; pagination recycles fatwas, so unique is the real archive size)."
+    },
+    {
+      "folder": "maktaba_jibreel_fatawa_qa",
+      "institution": "Maktaba Jibreel — Extracted Fatawa Q&A",
+      "domain": null,
+      "website": null,
+      "location": "Urdu Fatawa Book Library (.mjbz)",
+      "country_region": "Pakistan / India (Classical & Contemporary Urdu)",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "offline_book_library",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 81181
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-16T05:46:18.888078+00:00",
+      "completed_records": 81181,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": null,
+      "format_counts": {
+        "text_qa": 81181,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 653081624,
+      "dataset_total_human": "622.83 MB",
+      "exclude_from_totals": false,
+      "notes": "81,181 Urdu سوال/جواب pairs extracted from 307 Fatawa/Fiqh books (out of 813 scanned) from maktaba_jibreel_fatawa_fiqh_books."
+    },
+    {
+      "folder": "maktaba_jibreel_fatawa_fiqh_books",
+      "institution": "Maktaba Jibreel — Full Fatawa & Fiqh Books",
+      "domain": null,
+      "website": null,
+      "location": "Urdu Fatawa & Fiqh Library (813 books)",
+      "country_region": "Pakistan / India (Classical & Contemporary Urdu)",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "offline_book_library",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 813
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-15T05:36:13.658823+00:00",
+      "completed_records": 813,
+      "remaining_records": 0,
+      "failed_count": 0,
+      "discovered_count": null,
+      "format_counts": {
+        "text_qa": 0,
+        "pdf": 0,
+        "image_answer": 0,
+        "full_book": 813
+      },
+      "dataset_total_bytes": 981155154,
+      "dataset_total_human": "935.70 MB",
+      "exclude_from_totals": false,
+      "notes": "813 full Fatawa & Fiqh books (244,222 text pages, 280,841 TOC headings) extracted from Maktaba Jibreel .mjbz SQLite databases."
+    },
+    {
+      "folder": "maktaba_jibreel_topic_index",
+      "institution": "Maktaba Jibreel — Fatawa & Fiqh Topic Index",
+      "domain": "yasinullah.github.io",
+      "website": "https://yasinullah.github.io/fatawa-and-fiqh/",
+      "location": "620 Classical Urdu Fatawa & Fiqh PDFs",
+      "country_region": "Pakistan / India (Classical Urdu PDFs)",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "corpus_sect_label": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "corpus_fiqh_label": "Hanafi",
+      "source_type": "pdf_topic_index",
+      "languages": [
+        "ur"
+      ],
+      "language_counts": {
+        "ur": 220604
+      },
+      "status": "completed",
+      "is_done": true,
+      "last_done_date": "2026-12-17T09:36:06.065994+00:00",
+      "completed_records": 220604,
+      "remaining_records": 0,
+      "failed_count": 73,
+      "discovered_count": null,
+      "format_counts": {
+        "text_qa": 0,
+        "pdf": 220604,
+        "image_answer": 0,
+        "full_book": 0
+      },
+      "dataset_total_bytes": 616568315,
+      "dataset_total_human": "588.01 MB",
+      "exclude_from_totals": false,
+      "notes": "220,604 unique topic-to-page index records across 620 classical PDFs from fatawa-and-fiqh (data.AM + drive_pages_map.js)."
+    }
+  ],
+  "islamqa_org_sub_institutions": [
+    {
+      "institution": "Muftionline.co.za",
+      "institution_slug": "muftionline",
+      "domain": "muftionline.co.za",
+      "website": "https://muftionline.co.za/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/muftionline/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Mufti Zakaria Makada / Mufti Ebrahim Salejee",
+      "record_count": 21941,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Askimam.org",
+      "institution_slug": "askimam",
+      "domain": "askimam.org",
+      "website": "https://askimam.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/askimam/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Mufti Ebrahim Desai",
+      "record_count": 20000,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Darulifta-Deoband.com",
+      "institution_slug": "darulifta-deoband",
+      "domain": "darulifta-deoband.com",
+      "website": "https://darulifta-deoband.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/darulifta-deoband/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "India",
+      "lead_scholar_or_body": "Darul Uloom Deoband",
+      "record_count": 8954,
+      "also_in_corpus_as": "darul_uloom_deoband"
+    },
+    {
+      "institution": "DarulIftaBirmingham",
+      "institution_slug": "daruliftaa-birmingham",
+      "domain": "daruliftabirmingham.co.uk",
+      "website": "https://daruliftabirmingham.co.uk/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/daruliftaa-birmingham/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United Kingdom",
+      "lead_scholar_or_body": "Mufti Nazrul Islam / Mufti Mohammed Tosir Miah",
+      "record_count": 6154,
+      "also_in_corpus_as": "darul_ifta_birmingham"
+    },
+    {
+      "institution": "Seekersguidance.org",
+      "institution_slug": "seekersguidance-hanafi",
+      "domain": "seekersguidance.org",
+      "website": "https://seekersguidance.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/seekersguidance-hanafi/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Scholar",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Shaykh Faraz Rabbani & team",
+      "record_count": 5567,
+      "also_in_corpus_as": "seekersguidance_answers"
+    },
+    {
+      "institution": "HadithAnswers.com",
+      "institution_slug": "hadithanswers",
+      "domain": "hadithanswers.com",
+      "website": "https://hadithanswers.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/hadithanswers/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Shaykh Suhail Motala / Mufti Muhammad Abasoomar",
+      "record_count": 5056,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Qibla.com",
+      "institution_slug": "qibla-hanafi",
+      "domain": "qibla.com",
+      "website": "https://qibla.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/qibla-hanafi/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global (legacy archive)",
+      "lead_scholar_or_body": "Various scholars (website defunct)",
+      "record_count": 3397,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Seekersguidance.org",
+      "institution_slug": "seekersguidance-shafii",
+      "domain": "seekersguidance.org",
+      "website": "https://seekersguidance.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/shafii/seekersguidance-shafii/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Scholar",
+      "fiqh_madhab": "Shafi'i",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Ustadha Shazia Ahmad & team",
+      "record_count": 3092,
+      "also_in_corpus_as": "seekersguidance_answers"
+    },
+    {
+      "institution": "Darul Iftaa Jordan",
+      "institution_slug": "darul-iftaa-jordan",
+      "domain": null,
+      "website": null,
+      "islamqa_org_url_pattern": "https://islamqa.org/shafii/darul-iftaa-jordan/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Shafi'i",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Jordan",
+      "lead_scholar_or_body": "General Iftaa Department of Jordan",
+      "record_count": 2107,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "ShariahBoard.org",
+      "institution_slug": "shariahboard",
+      "domain": "shariahboard.org",
+      "website": "https://shariahboard.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/shariahboard/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United States",
+      "lead_scholar_or_body": "Shaykh Navalur Rahman / Shariah Board of America",
+      "record_count": 2038,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Muftisays.com",
+      "institution_slug": "muftisays",
+      "domain": "muftisays.com",
+      "website": "https://muftisays.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/muftisays/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Hanafi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global (community forum)",
+      "lead_scholar_or_body": "Community forum threads (not always mufti-signed)",
+      "record_count": 1822,
+      "also_in_corpus_as": null,
+      "notes": "Filter out if only mufti-signed answers are wanted."
+    },
+    {
+      "institution": "DarulUloomTT.net",
+      "institution_slug": "darululoomtt",
+      "domain": "darululoomtt.net",
+      "website": "https://darululoomtt.net/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/darululoomtt/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Trinidad and Tobago",
+      "lead_scholar_or_body": "Mufti Waseem Khan",
+      "record_count": 1821,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Askmufti.co.za",
+      "institution_slug": "askmufti",
+      "domain": "askmufti.co.za",
+      "website": "https://askmufti.co.za/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/askmufti/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Mufti Yusuf Laher",
+      "record_count": 1604,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Qibla.com",
+      "institution_slug": "qibla-shafii",
+      "domain": "qibla.com",
+      "website": "https://qibla.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/shafii/qibla-shafii/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Shafi'i",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global (legacy archive)",
+      "lead_scholar_or_body": "Various scholars (website defunct)",
+      "record_count": 1086,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Fatwaa.com",
+      "institution_slug": "fatwaa-dot-com",
+      "domain": "fatwaa.com",
+      "website": "https://fatwaa.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/fatwaa-dot-com/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United Kingdom / Global",
+      "lead_scholar_or_body": "Mufti Ismail Moosa",
+      "record_count": 1081,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "IslamicPortal.co.uk",
+      "institution_slug": "islamicportal",
+      "domain": "islamicportal.co.uk",
+      "website": "https://islamicportal.co.uk/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/islamicportal/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United Kingdom",
+      "lead_scholar_or_body": "Mufti Yusuf Shabbir",
+      "record_count": 973,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Tafseer Raheemi",
+      "institution_slug": "tafseer-raheemi",
+      "domain": null,
+      "website": null,
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/tafseer-raheemi/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United Kingdom",
+      "lead_scholar_or_body": "Mufti Abdul Raheem Limbada",
+      "record_count": 903,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Jamia Binoria",
+      "institution_slug": "jamia-binoria",
+      "domain": "onlinefatawa.com",
+      "website": "https://onlinefatawa.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/jamia-binoria/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Pakistan",
+      "lead_scholar_or_body": "Jamia Binoria Aalamia",
+      "record_count": 845,
+      "also_in_corpus_as": "jamia_binoria_aalamia_onlinefatawa"
+    },
+    {
+      "institution": "TheMufti.com",
+      "institution_slug": "themufti",
+      "domain": "themufti.com",
+      "website": "https://themufti.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/themufti/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Mufti Ismaeel Bassa",
+      "record_count": 816,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "CouncilofUlama.co.za",
+      "institution_slug": "councilofulama",
+      "domain": "councilofulama.co.za",
+      "website": "https://councilofulama.co.za/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/councilofulama/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Moulana Muhammad Abasoomar",
+      "record_count": 765,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Daruliftaa.com",
+      "institution_slug": "daruliftaa",
+      "domain": "daruliftaa.com",
+      "website": "https://daruliftaa.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/daruliftaa/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United Kingdom",
+      "lead_scholar_or_body": "Mufti Muhammad ibn Adam al-Kawthari",
+      "record_count": 637,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Mahmoodiyah",
+      "institution_slug": "mahmoodiyah",
+      "domain": null,
+      "website": null,
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/mahmoodiyah/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Mufti Muhammad Ashraf",
+      "record_count": 636,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Mathabah.org",
+      "institution_slug": "mathabah",
+      "domain": "mathabah.org",
+      "website": "https://mathabah.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/mathabah/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Canada",
+      "lead_scholar_or_body": "Mufti Yusuf Badat / Sheikh Omar Subedar",
+      "record_count": 607,
+      "also_in_corpus_as": "mathabah_org"
+    },
+    {
+      "institution": "DaruliftaaZambia.com",
+      "institution_slug": "daruliftaazambia",
+      "domain": "daruliftaazambia.com",
+      "website": "https://daruliftaazambia.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/daruliftaazambia/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Zambia",
+      "lead_scholar_or_body": "Mufti Nabeel Valli",
+      "record_count": 590,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Albalagh.net",
+      "institution_slug": "albalagh",
+      "domain": "albalagh.net",
+      "website": "https://albalagh.net/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/albalagh/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Mufti Taqi Usmani (orbit)",
+      "record_count": 507,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "FatwaCentre.org",
+      "institution_slug": "fatwacentre",
+      "domain": "fatwacentre.org",
+      "website": "https://fatwacentre.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/fatwacentre/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Hanafi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Ustadha Bint Saeed",
+      "record_count": 484,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Darulifta Azaadville",
+      "institution_slug": "darulifta-azaadville",
+      "domain": null,
+      "website": null,
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/darulifta-azaadville/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Mufti Muhammed Saeed Motara",
+      "record_count": 452,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Darulfiqh.com",
+      "institution_slug": "darulfiqh",
+      "domain": "darulfiqh.com",
+      "website": "https://darulfiqh.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/darulfiqh/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Hanafi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United Kingdom",
+      "lead_scholar_or_body": "Mufti Faraz Adam",
+      "record_count": 431,
+      "also_in_corpus_as": "darulfiqh_com"
+    },
+    {
+      "institution": "Fatwa.org.au",
+      "institution_slug": "fatwa-org-au",
+      "domain": "fatwa.org.au",
+      "website": "https://fatwa.org.au/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/fatwa-org-au/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Australia",
+      "lead_scholar_or_body": "Mufti Faizal Riza",
+      "record_count": 368,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Fatwa-TT.com",
+      "institution_slug": "fatwa-tt",
+      "domain": "fatwa-tt.com",
+      "website": "https://fatwa-tt.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/fatwa-tt/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Trinidad and Tobago",
+      "lead_scholar_or_body": "Mufti Arshad Ali",
+      "record_count": 344,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Darulifta Deoband Waqf",
+      "institution_slug": "darulifta-deoband-waqf",
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/darulifta-deoband-waqf/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "India",
+      "lead_scholar_or_body": "Darul Uloom Waqf Deoband",
+      "record_count": 337,
+      "also_in_corpus_as": "darul_uloom_waqf_deoband"
+    },
+    {
+      "institution": "Shafiifiqh.com",
+      "institution_slug": "shafiifiqh",
+      "domain": "shafiifiqh.com",
+      "website": "https://shafiifiqh.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/shafii/shafiifiqh/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Shafi'i",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global (domain parked)",
+      "lead_scholar_or_body": "Shaykh Abdurragmaan Khan",
+      "record_count": 293,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Darul Iftaa Chicago",
+      "institution_slug": "darul-iftaa-chicago",
+      "domain": "daruliftaa.us",
+      "website": "https://daruliftaa.us/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/darul-iftaa-chicago/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United States",
+      "lead_scholar_or_body": "Shaykh Abdullah Mohammed",
+      "record_count": 239,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Darulihsan.com",
+      "institution_slug": "darulihsan",
+      "domain": "darulihsan.com",
+      "website": "https://darulihsan.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/darulihsan/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa",
+      "lead_scholar_or_body": "Mufti Shafiq Jakhura",
+      "record_count": 229,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Fatwa.ca",
+      "institution_slug": "fatwa-ca",
+      "domain": "fatwa.ca",
+      "website": "https://fatwa.ca/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/fatwa-ca/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Canada",
+      "lead_scholar_or_body": "Mufti Mateen Khan",
+      "record_count": 228,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "BinBayyah.net",
+      "institution_slug": "binbayyah",
+      "domain": "binbayyah.net",
+      "website": "https://binbayyah.net/",
+      "islamqa_org_url_pattern": "https://islamqa.org/maliki/binbayyah/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Maliki",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global / Mauritania",
+      "lead_scholar_or_body": "Shaykh Abdullah bin Bayyah",
+      "record_count": 175,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "AskOurImam.com",
+      "institution_slug": "askourimam",
+      "domain": "askourimam.com",
+      "website": "https://askourimam.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/askourimam/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Mufti Hanif Yusuf Patel",
+      "record_count": 173,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "HanbaliDisciples.com",
+      "institution_slug": "hanbalidisciples",
+      "domain": "hanbalidisciples.com",
+      "website": "https://hanbalidisciples.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanbali/hanbalidisciples/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Hanbali",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United States / Global",
+      "lead_scholar_or_body": "Imam John Starling",
+      "record_count": 172,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "IslamicSolutions.org",
+      "institution_slug": "islamicsolutions",
+      "domain": "islamicsolutions.org",
+      "website": "https://islamicsolutions.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/islamicsolutions/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Shaykh Saeed Ahmed Golaub",
+      "record_count": 143,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "AnswersToFatawa",
+      "institution_slug": "answerstofatawa",
+      "domain": null,
+      "website": null,
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/answerstofatawa/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Mufti Hafizurrahman Fatehmahomed",
+      "record_count": 109,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "DaruliftaaMW.com",
+      "institution_slug": "daruliftaamw",
+      "domain": "daruliftaamw.com",
+      "website": "https://daruliftaamw.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/daruliftaamw/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Malawi",
+      "lead_scholar_or_body": "Mufti Safwaan Ibn Ml Ahmed Ibn Ibrahim",
+      "record_count": 106,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Seekersguidance.org",
+      "institution_slug": "seekersguidance-maliki",
+      "domain": "seekersguidance.org",
+      "website": "https://seekersguidance.org/",
+      "islamqa_org_url_pattern": "https://islamqa.org/maliki/seekersguidance-maliki/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Scholar",
+      "fiqh_madhab": "Maliki",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Shaykh Rami Nsour",
+      "record_count": 102,
+      "also_in_corpus_as": "seekersguidance_answers"
+    },
+    {
+      "institution": "ZamzamAcademy.com",
+      "institution_slug": "zamzam-academy",
+      "domain": "zamzamacademy.com",
+      "website": "https://zamzamacademy.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/zamzam-academy/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United States / Global",
+      "lead_scholar_or_body": "Mufti Abdur Rahman ibn Yusuf",
+      "record_count": 78,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "eFiqh.com",
+      "institution_slug": "efiqh",
+      "domain": "efiqh.com",
+      "website": "https://efiqh.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/efiqh/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "South Africa / Global",
+      "lead_scholar_or_body": "Mufti Ebrahim Desai",
+      "record_count": 63,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "MuslimaCoaching.com",
+      "institution_slug": "muslimacoaching",
+      "domain": "muslimacoaching.com",
+      "website": "https://muslimacoaching.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/muslimacoaching/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Hanafi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Global",
+      "lead_scholar_or_body": "Ustadha Naielah Ackbarali",
+      "record_count": 57,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "Arij Canada",
+      "institution_slug": "arij-canada",
+      "domain": null,
+      "website": null,
+      "islamqa_org_url_pattern": "https://islamqa.org/hanafi/arij-canada/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "country_region": "Canada",
+      "lead_scholar_or_body": "Mufti Muhammad Zakariyya Panchbhaya",
+      "record_count": 49,
+      "also_in_corpus_as": null
+    },
+    {
+      "institution": "TheHanbaliMadhhab.com",
+      "institution_slug": "thehanbalimadhhab",
+      "domain": "thehanbalimadhhab.com",
+      "website": "https://thehanbalimadhhab.com/",
+      "islamqa_org_url_pattern": "https://islamqa.org/hanbali/thehanbalimadhhab/{id}/{slug}/",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Hanbali",
+      "languages": [
+        "en"
+      ],
+      "country_region": "United Kingdom / Global",
+      "lead_scholar_or_body": "Shaykh Zahed Fettah",
+      "record_count": 10,
+      "also_in_corpus_as": null
+    }
+  ],
+  "darulifta_info_institutions": [
+    {
+      "dar_slug": "onlinefatawa",
+      "hub_url": "https://darulifta.info/d/onlinefatawa",
+      "origin_domain": "onlinefatawa.com",
+      "institution": "Darul Ifta Jamia Binoria Aalamia",
+      "institution_urdu": "دار الافتاء جامعہ بنوریہ کراچی",
+      "location": "Karachi, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_binoria_aalamia_onlinefatawa",
+      "record_count_via_hub": 16935,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "darululoomkarachi",
+      "hub_url": "https://darulifta.info/d/darululoomkarachi",
+      "origin_domain": "darululoomkarachi.edu.pk",
+      "institution": "Darul Ifta Jamia Darul Uloom Karachi",
+      "institution_urdu": "دار الافتاء دار العلوم کراچی",
+      "location": "Karachi, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_darul_uloom_karachi",
+      "record_count_via_hub": 1035,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "ashrafia",
+      "hub_url": "https://darulifta.info/d/ashrafia",
+      "origin_domain": null,
+      "institution": "Darul Ifta Jamia Ashrafia Lahore",
+      "institution_urdu": "دار الافتاء جامعہ اشرفیہ لاہور",
+      "location": "Lahore, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_ashrafia_lahore",
+      "record_count_via_hub": 983,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "deobandw",
+      "hub_url": "https://darulifta.info/d/deobandw",
+      "origin_domain": null,
+      "institution": "Darul Ifta Darul Uloom Waqf Deoband",
+      "institution_urdu": "دار الافتاء دار العلوم (وقف) دیوبند",
+      "location": "Deoband, UP, India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "darul_uloom_waqf_deoband",
+      "record_count_via_hub": 825,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "daruliftasadiqabad",
+      "hub_url": "https://darulifta.info/d/daruliftasadiqabad",
+      "origin_domain": null,
+      "institution": "Darul Ifta Sadiqabad",
+      "institution_urdu": "دار الافتاء صادق آباد",
+      "location": "Sadiqabad, Punjab, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "darul_ifta_sadiqabad",
+      "record_count_via_hub": 91,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "khairulmadaris",
+      "hub_url": "https://darulifta.info/d/khairulmadaris",
+      "origin_domain": null,
+      "institution": "Darul Ifta Jamia Khair-ul-Madaris",
+      "institution_urdu": "دار الافتاء خیر المدارس ملتان",
+      "location": "Multan, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_khairul_madaris_multan",
+      "record_count_via_hub": 56,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "ashrafulmadaris",
+      "hub_url": "https://darulifta.info/d/ashrafulmadaris",
+      "origin_domain": null,
+      "institution": "Darul Ifta Jamia Ashraful Madaris",
+      "institution_urdu": "دار الافتاء اشرف المدارس کراچی",
+      "location": "Karachi, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_ashraful_madaris_karachi",
+      "record_count_via_hub": 32,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "yaseenulquran",
+      "hub_url": "https://darulifta.info/d/yaseenulquran",
+      "origin_domain": null,
+      "institution": "Darul Ifta Jamia Darul Uloom Yaseenul Quran",
+      "institution_urdu": "دارالافتاء جامعہ دارالعلوم یاسین القرآن کراچی",
+      "location": "Karachi, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_darul_uloom_yaseenul_quran_karachi",
+      "record_count_via_hub": 28,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "haqqania",
+      "hub_url": "https://darulifta.info/d/haqqania",
+      "origin_domain": null,
+      "institution": "Darul Ifta Darul Uloom Haqqania",
+      "institution_urdu": "دار الافتاء جامعہ حقانیہ اکوڑہ خٹک",
+      "location": "Akora Khattak, KP, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "darul_uloom_haqqania_akora_khattak",
+      "record_count_via_hub": 6,
+      "scraped_via": "darulifta.info",
+      "content_signal": "search=yes,ai-train=no,use=reference"
+    },
+    {
+      "dar_slug": "deoband",
+      "hub_url": "https://darulifta.info/d/deoband",
+      "origin_domain": "darulifta-deoband.com",
+      "institution": "Darul Uloom Deoband — Darul Ifta",
+      "location": "Deoband, UP, India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "darul_uloom_deoband",
+      "record_count_via_hub": 0,
+      "scraped_via": "direct_origin_website (excluded from darulifta.info hub scrape to prevent duplicates)",
+      "content_signal": "search=yes,ai-train=no,use=reference (on darulifta.info)"
+    },
+    {
+      "dar_slug": "alikhlas",
+      "hub_url": "https://darulifta.info/d/alikhlas",
+      "origin_domain": "alikhlasonline.com",
+      "institution": "Darulifta Al-Ikhlas",
+      "location": "Karachi, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "darulifta_al_ikhlas_karachi",
+      "record_count_via_hub": 0,
+      "scraped_via": "direct_origin_website (excluded from darulifta.info hub scrape to prevent duplicates)",
+      "content_signal": "search=yes,ai-train=no,use=reference (on darulifta.info)"
+    },
+    {
+      "dar_slug": "jamiaturrasheed",
+      "hub_url": "https://darulifta.info/d/jamiaturrasheed",
+      "origin_domain": "almuftionline.com",
+      "institution": "Al Mufti Online — Jamiatur Rasheed",
+      "location": "Karachi, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "almuftionline_jamiatur_rasheed_karachi",
+      "record_count_via_hub": 0,
+      "scraped_via": "direct_origin_website (excluded from darulifta.info hub scrape to prevent duplicates)",
+      "content_signal": "search=yes,ai-train=no,use=reference (on darulifta.info)"
+    },
+    {
+      "dar_slug": "usmaniapsh",
+      "hub_url": "https://darulifta.info/d/usmaniapsh",
+      "origin_domain": "usmaniapsh.com",
+      "institution": "Darul Ifta Jamia Usmania",
+      "location": "Peshawar, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_usmania_peshawar",
+      "record_count_via_hub": 0,
+      "scraped_via": "direct_origin_website (excluded from darulifta.info hub scrape to prevent duplicates)",
+      "content_signal": "search=yes,ai-train=no,use=reference (on darulifta.info)"
+    },
+    {
+      "dar_slug": "farooqia",
+      "hub_url": "https://darulifta.info/d/farooqia",
+      "origin_domain": "farooqia.com",
+      "institution": "Darul Ifta Jamia Farooqia",
+      "location": "Karachi, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "folder": "jamia_farooqia_karachi",
+      "record_count_via_hub": 0,
+      "scraped_via": "direct_origin_website (excluded from darulifta.info hub scrape to prevent duplicates)",
+      "content_signal": "search=yes,ai-train=no,use=reference (on darulifta.info)"
+    }
+  ],
+  "additional_candidate_and_watchlist_sites": [
+    {
+      "domain": "daruliftaahlesunnat.net",
+      "website": "https://daruliftaahlesunnat.net/",
+      "institution": "Darul Ifta Ahlesunnat (Dawat-e-Islami — current platform)",
+      "location": "Karachi, Pakistan (HQ)",
+      "sect": "Sunni",
+      "sub_sect": "Barelvi (Ahle Sunnat)",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "content_type": "fatwa_and_articles",
+      "status": "candidate_not_scraped",
+      "estimated_records": "20,000+ (unverified)",
+      "cdn_fronting": "Cloudflare",
+      "robots_policy": "Content-Signal: search=yes,ai-train=no,use=reference; AI bots disallowed",
+      "content_signal": "search=yes,ai-train=no,use=reference",
+      "last_checked": "2026-12-14",
+      "notes": "Current Dawat-e-Islami platform; older platform fatwaqa.com is already in corpus (14,314 records). No sitemap; server-rendered /ur/fatawa_list."
+    },
+    {
+      "domain": "muftionline.co.za",
+      "website": "https://muftionline.co.za/",
+      "institution": "Muftionline.co.za (Madrasah In'aamiyyah / South Africa)",
+      "location": "South Africa",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "content_type": "fatwa",
+      "status": "mirrored_in_islamqa_org",
+      "estimated_records": "~37,200 node IDs (21,941 mirrored in islamqa_org_hub)",
+      "cdn_fronting": "Plain Apache (Drupal)",
+      "last_checked": "2026-12-14",
+      "notes": "Substantially covered inside islamqa_org_hub. Distinct from almuftionline.com (Jamiatur Rasheed Karachi)."
+    },
+    {
+      "domain": "askimam.org",
+      "website": "https://askimam.org/",
+      "institution": "AskImam (Mufti Ebrahim Desai legacy archive)",
+      "location": "South Africa",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "content_type": "fatwa",
+      "status": "mirrored_in_islamqa_org",
+      "estimated_records": "~20,000 (20,000 mirrored in islamqa_org_hub)",
+      "cdn_fronting": "nginx (React SPA)",
+      "last_checked": "2026-12-14",
+      "notes": "React SPA; legacy archive is mirrored inside islamqa_org_hub."
+    },
+    {
+      "domain": "jamianizamia.org",
+      "website": "https://jamianizamia.org/",
+      "institution": "Jamia Nizamia Hyderabad",
+      "location": "Hyderabad, India",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Shafi'i",
+      "languages": [
+        "ur",
+        "en",
+        "ar"
+      ],
+      "content_type": "fatwa",
+      "status": "unreachable_ssl_error",
+      "estimated_records": "unknown",
+      "cdn_fronting": "IIS",
+      "last_checked": "2026-12-14",
+      "notes": "Invalid TLS certificate on 2026-12-14. Rare Shafi'i Urdu institution."
+    },
+    {
+      "domain": "jamianaeemia.com",
+      "website": "https://jamianaeemia.com/",
+      "institution": "Jamia Naeemia Lahore",
+      "location": "Lahore, Pakistan",
+      "sect": "Sunni",
+      "sub_sect": "Barelvi (Ahle Sunnat)",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "content_type": "fatwa",
+      "status": "no_usable_archive",
+      "estimated_records": "~0 via sitemap",
+      "cdn_fronting": "LiteSpeed",
+      "last_checked": "2026-12-14",
+      "notes": "Sitemap had only 1 URL on 2026-12-14."
+    },
+    {
+      "domain": "albalagh.net",
+      "website": "https://albalagh.net/",
+      "institution": "Albalagh (Mufti Taqi Usmani orbit)",
+      "location": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "content_type": "articles_and_qa",
+      "status": "low_priority_mostly_articles",
+      "estimated_records": "947 URLs (507 mirrored in islamqa_org_hub)",
+      "cdn_fronting": "Plain Apache",
+      "last_checked": "2026-12-14",
+      "notes": "Mostly articles rather than Q&A; 507 Q&A mirrored inside islamqa_org_hub."
+    },
+    {
+      "domain": "muftisays.com",
+      "website": "https://muftisays.com/",
+      "institution": "MuftiSays Forum",
+      "location": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Hanafi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en",
+        "ur-Latn"
+      ],
+      "content_type": "forum_qa",
+      "status": "low_priority_forum",
+      "estimated_records": "485 sitemap URLs (1,822 mirrored in islamqa_org_hub)",
+      "cdn_fronting": "Cloudflare",
+      "last_checked": "2026-12-14",
+      "notes": "Community forum threads; /forum/ returned 404 on re-probe."
+    },
+    {
+      "domain": "daruliftaa.com",
+      "website": "https://daruliftaa.com/",
+      "institution": "Darul Iftaa Leicester (Mufti Muhammad ibn Adam al-Kawthari)",
+      "location": "Leicester, United Kingdom",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "content_type": "fatwa",
+      "status": "unreachable_http_522",
+      "estimated_records": "637 mirrored in islamqa_org_hub",
+      "cdn_fronting": "Cloudflare",
+      "last_checked": "2026-12-14",
+      "notes": "Cloudflare origin timeout (HTTP 522). Distinct from daruliftaa.net."
+    },
+    {
+      "domain": "askmufti.co.uk",
+      "website": "https://askmufti.co.uk/",
+      "institution": "AskMufti UK",
+      "location": "United Kingdom",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "content_type": "fatwa",
+      "status": "unreachable_dead",
+      "estimated_records": "unknown",
+      "last_checked": "2026-12-14",
+      "notes": "Connection error on probe. Distinct from askmufti.co.za."
+    },
+    {
+      "domain": "islamicportal.co.uk",
+      "website": "https://islamicportal.co.uk/",
+      "institution": "Islamic Portal UK (Mufti Yusuf Shabbir)",
+      "location": "United Kingdom",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "content_type": "fatwa_and_articles",
+      "status": "unreachable_http_503",
+      "estimated_records": "973 mirrored in islamqa_org_hub",
+      "last_checked": "2026-12-14",
+      "notes": "Returned HTTP 503 (bot-blocked) on probe."
+    },
+    {
+      "domain": "alifta.net",
+      "website": "https://www.alifta.net/",
+      "institution": "Permanent Committee for Scholarly Research and Ifta (Saudi Arabia)",
+      "location": "Riyadh, Saudi Arabia",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "content_type": "fatwa",
+      "status": "watchlist_unverified",
+      "notes": "aliftaa.net returned 000 on probe; correct host noted as alifta.net."
+    },
+    {
+      "domain": "shafiifiqh.com",
+      "website": "https://shafiifiqh.com/",
+      "institution": "ShafiiFiqh.com",
+      "location": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Traditional Sunni",
+      "fiqh_madhab": "Shafi'i",
+      "languages": [
+        "en"
+      ],
+      "content_type": "fatwa",
+      "status": "defunct_parked",
+      "estimated_records": "293 mirrored in islamqa_org_hub",
+      "last_checked": "2026-12-13",
+      "notes": "Domain parked (redirects to HugeDomains). 293 records preserved in islamqa_org_hub."
+    },
+    {
+      "domain": "daruliftaa.net",
+      "website": "https://daruliftaa.net/",
+      "institution": "Daruliftaa.net",
+      "location": "Unknown",
+      "sect": "Sunni",
+      "sub_sect": "Hanafi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "content_type": "fatwa",
+      "status": "unreachable_ssl_error",
+      "last_checked": "2026-12-13",
+      "notes": "HTTP 525 SSL handshake failed. Unrelated to daruliftaa.com."
+    },
+    {
+      "domain": "mazahiruloom.org",
+      "website": "https://mazahiruloom.org/",
+      "institution": "Mazahir Uloom Saharanpur",
+      "location": "Saharanpur, UP, India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "content_type": "institution_site",
+      "status": "no_usable_archive",
+      "cdn_fronting": "Plain Apache",
+      "last_checked": "2026-12-14",
+      "notes": "No sitemap or public fatwa archive found at standard paths."
+    },
+    {
+      "domain": "darultahqiq.com",
+      "website": "https://darultahqiq.com/",
+      "institution": "Darul Tahqiq",
+      "location": "Pakistan / Global",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "content_type": "research_articles",
+      "status": "non_qa_candidate",
+      "cdn_fronting": "LiteSpeed",
+      "last_checked": "2026-12-14",
+      "notes": "Academic research articles (tahqiq), not fatwa Q&A."
+    },
+    {
+      "domain": "ifa-india.org",
+      "website": "https://ifa-india.org/",
+      "institution": "Islamic Fiqh Academy (India)",
+      "location": "New Delhi, India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi / Multi-Scholar",
+      "fiqh_madhab": "Hanafi / Multi-Madhab",
+      "languages": [
+        "en",
+        "ur",
+        "ar"
+      ],
+      "content_type": "fiqh_resolutions",
+      "status": "non_qa_candidate",
+      "cdn_fronting": "Plain Apache",
+      "last_checked": "2026-12-14",
+      "notes": "Collective fiqh academy resolutions and seminar papers."
+    },
+    {
+      "domain": "islamicfiqh.net",
+      "website": "https://islamicfiqh.net/en",
+      "institution": "Islamic Fiqh Academy (OIC / Jeddah)",
+      "location": "Jeddah, Saudi Arabia",
+      "sect": "Sunni",
+      "sub_sect": "Multi-Madhab",
+      "fiqh_madhab": "Multi-Madhab",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "content_type": "videos_and_resolutions",
+      "status": "dropped_video_only",
+      "estimated_records": "4,411 /en/videos/ URLs",
+      "cdn_fronting": "Cloudflare",
+      "last_checked": "2026-12-14",
+      "notes": "English sitemap is all /en/videos/ URLs with almost no text to archive."
+    },
+    {
+      "domain": "dawateislami.net",
+      "website": "https://www.dawateislami.net/",
+      "institution": "Dawat-e-Islami (Maktaba-tul-Madinah)",
+      "location": "Karachi, Pakistan (HQ)",
+      "sect": "Sunni",
+      "sub_sect": "Barelvi (Ahle Sunnat)",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "content_type": "books_pdf",
+      "status": "non_qa_candidate",
+      "notes": "Large PDF book library; requires PDF/OCR pipeline."
+    },
+    {
+      "domain": "darululoom-deoband.com",
+      "website": "https://darululoom-deoband.com/",
+      "institution": "Darul Uloom Deoband (Monthly Journal)",
+      "location": "Deoband, UP, India",
+      "sect": "Sunni",
+      "sub_sect": "Deobandi",
+      "fiqh_madhab": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "content_type": "journal_articles_and_pdf",
+      "status": "non_qa_candidate",
+      "notes": "Official institutional site / monthly journal; fatwas live on darulifta-deoband.com."
+    },
+    {
+      "domain": "archive.org",
+      "website": "https://archive.org/",
+      "institution": "Internet Archive (Classical Fatawa PDFs)",
+      "location": "Global",
+      "sect": "Sunni",
+      "sub_sect": "Multi-School (depends on book)",
+      "fiqh_madhab": "Multi-Madhab",
+      "languages": [
+        "ur",
+        "ar",
+        "en"
+      ],
+      "content_type": "scanned_books_pdf",
+      "status": "non_qa_candidate",
+      "notes": "Hosts scanned classical collections such as Fatawa Rahimiyyah, Fatawa Darul Uloom Deoband, and Fatawa Razawiyyah."
+    }
+  ],
+  "deferred_islamqa_info_mirrors": [
+    {
+      "lang_code": "es",
+      "language": "Spanish",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/es",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 5579,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "zh",
+      "language": "Chinese",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/zh",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 3805,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "ug",
+      "language": "Uyghur",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/ug",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 2463,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "pt",
+      "language": "Portuguese",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/pt",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 2167,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "ru",
+      "language": "Russian",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/ru",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 2141,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "ge",
+      "language": "Georgian",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/ge",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 2058,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "hi",
+      "language": "Hindi",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/hi",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 1926,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "bn",
+      "language": "Bengali",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/bn",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 1772,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "fa",
+      "language": "Persian",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/fa",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 1573,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "tg",
+      "language": "Tajik",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/tg",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 1159,
+      "status": "deferred"
+    },
+    {
+      "lang_code": "ta",
+      "language": "Tamil",
+      "domain": "islamqa.info",
+      "url": "https://islamqa.info/ta",
+      "sect": "Sunni",
+      "sub_sect": "Salafi / Ahl-e-Hadees",
+      "fiqh_madhab": "Non-madhab (Athari / Salafi)",
+      "estimated_urls": 139,
+      "status": "deferred"
+    }
+  ],
+  "unique_domains_summary": [
+    {
+      "domain": "albalagh.net",
+      "website": "https://albalagh.net/",
+      "institutions": [
+        "Albalagh.net"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 507
+    },
+    {
+      "domain": "alikhlasonline.com",
+      "website": "https://alikhlasonline.com/",
+      "institutions": [
+        "Darulifta Al-Ikhlas"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "darulifta_al_ikhlas_karachi"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": true,
+      "total_corpus_records": 14731,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "aljamiatulashrafia.in",
+      "website": "https://aljamiatulashrafia.in/",
+      "institutions": [
+        "Darul Ifta Al-Jamiatul Ashrafia"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Barelvi (Ahle Sunnat)"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "al_jamiatul_ashrafia_mubarakpur"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 2416,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "almuftionline.com",
+      "website": "https://almuftionline.com/",
+      "institutions": [
+        "Al Mufti Online — Darul Ifta Jamiatur Rasheed"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "almuftionline_jamiatur_rasheed_karachi"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": true,
+      "total_corpus_records": 16429,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "askimam.org",
+      "website": "https://askimam.org/",
+      "institutions": [
+        "Askimam.org"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 20000
+    },
+    {
+      "domain": "askmahad.org",
+      "website": "https://askmahad.org/",
+      "institutions": [
+        "Ask Mahad — Mahad-ul-Faqeer Al-Islami"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "askmahad_mahad_ul_faqeer_jhang"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 3029,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "askmufti.co.za",
+      "website": "https://askmufti.co.za/",
+      "institutions": [
+        "Askmufti.co.za"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 1604
+    },
+    {
+      "domain": "askourimam.com",
+      "website": "https://askourimam.com/",
+      "institutions": [
+        "AskOurImam.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 173
+    },
+    {
+      "domain": "assimalhakeem.net",
+      "website": "https://assimalhakeem.net/",
+      "institutions": [
+        "Sheikh Assim Al-Hakeem"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Salafi / Ahl-e-Hadees"
+      ],
+      "fiqh_madhabs": [
+        "Non-madhab (Athari / Salafi)"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "assimalhakeem_net"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 23320,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "banuri.edu.pk",
+      "website": "https://banuri.edu.pk/",
+      "institutions": [
+        "Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "jamia_uloom_islamia_banuri_town_karachi"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 68830,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "binbayyah.net",
+      "website": "https://binbayyah.net/",
+      "institutions": [
+        "BinBayyah.net"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Traditional Sunni"
+      ],
+      "fiqh_madhabs": [
+        "Maliki"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 175
+    },
+    {
+      "domain": "binbaz.org.sa",
+      "website": "https://binbaz.org.sa/",
+      "institutions": [
+        "Shaykh Ibn Baz Official Archive"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Salafi / Ahl-e-Hadees"
+      ],
+      "fiqh_madhabs": [
+        "Non-madhab (Athari / Salafi)"
+      ],
+      "languages": [
+        "ar"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "binbaz_org_sa"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 24129,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "binothaimeen.net",
+      "website": "https://binothaimeen.net/",
+      "institutions": [
+        "Shaykh Ibn Uthaymeen Official Archive"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Salafi / Ahl-e-Hadees"
+      ],
+      "fiqh_madhabs": [
+        "Non-madhab (Athari / Salafi)"
+      ],
+      "languages": [
+        "ar"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "binothaimeen_net"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 14278,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "councilofulama.co.za",
+      "website": "https://councilofulama.co.za/",
+      "institutions": [
+        "CouncilofUlama.co.za"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 765
+    },
+    {
+      "domain": "dar-alifta.org",
+      "website": "https://dar-alifta.org/",
+      "institutions": [
+        "Dar al-Ifta al-Misriyyah (English)"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Multi-Madhab"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi / Shafi'i / Maliki"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "dar_alifta_org"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 1939,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "darulfiqh.com",
+      "website": "https://darulfiqh.com/",
+      "institutions": [
+        "Darul Fiqh (Mufti Faraz Adam)",
+        "Darulfiqh.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Hanafi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "darulfiqh_com"
+      ],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 470,
+      "islamqa_org_records": 431
+    },
+    {
+      "domain": "darulifta-deoband.com",
+      "website": "https://darulifta-deoband.com/",
+      "institutions": [
+        "Darul Uloom Deoband — Darul Ifta",
+        "Darulifta-Deoband.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "darul_uloom_deoband"
+      ],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": true,
+      "total_corpus_records": 70282,
+      "islamqa_org_records": 8954
+    },
+    {
+      "domain": "darulifta.info",
+      "website": "https://darulifta.info/",
+      "institutions": [
+        "Darul Ifta Jamia Ashrafia Lahore",
+        "Darul Ifta Darul Uloom Waqf Deoband",
+        "Darul Ifta Sadiqabad",
+        "Darul Ifta Jamia Khair-ul-Madaris",
+        "Darul Ifta Jamia Ashraful Madaris",
+        "Darul Ifta Jamia Darul Uloom Yaseenul Quran",
+        "Darul Ifta Darul Uloom Haqqania",
+        "Darulifta.info Multi-Institution Hub (Shared Scraper for 9 Missing Darul Iftas)",
+        "Darulifta Deoband Waqf"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [
+        "jamia_ashrafia_lahore",
+        "darul_uloom_waqf_deoband",
+        "darul_ifta_sadiqabad",
+        "jamia_khairul_madaris_multan",
+        "jamia_ashraful_madaris_karachi",
+        "jamia_darul_uloom_yaseenul_quran_karachi",
+        "darul_uloom_haqqania_akora_khattak",
+        "darulifta_info_multi_darulifta"
+      ],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 2021,
+      "islamqa_org_records": 337
+    },
+    {
+      "domain": "daruliftaa.com",
+      "website": "https://daruliftaa.com/",
+      "institutions": [
+        "Daruliftaa.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 637
+    },
+    {
+      "domain": "daruliftaa.us",
+      "website": "https://daruliftaa.us/",
+      "institutions": [
+        "Darul Iftaa Chicago"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 239
+    },
+    {
+      "domain": "daruliftaamw.com",
+      "website": "https://daruliftaamw.com/",
+      "institutions": [
+        "DaruliftaaMW.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 106
+    },
+    {
+      "domain": "daruliftaazambia.com",
+      "website": "https://daruliftaazambia.com/",
+      "institutions": [
+        "DaruliftaaZambia.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 590
+    },
+    {
+      "domain": "daruliftabirmingham.co.uk",
+      "website": "https://daruliftabirmingham.co.uk/",
+      "institutions": [
+        "Darul Ifta Birmingham",
+        "DarulIftaBirmingham"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "darul_ifta_birmingham"
+      ],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 9547,
+      "islamqa_org_records": 6154
+    },
+    {
+      "domain": "darulihsan.com",
+      "website": "https://darulihsan.com/",
+      "institutions": [
+        "Darulihsan.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 229
+    },
+    {
+      "domain": "darululoomkarachi.edu.pk",
+      "website": "https://darululoomkarachi.edu.pk/",
+      "institutions": [
+        "Darul Ifta Jamia Darul Uloom Karachi"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [
+        "jamia_darul_uloom_karachi"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": true,
+      "total_corpus_records": 1035,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "darululoomtt.net",
+      "website": "https://darululoomtt.net/",
+      "institutions": [
+        "DarulUloomTT.net"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 1821
+    },
+    {
+      "domain": "efiqh.com",
+      "website": "https://efiqh.com/",
+      "institutions": [
+        "eFiqh.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 63
+    },
+    {
+      "domain": "farooqia.com",
+      "website": "https://farooqia.com/",
+      "institutions": [
+        "Darul Ifta Jamia Farooqia"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "jamia_farooqia_karachi"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": true,
+      "total_corpus_records": 3861,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "fatwa-online.com",
+      "website": "https://fatwa-online.com/",
+      "institutions": [
+        "Fatwa-Online"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Salafi / Ahl-e-Hadees"
+      ],
+      "fiqh_madhabs": [
+        "Non-madhab (Athari / Salafi)"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "fatwa_online_com"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 1693,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "fatwa-tt.com",
+      "website": "https://fatwa-tt.com/",
+      "institutions": [
+        "Fatwa-TT.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 344
+    },
+    {
+      "domain": "fatwa.ca",
+      "website": "https://fatwa.ca/",
+      "institutions": [
+        "Fatwa.ca"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 228
+    },
+    {
+      "domain": "fatwa.org.au",
+      "website": "https://fatwa.org.au/",
+      "institutions": [
+        "Fatwa.org.au"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 368
+    },
+    {
+      "domain": "fatwaa.com",
+      "website": "https://fatwaa.com/",
+      "institutions": [
+        "Fatwaa.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 1081
+    },
+    {
+      "domain": "fatwacentre.org",
+      "website": "https://fatwacentre.org/",
+      "institutions": [
+        "FatwaCentre.org"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Hanafi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 484
+    },
+    {
+      "domain": "fatwaqa.com",
+      "website": "https://fatwaqa.com/",
+      "institutions": [
+        "Darul Ifta Ahlesunnat (Dawat-e-Islami)"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Barelvi (Ahle Sunnat)"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "darulifta_ahlesunnat_dawateislami_fatwaqa"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 14314,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "hadithanswers.com",
+      "website": "https://hadithanswers.com/",
+      "institutions": [
+        "HadithAnswers.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 5056
+    },
+    {
+      "domain": "hanbalidisciples.com",
+      "website": "https://hanbalidisciples.com/",
+      "institutions": [
+        "HanbaliDisciples.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Traditional Sunni"
+      ],
+      "fiqh_madhabs": [
+        "Hanbali"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 172
+    },
+    {
+      "domain": "islamicportal.co.uk",
+      "website": "https://islamicportal.co.uk/",
+      "institutions": [
+        "IslamicPortal.co.uk"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 973
+    },
+    {
+      "domain": "islamicsolutions.org",
+      "website": "https://islamicsolutions.org/",
+      "institutions": [
+        "IslamicSolutions.org"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 143
+    },
+    {
+      "domain": "islamqa.info",
+      "website": "https://islamqa.info/",
+      "institutions": [
+        "Islam Q&A — Urdu (islamqa.info)",
+        "Islam Q&A — English (islamqa.info)",
+        "Islam Q&A — Arabic (islamqa.info)",
+        "Islam Q&A — French (islamqa.info)",
+        "Islam Q&A — Indonesian (islamqa.info)",
+        "Islam Q&A — Turkish (islamqa.info)"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Salafi / Ahl-e-Hadees"
+      ],
+      "fiqh_madhabs": [
+        "Non-madhab (Athari / Salafi)"
+      ],
+      "languages": [
+        "ar",
+        "en",
+        "fr",
+        "id",
+        "tr",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "islamqa_info_urdu",
+        "islamqa_info_english",
+        "islamqa_info_arabic",
+        "islamqa_info_french",
+        "islamqa_info_indonesian",
+        "islamqa_info_turkish"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 74809,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "islamqa.org",
+      "website": "https://islamqa.org/",
+      "institutions": [
+        "IslamQA.org — Multi-Madhab Fatwa Hub"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Multi-Madhab"
+      ],
+      "fiqh_madhabs": [
+        "Multi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "islamqa_org_hub"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 97641,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "islamweb.net",
+      "website": "https://islamweb.net/",
+      "institutions": [
+        "IslamWeb Fatwa Center — English",
+        "IslamWeb Fatwa Center — Arabic"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Multi-Madhab"
+      ],
+      "fiqh_madhabs": [
+        "Multi-Madhab"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "islamweb_english",
+        "islamweb_arabic"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 96520,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "jamiat.org.za",
+      "website": "https://jamiat.org.za/",
+      "institutions": [
+        "Jamiatul Ulama KZN — Fatwa Department"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "jamiat_ulama_kzn"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 1533,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "mathabah.org",
+      "website": "https://mathabah.org/",
+      "institutions": [
+        "Mathabah Institute (Mufti Yusuf Badat)",
+        "Mathabah.org"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "mathabah_org"
+      ],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 706,
+      "islamqa_org_records": 607
+    },
+    {
+      "domain": "muftionline.co.za",
+      "website": "https://muftionline.co.za/",
+      "institutions": [
+        "Muftionline.co.za"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 21941
+    },
+    {
+      "domain": "muftisays.com",
+      "website": "https://muftisays.com/",
+      "institutions": [
+        "Muftisays.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Hanafi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 1822
+    },
+    {
+      "domain": "muslimacoaching.com",
+      "website": "https://muslimacoaching.com/",
+      "institutions": [
+        "MuslimaCoaching.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Hanafi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 57
+    },
+    {
+      "domain": "onlinefatawa.com",
+      "website": "https://onlinefatawa.com/",
+      "institutions": [
+        "Darul Ifta Jamia Binoria Aalamia",
+        "Jamia Binoria"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [
+        "jamia_binoria_aalamia_onlinefatawa"
+      ],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": true,
+      "total_corpus_records": 16935,
+      "islamqa_org_records": 845
+    },
+    {
+      "domain": "qibla.com",
+      "website": "https://qibla.com/",
+      "institutions": [
+        "Qibla.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Traditional Sunni"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi",
+        "Shafi'i"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 4483
+    },
+    {
+      "domain": "sabeelurrashad.com",
+      "website": "https://sabeelurrashad.com/",
+      "institutions": [
+        "Darul Uloom Sabeel-ur-Rashad — Bangalore"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "sabeel_ur_rashad_bangalore"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 119,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "seekersguidance.org",
+      "website": "https://seekersguidance.org/",
+      "institutions": [
+        "SeekersGuidance Answers",
+        "Seekersguidance.org"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Multi-Scholar"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi",
+        "Maliki",
+        "Multi",
+        "Shafi'i"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "seekersguidance_answers"
+      ],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 17076,
+      "islamqa_org_records": 8761
+    },
+    {
+      "domain": "shafiifiqh.com",
+      "website": "https://shafiifiqh.com/",
+      "institutions": [
+        "Shafiifiqh.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Traditional Sunni"
+      ],
+      "fiqh_madhabs": [
+        "Shafi'i"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 293
+    },
+    {
+      "domain": "shariahboard.org",
+      "website": "https://shariahboard.org/",
+      "institutions": [
+        "ShariahBoard.org"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 2038
+    },
+    {
+      "domain": "thehanbalimadhhab.com",
+      "website": "https://thehanbalimadhhab.com/",
+      "institutions": [
+        "TheHanbaliMadhhab.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Traditional Sunni"
+      ],
+      "fiqh_madhabs": [
+        "Hanbali"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 10
+    },
+    {
+      "domain": "themufti.com",
+      "website": "https://themufti.com/",
+      "institutions": [
+        "TheMufti.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 816
+    },
+    {
+      "domain": "usmaniapsh.com",
+      "website": "https://usmaniapsh.com/",
+      "institutions": [
+        "Darul Ifta Jamia Usmania"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "jamia_usmania_peshawar"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": true,
+      "total_corpus_records": 7613,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "yasinullah.github.io",
+      "website": "https://yasinullah.github.io/",
+      "institutions": [
+        "Maktaba Jibreel — Fatawa & Fiqh Topic Index"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "status": "active_in_corpus",
+      "in_corpus_standalone": true,
+      "in_corpus_folders": [
+        "maktaba_jibreel_topic_index"
+      ],
+      "in_islamqa_org_hub": false,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 220604,
+      "islamqa_org_records": 0
+    },
+    {
+      "domain": "zamzamacademy.com",
+      "website": "https://zamzamacademy.com/",
+      "institutions": [
+        "ZamzamAcademy.com"
+      ],
+      "sect": "Sunni",
+      "sub_sects": [
+        "Deobandi"
+      ],
+      "fiqh_madhabs": [
+        "Hanafi"
+      ],
+      "languages": [
+        "en"
+      ],
+      "status": "mirrored_in_islamqa_org",
+      "in_corpus_standalone": false,
+      "in_corpus_folders": [],
+      "in_islamqa_org_hub": true,
+      "in_darulifta_info_hub": false,
+      "total_corpus_records": 0,
+      "islamqa_org_records": 78
+    }
+  ],
+  "name_confusion_notes": [
+    {
+      "pair": [
+        "islamqa.info",
+        "islamqa.org"
+      ],
+      "explanation": "islamqa.info is Salafi / Ahl-e-Hadees (no madhab taqlid, founded by Shaykh Muhammad Salih al-Munajjid). islamqa.org is a Sunni Multi-Madhab aggregator (Hanafi/Shafi'i/Maliki/Hanbali) of 47 Darul Iftas."
+    },
+    {
+      "pair": [
+        "daruliftaa.com",
+        "daruliftaa.net"
+      ],
+      "explanation": "daruliftaa.com is Mufti Muhammad ibn Adam al-Kawthari (Leicester, UK, Deobandi/Hanafi). daruliftaa.net is unrelated and had SSL errors."
+    },
+    {
+      "pair": [
+        "darulifta-deoband.com",
+        "darulifta.info"
+      ],
+      "explanation": "darulifta-deoband.com is Darul Uloom Deoband's official Darul Ifta. darulifta.info is a third-party multi-institution Urdu hub hosting 14 Darul Iftas."
+    },
+    {
+      "pair": [
+        "muftionline.co.za",
+        "almuftionline.com"
+      ],
+      "explanation": "muftionline.co.za is South African Deobandi (mirrored on islamqa.org). almuftionline.com is Jamia-tur-Rasheed Karachi (Deobandi, standalone in corpus)."
+    },
+    {
+      "pair": [
+        "daruliftaahlesunnat.net",
+        "fatwaqa.com"
+      ],
+      "explanation": "Both are Barelvi (Ahle Sunnat) / Dawat-e-Islami; daruliftaahlesunnat.net is the current platform while fatwaqa.com is the older platform already scraped in this corpus."
+    },
+    {
+      "pair": [
+        "jamiat.org.za",
+        "jamiatulama.org"
+      ],
+      "explanation": "jamiat.org.za is Jamiatul Ulama KZN (South Africa, Deobandi/Hanafi). jamiatulama.org is Jamiat Ulama-i-Hind (India, separate body)."
+    },
+    {
+      "pair": [
+        "darulfiqh.com",
+        "darulifta.info"
+      ],
+      "explanation": "Unrelated organizations; darulfiqh.com is Mufti Faraz Adam (UK, Islamic finance / Hanafi)."
+    },
+    {
+      "pair": [
+        "askmufti.co.za",
+        "askmufti.co.uk"
+      ],
+      "explanation": "askmufti.co.za is Mufti Yusuf Laher (South Africa, mirrored in islamqa.org). askmufti.co.uk is a separate UK site that timed out on probe."
+    }
+  ]
+}

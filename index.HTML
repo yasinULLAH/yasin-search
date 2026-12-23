@@ -1,0 +1,3258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#047857">
+  <meta name="description" content="Yasin Islamic Search — Mobile-first Sunni Fatawa, Q&A, Quran & Hadith multi-site search & Google AI Summary prompt engine covering 70+ authentic Islamic sources and 887,874+ indexed records.">
+  <title>Yasin Islamic Search — Sunni Fatawa &amp; AI Summary Engine</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047857'/%3E%3Cpath d='M32 14l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z' fill='%23ffffff' opacity='0.95'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F3F6F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E8EFEA;
+      --bg-elevated: #FFFFFF;
+      --text-primary: #0D1B14;
+      --text-secondary: #2D4036;
+      --text-muted: #4C6357;
+      --border-color: #C7D6CD;
+      --border-strong: #93B09F;
+      --accent: #047857;
+      --accent-hover: #065F46;
+      --accent-soft: #D1FAE5;
+      --accent-text: #064E3B;
+      --ai-accent: #1D4ED8;
+      --ai-hover: #1E40AF;
+      --ai-soft: #DBEAFE;
+      --ai-text: #1E3A8A;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --shadow-sm: 0 1px 2px rgba(13, 27, 20, 0.06);
+      --shadow-md: 0 4px 14px rgba(13, 27, 20, 0.08);
+      --arabic-font: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+    }
+
+    html[data-theme="parchment"] {
+      --bg-canvas: #F8F3E8;
+      --bg-surface: #FFFDF8;
+      --bg-subtle: #EFE6D4;
+      --bg-elevated: #FFFDF8;
+      --text-primary: #1B140C;
+      --text-secondary: #3D2E1E;
+      --text-muted: #5C4934;
+      --border-color: #D7C8AF;
+      --border-strong: #AD9675;
+      --accent: #8C4A19;
+      --accent-hover: #6E3810;
+      --accent-soft: #FDEBD0;
+      --accent-text: #5E2E0C;
+      --ai-accent: #1E40AF;
+      --ai-hover: #1E3A8A;
+      --ai-soft: #DBEAFE;
+      --ai-text: #1E3A8A;
+      --danger: #991B1B;
+      --danger-soft: #FEE2E2;
+      --warn: #92400E;
+      --warn-soft: #FEF3C7;
+    }
+
+    html[data-theme="ink"] {
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-elevated: #FFFFFF;
+      --text-primary: #000000;
+      --text-secondary: #111827;
+      --text-muted: #374151;
+      --border-color: #111827;
+      --border-strong: #000000;
+      --accent: #111827;
+      --accent-hover: #000000;
+      --accent-soft: #E5E7EB;
+      --accent-text: #000000;
+      --ai-accent: #1D4ED8;
+      --ai-hover: #1E40AF;
+      --ai-soft: #DBEAFE;
+      --ai-text: #1E3A8A;
+      --danger: #991B1B;
+      --danger-soft: #FEE2E2;
+      --warn: #78350F;
+      --warn-soft: #FEF3C7;
+    }
+
+    html[data-theme="slate"] {
+      --bg-canvas: #0B1120;
+      --bg-surface: #131C31;
+      --bg-subtle: #1D2942;
+      --bg-elevated: #19243B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #E2E8F0;
+      --text-muted: #CBD5E1;
+      --border-color: #2E3F5E;
+      --border-strong: #4B628A;
+      --accent: #10B981;
+      --accent-hover: #059669;
+      --accent-soft: #064E3B;
+      --accent-text: #A7F3D0;
+      --ai-accent: #3B82F6;
+      --ai-hover: #2563EB;
+      --ai-soft: #1E3A8A;
+      --ai-text: #BFDBFE;
+      --danger: #F87171;
+      --danger-soft: #450A0A;
+      --warn: #FBBF24;
+      --warn-soft: #451A03;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .font-arabic {
+      font-family: var(--arabic-font);
+      line-height: 1.85;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subtle-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ai {
+      background-color: var(--ai-accent);
+      color: #FFFFFF;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-ai:hover { background-color: var(--ai-hover); }
+    .btn-ai:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .chip {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-color);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text-primary); }
+    .chip.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .input-field {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .input-field::placeholder { color: var(--text-muted); opacity: 0.85; }
+
+    /* Mobile fixed bottom tab bar (top header is intentionally NON-sticky) */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-top: 1.5px solid var(--border-color);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-item {
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+    .nav-item.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .nav-item.active .nav-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .desktop-rail {
+      background-color: var(--bg-surface);
+      border-right: 1.5px solid var(--border-color);
+    }
+    .desktop-nav-btn {
+      color: var(--text-secondary);
+      border: 1.5px solid transparent;
+    }
+    .desktop-nav-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .desktop-nav-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .modal-backdrop {
+      background-color: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .toast-enter {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop Adaptive Navigation Rail (>= 1024px) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 desktop-rail p-4 gap-5">
+      <div class="flex items-center gap-3 px-2 pt-1">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent); color: #fff;">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-base leading-tight truncate">Yasin Search</div>
+          <div class="text-xs font-medium truncate" style="color: var(--text-muted);">Sunni Fatawa &amp; AI Engine</div>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-1.5" aria-label="Primary Navigation">
+        <button type="button" data-tab="search" class="desktop-nav-btn active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+          <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+          <span>Search Fatawa</span>
+        </button>
+        <button type="button" data-tab="sources" class="desktop-nav-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-left">
+          <span class="flex items-center gap-3">
+            <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+            <span>Sources Directory</span>
+          </span>
+          <span id="desktopSourceBadge" class="text-xs font-bold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-text);">17</span>
+        </button>
+        <button type="button" data-tab="hubs" class="desktop-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+          <i data-lucide="library" class="w-4 h-4 shrink-0"></i>
+          <span>Hubs &amp; Guide</span>
+        </button>
+        <button type="button" data-tab="saved" class="desktop-nav-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-left">
+          <span class="flex items-center gap-3">
+            <i data-lucide="bookmark" class="w-4 h-4 shrink-0"></i>
+            <span>History &amp; Saved</span>
+          </span>
+          <span id="desktopSavedBadge" class="text-xs font-bold px-2 py-0.5 rounded-full hidden" style="background-color: var(--bg-subtle); color: var(--text-secondary);">0</span>
+        </button>
+        <button type="button" data-tab="settings" class="desktop-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+          <span>Settings &amp; Themes</span>
+        </button>
+      </nav>
+
+      <div class="mt-auto space-y-3">
+        <div class="subtle-box rounded-xl p-3 text-xs space-y-1">
+          <div class="font-bold" style="color: var(--text-primary);">Grounded Sunni Corpus</div>
+          <div style="color: var(--text-muted);">70 verified sites &bull; 887,874 indexed records across 41 datasets</div>
+        </div>
+        <button type="button" id="desktopThemeCycleBtn" class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold">
+          <span class="flex items-center gap-2">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+            <span>Switch Theme</span>
+          </span>
+          <span id="desktopThemeName" class="font-bold">Emerald</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="flex-1 min-w-0 pb-24 lg:pb-10">
+      <!-- Non-Sticky Top Header (scrolls cleanly out of view on mobile) -->
+      <header class="px-4 pt-4 pb-2 max-w-5xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 lg:hidden" style="background-color: var(--accent); color: #fff;">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight truncate">Yasin Islamic Search</h1>
+            <p class="text-xs font-medium truncate" style="color: var(--text-muted);">Sect-Filtered Fatawa Search &amp; Google AI Summary Engine</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="headerSourcesPill" class="chip px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5" title="Manage active websites">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span id="headerSourceCount">17 sites</span>
+          </button>
+          <button type="button" id="headerThemeBtn" class="btn-secondary w-9 h-9 rounded-xl flex items-center justify-center" title="Switch Theme" aria-label="Switch Theme">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="px-4 py-2 max-w-5xl mx-auto">
+        <!-- ==================== TAB 1: SEARCH & AI SUMMARY ==================== -->
+        <section id="view-search" class="space-y-4">
+          <!-- Main Search Composer Card -->
+          <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label for="searchInput" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">
+                Ask a Mas'alah or Search Fatawa
+              </label>
+              <div class="flex items-center gap-1.5">
+                <span id="dirIndicator" class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-soft); color: var(--accent-text);">RTL</span>
+                <button type="button" id="toggleKeyboardBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1" title="Toggle Urdu/Arabic Quick Keypad">
+                  <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Keypad</span>
+                </button>
+                <button type="button" id="voiceLangCycleBtn" class="btn-secondary px-2 py-1 rounded-lg text-xs font-bold" title="Tap to switch voice language (UR / AR / EN)">
+                  <span id="voiceLangLabel">UR</span>
+                </button>
+                <button type="button" id="voiceSearchBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1" title="Start Voice Input" aria-label="Start Voice Input">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Input + Dynamic Trailing Clear Button -->
+            <div class="relative">
+              <input
+                type="text"
+                id="searchInput"
+                value="مسبوق"
+                autocomplete="off"
+                placeholder="Type mas'alah in Urdu, Arabic, or English (e.g. مسبوق, Zakat on gold)..."
+                class="input-field font-arabic w-full rounded-xl px-4 py-3.5 text-lg sm:text-xl font-medium"
+              >
+              <button
+                type="button"
+                id="clearQueryBtn"
+                class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center hover:opacity-80"
+                style="color: var(--text-muted);"
+                title="Clear search"
+                aria-label="Clear search"
+              >
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div id="queryErrorMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-lg" style="background-color: var(--danger-soft); color: var(--danger);"></div>
+
+            <!-- Collapsible Urdu/Arabic Quick Keypad -->
+            <div id="virtualKeypadPanel" class="hidden subtle-box rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold" style="color: var(--text-secondary);">
+                <span>Quick Urdu / Arabic Fiqh Terms</span>
+                <button type="button" id="closeKeypadBtn" class="text-xs underline">Hide</button>
+              </div>
+              <div id="keypadGrid" class="flex flex-wrap gap-1.5" dir="rtl"></div>
+            </div>
+
+            <!-- Quick Topic Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <span class="text-xs font-bold shrink-0 mr-1" style="color: var(--text-muted);">Quick:</span>
+              <button type="button" class="quick-topic chip font-arabic text-xs px-3 py-1 rounded-full" data-q="مسبوق">مسبوق</button>
+              <button type="button" class="quick-topic chip font-arabic text-xs px-3 py-1 rounded-full" data-q="سجدہ سہو">سجدہ سہو</button>
+              <button type="button" class="quick-topic chip font-arabic text-xs px-3 py-1 rounded-full" data-q="زکوۃ کا نصاب">زکوۃ کا نصاب</button>
+              <button type="button" class="quick-topic chip font-arabic text-xs px-3 py-1 rounded-full" data-q="قصر نماز">قصر نماز</button>
+              <button type="button" class="quick-topic chip text-xs px-3 py-1 rounded-full" data-q="Zakat on gold">Zakat on gold</button>
+              <button type="button" class="quick-topic chip text-xs px-3 py-1 rounded-full" data-q="Qasr prayer distance">Qasr prayer</button>
+              <button type="button" class="quick-topic chip font-arabic text-xs px-3 py-1 rounded-full" data-q="الجمع بين الصلاتين">الجمع بين الصلاتين</button>
+            </div>
+
+            <!-- Primary Action Row: Restricted Search + Google AI Summary + Normal Google -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <button type="button" id="mainSearchBtn" class="btn-primary py-3.5 px-3 rounded-xl font-bold text-sm sm:text-[13px] md:text-sm flex items-center justify-center gap-2 shadow-sm">
+                <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+                <span id="mainSearchBtnLabel" class="truncate">Search 17 Sites on Google</span>
+              </button>
+              <button type="button" id="mainAiSummaryBtn" class="btn-ai py-3.5 px-3 rounded-xl font-bold text-sm sm:text-[13px] md:text-sm flex items-center justify-center gap-2 shadow-sm">
+                <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+                <span id="mainAiBtnLabel" class="truncate">Google AI Summary + Sources</span>
+              </button>
+              <button type="button" id="mainNormalGoogleBtn" class="btn-secondary py-3.5 px-3 rounded-xl font-bold text-sm sm:text-[13px] md:text-sm flex items-center justify-center gap-2 shadow-sm" title="Unrestricted normal Google search (no site filters)">
+                <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">Normal Google Search</span>
+              </button>
+            </div>
+
+            <!-- Secondary Quick Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="bookmarkQueryBtn" class="btn-secondary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5" title="Save this query">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                <span>Save</span>
+              </button>
+              <button type="button" id="toggleAdvancedBtn" class="btn-secondary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5" title="Advanced search modifiers">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>Filters</span>
+              </button>
+              <button type="button" id="toggleDirectLinksBtn" class="btn-secondary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5" title="Open official site links directly">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Direct Site Links</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Advanced Filters Drawer -->
+            <div id="advancedFiltersPanel" class="hidden subtle-box rounded-xl p-3.5 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <label class="flex items-center gap-2.5 cursor-pointer text-sm font-semibold p-2 rounded-lg" style="background-color: var(--bg-surface); border: 1px solid var(--border-color);">
+                  <input type="checkbox" id="exactPhraseToggle" class="w-4 h-4 accent-emerald-700">
+                  <span>Exact phrase (<code class="text-xs">"..."</code>)</span>
+                </label>
+
+                <div class="space-y-1">
+                  <label for="excludeInput" class="text-xs font-bold" style="color: var(--text-muted);">Exclude words</label>
+                  <input type="text" id="excludeInput" placeholder="e.g. forum video" class="input-field w-full rounded-lg px-3 py-1.5 text-sm">
+                </div>
+
+                <div class="space-y-1">
+                  <label for="filetypeSelect" class="text-xs font-bold" style="color: var(--text-muted);">File Format</label>
+                  <select id="filetypeSelect" class="input-field w-full rounded-lg px-3 py-1.5 text-sm font-medium">
+                    <option value="">All Web Pages &amp; PDFs</option>
+                    <option value="pdf">PDF Fatwas &amp; Books Only</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1">
+                  <label for="dateRangeSelect" class="text-xs font-bold" style="color: var(--text-muted);">Time Range (Google)</label>
+                  <select id="dateRangeSelect" class="input-field w-full rounded-lg px-3 py-1.5 text-sm font-medium">
+                    <option value="">Any Time</option>
+                    <option value="d">Past 24 Hours</option>
+                    <option value="w">Past Week</option>
+                    <option value="m">Past Month</option>
+                    <option value="y">Past Year</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1">
+                  <label for="langFilterSelect" class="text-xs font-bold" style="color: var(--text-muted);">Result Language (Google)</label>
+                  <select id="langFilterSelect" class="input-field w-full rounded-lg px-3 py-1.5 text-sm font-medium">
+                    <option value="">Any Language</option>
+                    <option value="lang_ur">Urdu (اردو)</option>
+                    <option value="lang_en">English</option>
+                    <option value="lang_ar">Arabic (العربية)</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1">
+                  <label for="engineSelect" class="text-xs font-bold" style="color: var(--text-muted);">Search Engine</label>
+                  <select id="engineSelect" class="input-field w-full rounded-lg px-3 py-1.5 text-sm font-medium">
+                    <option value="google">Google Search (Recommended)</option>
+                    <option value="ddg">DuckDuckGo</option>
+                    <option value="bing">Bing</option>
+                    <option value="yandex">Yandex</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" id="resetFiltersBtn" class="text-xs font-bold underline" style="color: var(--text-muted);">Reset Filters</button>
+                <span class="text-xs font-medium" style="color: var(--text-muted);">Launch: <strong id="launchModeIndicator">New Tab</strong></span>
+              </div>
+            </div>
+
+            <!-- Collapsible Direct Site Links Panel -->
+            <div id="directLinksPanel" class="hidden subtle-box rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Direct Links to Currently Selected Sites</span>
+                <button type="button" id="closeDirectLinksBtn" class="text-xs font-bold underline" style="color: var(--text-muted);">Hide</button>
+              </div>
+              <div id="directLinksGrid" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SECT, MADHAB & SPECIFIC SITES SELECTOR ==================== -->
+          <div class="surface-card rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h2 class="text-sm font-extrabold flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4" style="color: var(--accent);"></i>
+                  <span>Choose Your Sect, Madhab or Specific Darul Iftas</span>
+                </h2>
+                <p class="text-xs" style="color: var(--text-muted);">Tap a school or madhab to auto-scope both Google Search and AI Summary citations.</p>
+              </div>
+              <button type="button" id="goToSourcesBtn" class="text-xs font-bold flex items-center gap-1 shrink-0" style="color: var(--accent);">
+                <span>Customize All 70</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Sect Pills -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">1. Sect / Maslak</div>
+              <div id="sectScopeChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Madhab Pills -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">2. Fiqh Madhab</div>
+              <div id="madhabScopeChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Smart Presets -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">3. Quick Curated Packs</div>
+              <div id="presetChipsContainer" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Active Selected Sites / Iftas Removable Strip -->
+            <div class="subtle-box rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span id="activeScopeSummary" class="text-xs font-extrabold">Active Scope: Classic 17 (17 sites)</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="quickAddIftaBtn" class="text-xs font-bold underline" style="color: var(--accent);">+ Pick Specific Darul Iftas</button>
+                  <button type="button" id="toggleSelectedListBtn" class="text-xs font-bold underline" style="color: var(--text-muted);">Show/Hide Chips</button>
+                </div>
+              </div>
+              <div id="activeSitesChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- ==================== AI SUMMARY & SCHOLAR PROMPT STUDIO ==================== -->
+          <div class="surface-card rounded-2xl p-4 space-y-3.5" style="border-color: var(--ai-accent);">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <div>
+                <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--ai-accent);">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>AI Summary &amp; Source-Verified Research Launcher</span>
+                </h2>
+                <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Builds an optimized research prompt instructing Google AI Mode, Perplexity, or ChatGPT to summarize strictly from your selected sect &amp; Darul Iftas with exact direct source links.</p>
+              </div>
+              <span id="aiPromptBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--ai-soft); color: var(--ai-text);">Scope Locked</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="space-y-1">
+                <label for="aiPromptStyleSelect" class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">AI Summary Style</label>
+                <select id="aiPromptStyleSelect" class="input-field w-full rounded-xl px-3 py-2 text-xs font-bold">
+                  <option value="summary">Concise Fatwa Summary (Khulasa) + Exact Links</option>
+                  <option value="dalail">Detailed Ruling with Quran, Hadith &amp; Fiqh Dalail + Links</option>
+                  <option value="comparative">Comparative Fiqh across Selected Schools + Links</option>
+                  <option value="bilingual">Bilingual Urdu + English Summary + Exact Links</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="aiAnswerLangSelect" class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">AI Response Language</label>
+                <select id="aiAnswerLangSelect" class="input-field w-full rounded-xl px-3 py-2 text-xs font-bold">
+                  <option value="auto">Auto (Match My Query Language)</option>
+                  <option value="ur">Urdu (اردو)</option>
+                  <option value="en">English</option>
+                  <option value="ar">Arabic (العربية)</option>
+                  <option value="ur_en">Both Urdu &amp; English</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 1-Tap AI Platform Buttons -->
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="launchGoogleAiBtn" class="btn-ai px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Google AI Mode</span>
+              </button>
+              <button type="button" id="launchPerplexityBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span>Perplexity AI</span>
+              </button>
+              <button type="button" id="launchChatGptBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="message-square-text" class="w-3.5 h-3.5"></i>
+                <span>ChatGPT Search</span>
+              </button>
+              <button type="button" id="launchNormalGoogleBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5" title="Search normal Google without any site restriction">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                <span>Normal Google Search</span>
+              </button>
+              <button type="button" id="copyAiPromptBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:opacity-90 disabled:opacity-50" title="Copy the full AI research prompt">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Full Prompt</span>
+              </button>
+              <button type="button" id="toggleAiPromptPreviewBtn" class="btn-secondary px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>View Prompt</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Full AI Prompt Preview -->
+            <div id="aiPromptPreviewBox" class="hidden subtle-box rounded-xl p-3 text-xs whitespace-pre-wrap leading-relaxed font-mono" style="color: var(--text-secondary);"></div>
+          </div>
+
+          <!-- Google 32-Word Limit Guard & Batch Split Card -->
+          <div id="batchSplitCard" class="hidden surface-card rounded-2xl p-4 space-y-3" style="border-color: var(--warn);">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5" style="color: var(--warn);"></i>
+              <div class="min-w-0">
+                <h3 class="text-sm font-extrabold" style="color: var(--warn);">Smart Google Query Batching Active</h3>
+                <p id="batchSplitDesc" class="text-xs mt-0.5" style="color: var(--text-secondary);"></p>
+              </div>
+            </div>
+            <div id="batchButtonsContainer" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Live Google Query Inspector & Operator Budget -->
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <i data-lucide="code-2" class="w-4 h-4" style="color: var(--accent);"></i>
+                <h2 class="text-sm font-extrabold">Live Search Query Preview</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="operatorBudgetBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full">17 / 20 safe</span>
+                <button type="button" id="copyQueryBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Query</span>
+                </button>
+                <button type="button" id="copyUrlBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                  <span>Copy Link</span>
+                </button>
+              </div>
+            </div>
+            <div id="queryPreviewBox" class="subtle-box rounded-xl p-3 font-mono text-xs break-all leading-relaxed" style="color: var(--text-secondary);"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: SOURCES DIRECTORY ==================== -->
+        <section id="view-sources" class="hidden space-y-4">
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold">Verified Islamic Sources Directory</h2>
+                <p class="text-xs" style="color: var(--text-muted);">Toggle websites to include in your search &amp; AI summaries. All 17 classic sites + 53 grounded corpus &amp; hub domains.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="openAddSiteModalBtn" class="btn-primary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Add Site</span>
+                </button>
+                <button type="button" id="openSavePresetModalBtn" class="btn-secondary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                  <span>Save Preset</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Search & Filter Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input type="text" id="sourceFilterInput" placeholder="Filter by domain or institution..." class="input-field sm:col-span-2 rounded-xl px-3.5 py-2 text-sm">
+              <select id="sectFilterSelect" class="input-field rounded-xl px-3 py-2 text-sm font-medium">
+                <option value="all">All Sects / Schools</option>
+                <option value="Deobandi">Deobandi</option>
+                <option value="Salafi / Ahl-e-Hadees">Salafi / Ahl-e-Hadees</option>
+                <option value="Barelvi (Ahle Sunnat)">Barelvi (Ahle Sunnat)</option>
+                <option value="Multi-Madhab">Multi-Madhab / Scholar</option>
+                <option value="Traditional Sunni">Traditional Sunni</option>
+                <option value="Quran & Hadith">Quran &amp; Hadith</option>
+                <option value="Custom">Custom Added</option>
+              </select>
+              <select id="langSourceFilterSelect" class="input-field rounded-xl px-3 py-2 text-sm font-medium">
+                <option value="all">All Languages</option>
+                <option value="ur">Urdu (ur)</option>
+                <option value="en">English (en)</option>
+                <option value="ar">Arabic (ar)</option>
+                <option value="fr">French (fr)</option>
+                <option value="id">Indonesian (id)</option>
+                <option value="tr">Turkish (tr)</option>
+              </select>
+            </div>
+
+            <!-- Bulk Selection Bar -->
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <span id="sourcesSummaryLabel" class="text-xs font-bold" style="color: var(--text-secondary);">Showing 70 sites &bull; 17 selected</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" id="selectFilteredBtn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold">Select Filtered</button>
+                <button type="button" id="deselectFilteredBtn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold">Deselect Filtered</button>
+                <button type="button" id="resetClassic17Btn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold">Classic 17</button>
+                <button type="button" id="clearAllSitesBtn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold" style="color: var(--danger);">Clear All</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Source Cards Grid -->
+          <div id="sourcesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- ==================== TAB 3: HUBS & DARUL IFTAS GUIDE ==================== -->
+        <section id="view-hubs" class="hidden space-y-4">
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <h2 class="text-base font-extrabold">Specific Darul Iftas, Disambiguation &amp; Corpus Stats</h2>
+            <p class="text-xs" style="color: var(--text-muted);">Search any individual Darul Ifta directly or tap <strong>+ Add</strong> to combine specific Darul Iftas in your multi-site search &amp; AI summary.</p>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <button type="button" data-subtab="islamqa" class="hub-subtab chip active px-3.5 py-2 rounded-xl text-xs font-bold">IslamQA.org (47)</button>
+              <button type="button" data-subtab="darulifta" class="hub-subtab chip px-3.5 py-2 rounded-xl text-xs font-bold">Darulifta.info (14)</button>
+              <button type="button" data-subtab="confusion" class="hub-subtab chip px-3.5 py-2 rounded-xl text-xs font-bold">Name-Confusion Guide (8)</button>
+              <button type="button" data-subtab="stats" class="hub-subtab chip px-3.5 py-2 rounded-xl text-xs font-bold">Corpus Stats</button>
+            </div>
+          </div>
+
+          <!-- Subtab: IslamQA.org 47 -->
+          <div id="hub-panel-islamqa" class="space-y-3">
+            <div class="surface-card rounded-2xl p-3.5 flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="islamqaSubSearch" placeholder="Search 47 Darul Iftas, scholars, or countries..." class="input-field flex-1 rounded-xl px-3.5 py-2 text-sm">
+              <select id="islamqaMadhabFilter" class="input-field rounded-xl px-3 py-2 text-sm font-medium">
+                <option value="all">All Madhabs</option>
+                <option value="Hanafi">Hanafi</option>
+                <option value="Shafi'i">Shafi'i</option>
+                <option value="Maliki">Maliki</option>
+                <option value="Hanbali">Hanbali</option>
+              </select>
+            </div>
+            <div id="islamqaSubsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Subtab: Darulifta.info 14 -->
+          <div id="hub-panel-darulifta" class="hidden space-y-3">
+            <div id="daruliftaSubsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Subtab: Name Confusion Notes -->
+          <div id="hub-panel-confusion" class="hidden space-y-3">
+            <div id="confusionCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Subtab: Corpus Stats -->
+          <div id="hub-panel-stats" class="hidden space-y-4">
+            <div id="corpusStatsContainer" class="space-y-4"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: HISTORY & SAVED ==================== -->
+        <section id="view-saved" class="hidden space-y-4">
+          <div class="surface-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold">Search History, Bookmarks &amp; Backup</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Stored locally in your browser. Export or import JSON backups anytime.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="exportBackupBtn" class="btn-secondary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Export JSON</span>
+              </button>
+              <label class="btn-secondary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Import JSON</span>
+                <input type="file" id="importBackupInput" accept=".json,application/json" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <div class="surface-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+                    <i data-lucide="bookmark" class="w-4 h-4" style="color: var(--accent);"></i>
+                    <span>Saved Queries</span>
+                  </h3>
+                  <span id="bookmarkCountLabel" class="text-xs font-bold" style="color: var(--text-muted);">0 saved</span>
+                </div>
+                <div id="bookmarksList" class="space-y-2"></div>
+              </div>
+
+              <div class="surface-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4" style="color: var(--accent);"></i>
+                    <span>Custom Source Presets</span>
+                  </h3>
+                  <span id="customPresetCountLabel" class="text-xs font-bold" style="color: var(--text-muted);">0 presets</span>
+                </div>
+                <div id="customPresetsList" class="space-y-2"></div>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+                  <i data-lucide="history" class="w-4 h-4" style="color: var(--accent);"></i>
+                  <span>Recent Searches</span>
+                </h3>
+                <button type="button" id="clearHistoryBtn" class="text-xs font-bold underline" style="color: var(--danger);">Clear History</button>
+              </div>
+              <div id="historyList" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: SETTINGS & THEMES ==================== -->
+        <section id="view-settings" class="hidden space-y-4">
+          <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h2 class="text-base font-extrabold">High-Contrast Visual Themes</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Designed for sharp legibility on mobile and desktop screens.</p>
+            </div>
+            <div id="themeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <h2 class="text-base font-extrabold">Typography &amp; Search Behavior</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="arabicFontSelect" class="text-xs font-bold" style="color: var(--text-muted);">Urdu / Arabic Script Font</label>
+                <select id="arabicFontSelect" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                  <option value="'Noto Naskh Arabic', 'IBM Plex Sans Arabic', sans-serif">Noto Naskh Arabic (Crisp Default)</option>
+                  <option value="'Amiri', Georgia, serif">Amiri (Classical Book Serif)</option>
+                  <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans Arabic (Modern Clean)</option>
+                  <option value="Tahoma, Arial, sans-serif">System Default (Tahoma / Sans)</option>
+                </select>
+                <div class="subtle-box rounded-xl p-2.5 text-right font-arabic text-base" dir="rtl">
+                  مسبوق کی نماز اور سجدہ سہو کے مسائل
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="space-y-1.5">
+                  <label for="launchModeSelect" class="text-xs font-bold" style="color: var(--text-muted);">Desktop Search Launch Mode</label>
+                  <select id="launchModeSelect" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                    <option value="tab">New Browser Tab (Recommended)</option>
+                    <option value="popup">Centered Desktop Popup Window (880&times;760)</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <label for="batchSizeSlider" class="text-xs font-bold" style="color: var(--text-muted);">Max Sites per Google Query Batch</label>
+                    <span id="batchSizeValue" class="text-xs font-extrabold" style="color: var(--accent);">20 sites</span>
+                  </div>
+                  <input type="range" id="batchSizeSlider" min="10" max="28" step="1" value="20" class="w-full accent-emerald-700">
+                  <p class="text-[11px]" style="color: var(--text-muted);">Google truncates queries over ~32 words. Keeping batches at 18&ndash;22 sites ensures every website is searched reliably.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-extrabold" style="color: var(--danger);">Reset App Data</h3>
+              <p class="text-xs" style="color: var(--text-muted);">Restore Classic 17 sources, clear custom sites, history, and bookmarks.</p>
+            </div>
+            <button type="button" id="openResetModalBtn" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold" style="color: var(--danger); border-color: var(--danger);">
+              Reset to Factory Defaults
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (< 1024px) -->
+    <nav class="mobile-bottom-nav lg:hidden grid grid-cols-5 px-1 pt-1.5 pb-1.5" aria-label="Mobile Navigation">
+      <button type="button" data-tab="search" class="nav-item active flex flex-col items-center justify-center gap-0.5 py-1">
+        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </span>
+        <span class="text-[11px]">Search</span>
+      </button>
+      <button type="button" data-tab="sources" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1 relative">
+        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center relative">
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span id="mobileSourceBadge" class="absolute -top-1 -right-1 text-[10px] font-extrabold px-1.5 rounded-full" style="background-color: var(--accent); color: #fff;">17</span>
+        </span>
+        <span class="text-[11px]">Sources</span>
+      </button>
+      <button type="button" data-tab="hubs" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
+        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+          <i data-lucide="library" class="w-4 h-4"></i>
+        </span>
+        <span class="text-[11px]">Hubs</span>
+      </button>
+      <button type="button" data-tab="saved" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
+        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+        </span>
+        <span class="text-[11px]">Saved</span>
+      </button>
+      <button type="button" data-tab="settings" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
+        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </span>
+        <span class="text-[11px]">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Add Custom Site Modal -->
+  <div id="addSiteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Add Custom Islamic Website</h3>
+        <button type="button" data-close-modal="addSiteModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div class="space-y-1">
+          <label for="newSiteDomain" class="text-xs font-bold" style="color: var(--text-muted);">Domain, Sub-path or URL *</label>
+          <input type="text" id="newSiteDomain" placeholder="e.g. darulifta-deoband.com or islamqa.org/hanafi/askimam" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm">
+        </div>
+        <div class="space-y-1">
+          <label for="newSiteName" class="text-xs font-bold" style="color: var(--text-muted);">Institution Name</label>
+          <input type="text" id="newSiteName" placeholder="e.g. Jamia Darul Ifta" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <label for="newSiteSect" class="text-xs font-bold" style="color: var(--text-muted);">School / Sect</label>
+            <select id="newSiteSect" class="input-field w-full rounded-xl px-3 py-2 text-sm">
+              <option value="Deobandi">Deobandi</option>
+              <option value="Barelvi (Ahle Sunnat)">Barelvi (Ahle Sunnat)</option>
+              <option value="Salafi / Ahl-e-Hadees">Salafi / Ahl-e-Hadees</option>
+              <option value="Multi-Madhab">Multi-Madhab</option>
+              <option value="Traditional Sunni">Traditional Sunni</option>
+              <option value="Quran & Hadith">Quran &amp; Hadith</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="newSiteLang" class="text-xs font-bold" style="color: var(--text-muted);">Primary Language</label>
+            <select id="newSiteLang" class="input-field w-full rounded-xl px-3 py-2 text-sm">
+              <option value="ur">Urdu (ur)</option>
+              <option value="en">English (en)</option>
+              <option value="ar">Arabic (ar)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" data-close-modal="addSiteModal" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" id="confirmAddSiteBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold">Add &amp; Select Site</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Custom Preset Modal -->
+  <div id="savePresetModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Save Current Selection as Preset</h3>
+        <button type="button" data-close-modal="savePresetModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-2">
+        <label for="newPresetName" class="text-xs font-bold" style="color: var(--text-muted);">Preset Name</label>
+        <input type="text" id="newPresetName" placeholder="e.g. My Karachi Mufti Pack" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm">
+        <p id="savePresetMeta" class="text-xs" style="color: var(--text-muted);"></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="savePresetModal" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" id="confirmSavePresetBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold">Save Preset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Blocked / Direct Launch Fallback Modal -->
+  <div id="launchFallbackModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="fallbackModalTitle" class="text-base font-extrabold">Open in New Tab</h3>
+        <button type="button" data-close-modal="launchFallbackModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="fallbackModalDesc" class="text-xs" style="color: var(--text-secondary);">Your browser blocked the automatic window. Tap the button below to open it directly:</p>
+      <a id="fallbackDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+        <span id="fallbackDirectLinkLabel">Open in New Tab</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Gemini / Google AI Launch Choice Modal -->
+  <div id="geminiLaunchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold flex items-center gap-1.5" style="color: var(--ai-accent);">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Open Google AI Mode (Gemini)</span>
+        </h3>
+        <button type="button" data-close-modal="geminiLaunchModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="subtle-box rounded-xl p-3 space-y-1.5">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-muted);">Prompt Preview</div>
+        <div id="geminiPromptPreview" class="text-[11px] font-mono whitespace-pre-wrap break-words leading-relaxed max-h-32 overflow-y-auto" style="color: var(--text-secondary);"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="surface-card rounded-xl p-3.5 space-y-2" style="border-color: var(--ai-accent);">
+          <div class="text-sm font-extrabold">Option 1 — Open with Google consent screen</div>
+          <p class="text-xs" style="color: var(--text-secondary);">Opens Google AI Mode with the prompt in the URL. Google's own safety gate may show <strong>"Continue with this search?"</strong> ("Malicious queries could result in unsafe or harmful actions") on every new query.</p>
+          <ul class="text-xs list-disc pl-4 space-y-0.5" style="color: var(--text-muted);">
+            <li><strong>How to pass it:</strong> scroll inside the warning all the way to the bottom, then tap <strong>Yes, continue</strong>.</li>
+            <li><strong>Why it repeats:</strong> Google scans every new search URL separately. The app cannot store or bypass that consent.</li>
+            <li><strong>To avoid it:</strong> use Option 2 (copy &amp; paste into Gemini chat).</li>
+          </ul>
+          <button type="button" id="geminiDirectBtn" class="btn-ai w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Open Google AI Mode (Consent Screen)</span>
+          </button>
+        </div>
+
+        <div class="surface-card rounded-xl p-3.5 space-y-2">
+          <div class="text-sm font-extrabold">Option 2 — Copy prompt &amp; open Gemini full-screen</div>
+          <p class="text-xs" style="color: var(--text-secondary);">Automatically copies the full research prompt and opens Gemini in a full-screen window. Paste the prompt into Gemini's input box and send it — no consent warning.</p>
+          <ol class="text-xs list-decimal pl-4 space-y-0.5" style="color: var(--text-muted);">
+            <li>Click the button below — the prompt is copied and Gemini opens full-screen.</li>
+            <li>Click Gemini's text box and press <strong>Ctrl + V</strong> (or long-press &rarr; Paste on mobile).</li>
+            <li>Press <strong>Enter / Send</strong> to run the prompt.</li>
+          </ol>
+          <button type="button" id="geminiPasteModeBtn" class="btn-primary w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Prompt &amp; Open Gemini Full-Screen</span>
+          </button>
+          <p class="text-[11px]" style="color: var(--text-muted);">Note: Gemini blocks embedding in iframes, so a full-screen popup window is used. Allow popups for this page if the window does not open.</p>
+        </div>
+
+        <button type="button" id="geminiNormalGoogleBtn" class="btn-secondary w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" title="Search normal Google without any site restriction">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span>Just Search Normal Google (No Restrictions)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold" style="color: var(--danger);">Confirm Factory Reset</h3>
+        <button type="button" data-close-modal="resetConfirmModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs" style="color: var(--text-secondary);">This will reset your selected sources to the Classic 17, clear search history, saved queries, custom sites, and custom presets.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="resetConfirmModal" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" id="confirmResetAppBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--danger);">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-80 flex flex-col gap-2 pointer-events-none" style="z-index: 60;"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== GROUNDED DATA BUNDLE ====================
+      const DIRECTORY = {"summary":{"total_datasets":41,"total_records":887874,"total_human":"6.02 GB","unique_domains":58,"islamqa_subs_count":47,"darulifta_subs_count":14,"by_language":{"ur":516161,"en":215876,"ar":138528,"fr":7867,"id":5974,"tr":3439,"hi":29},"by_format":{"text_qa":662759,"pdf":223946,"image_answer":356,"full_book":813},"by_sect":[{"sect":"Deobandi","fiqh":"Hanafi","records":519269,"folders":23},{"sect":"Salafi / Ahl-e-Hadees","fiqh":"none","records":138229,"folders":10},{"sect":"Sunni (Multi-Madhab)","fiqh":"Multi","records":97641,"folders":1},{"sect":"Sunni (Multi-Madhab)","fiqh":"Multi-Madhab","records":96520,"folders":2},{"sect":"Sunni (Multi-Scholar)","fiqh":"Multi","records":17076,"folders":1},{"sect":"Barelvi (Ahle Sunnat)","fiqh":"Hanafi","records":16730,"folders":2},{"sect":"Sunni (Multi-Madhab)","fiqh":"Hanafi / Shafi'i / Maliki","records":1939,"folders":1},{"sect":"Sunni (Hanafi)","fiqh":"Hanafi","records":470,"folders":1}]},"classic17":["darulifta-deoband.com","almuftionline.com","banuri.edu.pk","darululoom-deoband.com","onlinefatawa.com","islamqa.info","forum.mohaddis.com","onlinedarulifta.com","thefatwa.com","dawateislami.net","quran.com","sunnah.com","mohaddis.com","urdufatwa.com","islamicurdubooks.com","askimam.org","daruliftaahlesunnat.net"],"sources":[{"domain":"darulifta-deoband.com","name":"Darul Uloom Deoband — Darul Ifta","sect":"Deobandi","madhab":"Hanafi","langs":["en","hi","ur"],"status":"active_in_corpus","records":79236,"classic":true,"hub":""},{"domain":"islamqa.info","name":"Islam Q&A — Urdu (islamqa.info)","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab (Athari / Salafi)","langs":["ar","en","fr","id","tr","ur"],"status":"active_in_corpus","records":74809,"classic":true,"hub":""},{"domain":"banuri.edu.pk","name":"Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"active_in_corpus","records":68830,"classic":true,"hub":""},{"domain":"askimam.org","name":"Askimam.org","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":20000,"classic":true,"hub":"islamqa.org"},{"domain":"onlinefatawa.com","name":"Darul Ifta Jamia Binoria Aalamia","sect":"Deobandi","madhab":"Hanafi","langs":["en","ur"],"status":"active_in_corpus","records":17780,"classic":true,"hub":"islamqa.org"},{"domain":"almuftionline.com","name":"Al Mufti Online — Darul Ifta Jamiatur Rasheed","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"active_in_corpus","records":16429,"classic":true,"hub":""},{"domain":"daruliftaahlesunnat.net","name":"Darul Ifta Ahlesunnat (Dawat-e-Islami — current platform)","sect":"Barelvi (Ahle Sunnat)","madhab":"Hanafi","langs":["ur","en"],"status":"candidate_not_scraped","records":0,"classic":true,"hub":""},{"domain":"darululoom-deoband.com","name":"Darul Uloom Deoband (Monthly Journal)","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"non_qa_candidate","records":0,"classic":true,"hub":""},{"domain":"dawateislami.net","name":"Dawat-e-Islami (Maktaba-tul-Madinah)","sect":"Barelvi (Ahle Sunnat)","madhab":"Hanafi","langs":["ur","en"],"status":"non_qa_candidate","records":0,"classic":true,"hub":""},{"domain":"forum.mohaddis.com","name":"Mohaddis Forum (Urdu Discussions)","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab","langs":["ur"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"islamicurdubooks.com","name":"Islamic Urdu Books (Hadith & Tafsir)","sect":"Quran & Hadith","madhab":"Primary Source","langs":["ur","ar"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"mohaddis.com","name":"Mohaddis.com (Hadith & Books)","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab","langs":["ur","ar"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"onlinedarulifta.com","name":"Online Darul Ifta (Darul Uloom Karachi)","sect":"Deobandi","madhab":"Hanafi","langs":["ur","en"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"quran.com","name":"Quran.com (Al-Quran)","sect":"Quran & Hadith","madhab":"Primary Source","langs":["ar","en","ur"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"sunnah.com","name":"Sunnah.com (Hadith Collections)","sect":"Quran & Hadith","madhab":"Primary Source","langs":["ar","en","ur"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"thefatwa.com","name":"TheFatwa.com (Minhaj / Sunni Q&A)","sect":"Traditional Sunni","madhab":"Hanafi","langs":["ur","en"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"urdufatwa.com","name":"UrduFatwa.com (Kitab-o-Sunnat)","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab","langs":["ur"],"status":"classic_default","records":0,"classic":true,"hub":""},{"domain":"yasinullah.github.io","name":"Maktaba Jibreel — Fatawa & Fiqh Topic Index","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"active_in_corpus","records":220604,"classic":false,"hub":""},{"domain":"islamqa.org","name":"IslamQA.org — Multi-Madhab Fatwa Hub","sect":"Multi-Madhab","madhab":"Multi","langs":["en"],"status":"active_in_corpus","records":97641,"classic":false,"hub":""},{"domain":"islamweb.net","name":"IslamWeb Fatwa Center — English","sect":"Multi-Madhab","madhab":"Multi-Madhab","langs":["ar","en"],"status":"active_in_corpus","records":96520,"classic":false,"hub":""},{"domain":"seekersguidance.org","name":"SeekersGuidance Answers","sect":"Multi-Scholar","madhab":"Hanafi","langs":["en"],"status":"active_in_corpus","records":25837,"classic":false,"hub":""},{"domain":"binbaz.org.sa","name":"Shaykh Ibn Baz Official Archive","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab (Athari / Salafi)","langs":["ar"],"status":"active_in_corpus","records":24129,"classic":false,"hub":""},{"domain":"assimalhakeem.net","name":"Sheikh Assim Al-Hakeem","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab (Athari / Salafi)","langs":["en"],"status":"active_in_corpus","records":23320,"classic":false,"hub":""},{"domain":"muftionline.co.za","name":"Muftionline.co.za","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":21941,"classic":false,"hub":"islamqa.org"},{"domain":"daruliftabirmingham.co.uk","name":"Darul Ifta Birmingham","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"active_in_corpus","records":15701,"classic":false,"hub":""},{"domain":"alikhlasonline.com","name":"Darulifta Al-Ikhlas","sect":"Deobandi","madhab":"Hanafi","langs":["en","ur"],"status":"active_in_corpus","records":14731,"classic":false,"hub":""},{"domain":"fatwaqa.com","name":"Darul Ifta Ahlesunnat (Dawat-e-Islami)","sect":"Barelvi (Ahle Sunnat)","madhab":"Hanafi","langs":["en","ur"],"status":"active_in_corpus","records":14314,"classic":false,"hub":""},{"domain":"binothaimeen.net","name":"Shaykh Ibn Uthaymeen Official Archive","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab (Athari / Salafi)","langs":["ar"],"status":"active_in_corpus","records":14278,"classic":false,"hub":""},{"domain":"usmaniapsh.com","name":"Darul Ifta Jamia Usmania","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"active_in_corpus","records":7613,"classic":false,"hub":""},{"domain":"hadithanswers.com","name":"HadithAnswers.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":5056,"classic":false,"hub":"islamqa.org"},{"domain":"qibla.com","name":"Qibla.com","sect":"Traditional Sunni","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":4483,"classic":false,"hub":"islamqa.org"},{"domain":"farooqia.com","name":"Darul Ifta Jamia Farooqia","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"active_in_corpus","records":3861,"classic":false,"hub":""},{"domain":"askmahad.org","name":"Ask Mahad — Mahad-ul-Faqeer Al-Islami","sect":"Deobandi","madhab":"Hanafi","langs":["en","ur"],"status":"active_in_corpus","records":3029,"classic":false,"hub":""},{"domain":"aljamiatulashrafia.in","name":"Darul Ifta Al-Jamiatul Ashrafia","sect":"Barelvi (Ahle Sunnat)","madhab":"Hanafi","langs":["en","ur"],"status":"active_in_corpus","records":2416,"classic":false,"hub":""},{"domain":"darulifta.info","name":"Darul Ifta Jamia Ashrafia Lahore","sect":"Deobandi","madhab":"Hanafi","langs":["en","ur"],"status":"active_in_corpus","records":2358,"classic":false,"hub":"islamqa.org"},{"domain":"shariahboard.org","name":"ShariahBoard.org","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":2038,"classic":false,"hub":"islamqa.org"},{"domain":"dar-alifta.org","name":"Dar al-Ifta al-Misriyyah (English)","sect":"Multi-Madhab","madhab":"Hanafi / Shafi'i / Maliki","langs":["en"],"status":"active_in_corpus","records":1939,"classic":false,"hub":""},{"domain":"muftisays.com","name":"Muftisays.com","sect":"Hanafi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":1822,"classic":false,"hub":"islamqa.org"},{"domain":"darululoomtt.net","name":"DarulUloomTT.net","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":1821,"classic":false,"hub":"islamqa.org"},{"domain":"fatwa-online.com","name":"Fatwa-Online","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab (Athari / Salafi)","langs":["en"],"status":"active_in_corpus","records":1693,"classic":false,"hub":""},{"domain":"askmufti.co.za","name":"Askmufti.co.za","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":1604,"classic":false,"hub":"islamqa.org"},{"domain":"jamiat.org.za","name":"Jamiatul Ulama KZN — Fatwa Department","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"active_in_corpus","records":1533,"classic":false,"hub":""},{"domain":"mathabah.org","name":"Mathabah Institute (Mufti Yusuf Badat)","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"active_in_corpus","records":1313,"classic":false,"hub":""},{"domain":"fatwaa.com","name":"Fatwaa.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":1081,"classic":false,"hub":"islamqa.org"},{"domain":"darululoomkarachi.edu.pk","name":"Darul Ifta Jamia Darul Uloom Karachi","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"active_in_corpus","records":1035,"classic":false,"hub":"darulifta.info"},{"domain":"islamicportal.co.uk","name":"IslamicPortal.co.uk","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":973,"classic":false,"hub":"islamqa.org"},{"domain":"darulfiqh.com","name":"Darul Fiqh (Mufti Faraz Adam)","sect":"Hanafi","madhab":"Hanafi","langs":["en"],"status":"active_in_corpus","records":901,"classic":false,"hub":""},{"domain":"themufti.com","name":"TheMufti.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":816,"classic":false,"hub":"islamqa.org"},{"domain":"councilofulama.co.za","name":"CouncilofUlama.co.za","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":765,"classic":false,"hub":"islamqa.org"},{"domain":"daruliftaa.com","name":"Daruliftaa.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":637,"classic":false,"hub":"islamqa.org"},{"domain":"daruliftaazambia.com","name":"DaruliftaaZambia.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":590,"classic":false,"hub":"islamqa.org"},{"domain":"albalagh.net","name":"Albalagh.net","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":507,"classic":false,"hub":"islamqa.org"},{"domain":"fatwacentre.org","name":"FatwaCentre.org","sect":"Hanafi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":484,"classic":false,"hub":"islamqa.org"},{"domain":"fatwa.org.au","name":"Fatwa.org.au","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":368,"classic":false,"hub":"islamqa.org"},{"domain":"fatwa-tt.com","name":"Fatwa-TT.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":344,"classic":false,"hub":"islamqa.org"},{"domain":"shafiifiqh.com","name":"Shafiifiqh.com","sect":"Traditional Sunni","madhab":"Shafi'i","langs":["en"],"status":"mirrored_in_islamqa_org","records":293,"classic":false,"hub":"islamqa.org"},{"domain":"daruliftaa.us","name":"Darul Iftaa Chicago","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":239,"classic":false,"hub":"islamqa.org"},{"domain":"darulihsan.com","name":"Darulihsan.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":229,"classic":false,"hub":"islamqa.org"},{"domain":"fatwa.ca","name":"Fatwa.ca","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":228,"classic":false,"hub":"islamqa.org"},{"domain":"binbayyah.net","name":"BinBayyah.net","sect":"Traditional Sunni","madhab":"Maliki","langs":["en"],"status":"mirrored_in_islamqa_org","records":175,"classic":false,"hub":"islamqa.org"},{"domain":"askourimam.com","name":"AskOurImam.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":173,"classic":false,"hub":"islamqa.org"},{"domain":"hanbalidisciples.com","name":"HanbaliDisciples.com","sect":"Traditional Sunni","madhab":"Hanbali","langs":["en"],"status":"mirrored_in_islamqa_org","records":172,"classic":false,"hub":"islamqa.org"},{"domain":"islamicsolutions.org","name":"IslamicSolutions.org","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":143,"classic":false,"hub":"islamqa.org"},{"domain":"sabeelurrashad.com","name":"Darul Uloom Sabeel-ur-Rashad — Bangalore","sect":"Deobandi","madhab":"Hanafi","langs":["ur"],"status":"active_in_corpus","records":119,"classic":false,"hub":""},{"domain":"daruliftaamw.com","name":"DaruliftaaMW.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":106,"classic":false,"hub":"islamqa.org"},{"domain":"zamzamacademy.com","name":"ZamzamAcademy.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":78,"classic":false,"hub":"islamqa.org"},{"domain":"efiqh.com","name":"eFiqh.com","sect":"Deobandi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":63,"classic":false,"hub":"islamqa.org"},{"domain":"muslimacoaching.com","name":"MuslimaCoaching.com","sect":"Hanafi","madhab":"Hanafi","langs":["en"],"status":"mirrored_in_islamqa_org","records":57,"classic":false,"hub":"islamqa.org"},{"domain":"thehanbalimadhhab.com","name":"TheHanbaliMadhhab.com","sect":"Traditional Sunni","madhab":"Hanbali","langs":["en"],"status":"mirrored_in_islamqa_org","records":10,"classic":false,"hub":"islamqa.org"},{"domain":"alifta.net","name":"Permanent Committee for Scholarly Research and Ifta (Saudi Arabia)","sect":"Salafi / Ahl-e-Hadees","madhab":"Non-madhab (Athari / Salafi)","langs":["ar","en"],"status":"watchlist_unverified","records":0,"classic":false,"hub":""}],"islamqaSubs":[{"name":"Muftionline.co.za","slug":"muftionline","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Mufti Zakaria Makada / Mufti Ebrahim Salejee","records":21941,"path":"islamqa.org/hanafi/muftionline"},{"name":"Askimam.org","slug":"askimam","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Mufti Ebrahim Desai","records":20000,"path":"islamqa.org/hanafi/askimam"},{"name":"Darulifta-Deoband.com","slug":"darulifta-deoband","madhab":"Hanafi","sect":"Deobandi","region":"India","scholar":"Darul Uloom Deoband","records":8954,"path":"islamqa.org/hanafi/darulifta-deoband"},{"name":"DarulIftaBirmingham","slug":"daruliftaa-birmingham","madhab":"Hanafi","sect":"Deobandi","region":"United Kingdom","scholar":"Mufti Nazrul Islam / Mufti Mohammed Tosir Miah","records":6154,"path":"islamqa.org/hanafi/daruliftaa-birmingham"},{"name":"Seekersguidance.org","slug":"seekersguidance-hanafi","madhab":"Hanafi","sect":"Multi-Scholar","region":"Global","scholar":"Shaykh Faraz Rabbani & team","records":5567,"path":"islamqa.org/hanafi/seekersguidance-hanafi"},{"name":"HadithAnswers.com","slug":"hadithanswers","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Shaykh Suhail Motala / Mufti Muhammad Abasoomar","records":5056,"path":"islamqa.org/hanafi/hadithanswers"},{"name":"Qibla.com","slug":"qibla-hanafi","madhab":"Hanafi","sect":"Traditional Sunni","region":"Global (legacy archive)","scholar":"Various scholars (website defunct)","records":3397,"path":"islamqa.org/hanafi/qibla-hanafi"},{"name":"Seekersguidance.org","slug":"seekersguidance-shafii","madhab":"Shafi'i","sect":"Multi-Scholar","region":"Global","scholar":"Ustadha Shazia Ahmad & team","records":3092,"path":"islamqa.org/shafii/seekersguidance-shafii"},{"name":"Darul Iftaa Jordan","slug":"darul-iftaa-jordan","madhab":"Shafi'i","sect":"Traditional Sunni","region":"Jordan","scholar":"General Iftaa Department of Jordan","records":2107,"path":"islamqa.org/shafii/darul-iftaa-jordan"},{"name":"ShariahBoard.org","slug":"shariahboard","madhab":"Hanafi","sect":"Deobandi","region":"United States","scholar":"Shaykh Navalur Rahman / Shariah Board of America","records":2038,"path":"islamqa.org/hanafi/shariahboard"},{"name":"Muftisays.com","slug":"muftisays","madhab":"Hanafi","sect":"Hanafi","region":"Global (community forum)","scholar":"Community forum threads (not always mufti-signed)","records":1822,"path":"islamqa.org/hanafi/muftisays"},{"name":"DarulUloomTT.net","slug":"darululoomtt","madhab":"Hanafi","sect":"Deobandi","region":"Trinidad and Tobago","scholar":"Mufti Waseem Khan","records":1821,"path":"islamqa.org/hanafi/darululoomtt"},{"name":"Askmufti.co.za","slug":"askmufti","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Mufti Yusuf Laher","records":1604,"path":"islamqa.org/hanafi/askmufti"},{"name":"Qibla.com","slug":"qibla-shafii","madhab":"Shafi'i","sect":"Traditional Sunni","region":"Global (legacy archive)","scholar":"Various scholars (website defunct)","records":1086,"path":"islamqa.org/shafii/qibla-shafii"},{"name":"Fatwaa.com","slug":"fatwaa-dot-com","madhab":"Hanafi","sect":"Deobandi","region":"United Kingdom / Global","scholar":"Mufti Ismail Moosa","records":1081,"path":"islamqa.org/hanafi/fatwaa-dot-com"},{"name":"IslamicPortal.co.uk","slug":"islamicportal","madhab":"Hanafi","sect":"Deobandi","region":"United Kingdom","scholar":"Mufti Yusuf Shabbir","records":973,"path":"islamqa.org/hanafi/islamicportal"},{"name":"Tafseer Raheemi","slug":"tafseer-raheemi","madhab":"Hanafi","sect":"Deobandi","region":"United Kingdom","scholar":"Mufti Abdul Raheem Limbada","records":903,"path":"islamqa.org/hanafi/tafseer-raheemi"},{"name":"Jamia Binoria","slug":"jamia-binoria","madhab":"Hanafi","sect":"Deobandi","region":"Pakistan","scholar":"Jamia Binoria Aalamia","records":845,"path":"islamqa.org/hanafi/jamia-binoria"},{"name":"TheMufti.com","slug":"themufti","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Mufti Ismaeel Bassa","records":816,"path":"islamqa.org/hanafi/themufti"},{"name":"CouncilofUlama.co.za","slug":"councilofulama","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Moulana Muhammad Abasoomar","records":765,"path":"islamqa.org/hanafi/councilofulama"},{"name":"Daruliftaa.com","slug":"daruliftaa","madhab":"Hanafi","sect":"Deobandi","region":"United Kingdom","scholar":"Mufti Muhammad ibn Adam al-Kawthari","records":637,"path":"islamqa.org/hanafi/daruliftaa"},{"name":"Mahmoodiyah","slug":"mahmoodiyah","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Mufti Muhammad Ashraf","records":636,"path":"islamqa.org/hanafi/mahmoodiyah"},{"name":"Mathabah.org","slug":"mathabah","madhab":"Hanafi","sect":"Deobandi","region":"Canada","scholar":"Mufti Yusuf Badat / Sheikh Omar Subedar","records":607,"path":"islamqa.org/hanafi/mathabah"},{"name":"DaruliftaaZambia.com","slug":"daruliftaazambia","madhab":"Hanafi","sect":"Deobandi","region":"Zambia","scholar":"Mufti Nabeel Valli","records":590,"path":"islamqa.org/hanafi/daruliftaazambia"},{"name":"Albalagh.net","slug":"albalagh","madhab":"Hanafi","sect":"Deobandi","region":"Global","scholar":"Mufti Taqi Usmani (orbit)","records":507,"path":"islamqa.org/hanafi/albalagh"},{"name":"FatwaCentre.org","slug":"fatwacentre","madhab":"Hanafi","sect":"Hanafi","region":"Global","scholar":"Ustadha Bint Saeed","records":484,"path":"islamqa.org/hanafi/fatwacentre"},{"name":"Darulifta Azaadville","slug":"darulifta-azaadville","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Mufti Muhammed Saeed Motara","records":452,"path":"islamqa.org/hanafi/darulifta-azaadville"},{"name":"Darulfiqh.com","slug":"darulfiqh","madhab":"Hanafi","sect":"Hanafi","region":"United Kingdom","scholar":"Mufti Faraz Adam","records":431,"path":"islamqa.org/hanafi/darulfiqh"},{"name":"Fatwa.org.au","slug":"fatwa-org-au","madhab":"Hanafi","sect":"Deobandi","region":"Australia","scholar":"Mufti Faizal Riza","records":368,"path":"islamqa.org/hanafi/fatwa-org-au"},{"name":"Fatwa-TT.com","slug":"fatwa-tt","madhab":"Hanafi","sect":"Deobandi","region":"Trinidad and Tobago","scholar":"Mufti Arshad Ali","records":344,"path":"islamqa.org/hanafi/fatwa-tt"},{"name":"Darulifta Deoband Waqf","slug":"darulifta-deoband-waqf","madhab":"Hanafi","sect":"Deobandi","region":"India","scholar":"Darul Uloom Waqf Deoband","records":337,"path":"islamqa.org/hanafi/darulifta-deoband-waqf"},{"name":"Shafiifiqh.com","slug":"shafiifiqh","madhab":"Shafi'i","sect":"Traditional Sunni","region":"Global (domain parked)","scholar":"Shaykh Abdurragmaan Khan","records":293,"path":"islamqa.org/shafii/shafiifiqh"},{"name":"Darul Iftaa Chicago","slug":"darul-iftaa-chicago","madhab":"Hanafi","sect":"Deobandi","region":"United States","scholar":"Shaykh Abdullah Mohammed","records":239,"path":"islamqa.org/hanafi/darul-iftaa-chicago"},{"name":"Darulihsan.com","slug":"darulihsan","madhab":"Hanafi","sect":"Deobandi","region":"South Africa","scholar":"Mufti Shafiq Jakhura","records":229,"path":"islamqa.org/hanafi/darulihsan"},{"name":"Fatwa.ca","slug":"fatwa-ca","madhab":"Hanafi","sect":"Deobandi","region":"Canada","scholar":"Mufti Mateen Khan","records":228,"path":"islamqa.org/hanafi/fatwa-ca"},{"name":"BinBayyah.net","slug":"binbayyah","madhab":"Maliki","sect":"Traditional Sunni","region":"Global / Mauritania","scholar":"Shaykh Abdullah bin Bayyah","records":175,"path":"islamqa.org/maliki/binbayyah"},{"name":"AskOurImam.com","slug":"askourimam","madhab":"Hanafi","sect":"Deobandi","region":"Global","scholar":"Mufti Hanif Yusuf Patel","records":173,"path":"islamqa.org/hanafi/askourimam"},{"name":"HanbaliDisciples.com","slug":"hanbalidisciples","madhab":"Hanbali","sect":"Traditional Sunni","region":"United States / Global","scholar":"Imam John Starling","records":172,"path":"islamqa.org/hanbali/hanbalidisciples"},{"name":"IslamicSolutions.org","slug":"islamicsolutions","madhab":"Hanafi","sect":"Deobandi","region":"Global","scholar":"Shaykh Saeed Ahmed Golaub","records":143,"path":"islamqa.org/hanafi/islamicsolutions"},{"name":"AnswersToFatawa","slug":"answerstofatawa","madhab":"Hanafi","sect":"Deobandi","region":"Global","scholar":"Mufti Hafizurrahman Fatehmahomed","records":109,"path":"islamqa.org/hanafi/answerstofatawa"},{"name":"DaruliftaaMW.com","slug":"daruliftaamw","madhab":"Hanafi","sect":"Deobandi","region":"Malawi","scholar":"Mufti Safwaan Ibn Ml Ahmed Ibn Ibrahim","records":106,"path":"islamqa.org/hanafi/daruliftaamw"},{"name":"Seekersguidance.org","slug":"seekersguidance-maliki","madhab":"Maliki","sect":"Multi-Scholar","region":"Global","scholar":"Shaykh Rami Nsour","records":102,"path":"islamqa.org/maliki/seekersguidance-maliki"},{"name":"ZamzamAcademy.com","slug":"zamzam-academy","madhab":"Hanafi","sect":"Deobandi","region":"United States / Global","scholar":"Mufti Abdur Rahman ibn Yusuf","records":78,"path":"islamqa.org/hanafi/zamzam-academy"},{"name":"eFiqh.com","slug":"efiqh","madhab":"Hanafi","sect":"Deobandi","region":"South Africa / Global","scholar":"Mufti Ebrahim Desai","records":63,"path":"islamqa.org/hanafi/efiqh"},{"name":"MuslimaCoaching.com","slug":"muslimacoaching","madhab":"Hanafi","sect":"Hanafi","region":"Global","scholar":"Ustadha Naielah Ackbarali","records":57,"path":"islamqa.org/hanafi/muslimacoaching"},{"name":"Arij Canada","slug":"arij-canada","madhab":"Hanafi","sect":"Deobandi","region":"Canada","scholar":"Mufti Muhammad Zakariyya Panchbhaya","records":49,"path":"islamqa.org/hanafi/arij-canada"},{"name":"TheHanbaliMadhhab.com","slug":"thehanbalimadhhab","madhab":"Hanbali","sect":"Traditional Sunni","region":"United Kingdom / Global","scholar":"Shaykh Zahed Fettah","records":10,"path":"islamqa.org/hanbali/thehanbalimadhhab"}],"daruliftaSubs":[{"name":"Darul Ifta Jamia Binoria Aalamia","urdu":"دار الافتاء جامعہ بنوریہ کراچی","slug":"onlinefatawa","location":"Karachi, Pakistan","records":16935,"origin":"onlinefatawa.com","path":"darulifta.info/d/onlinefatawa"},{"name":"Darul Ifta Jamia Darul Uloom Karachi","urdu":"دار الافتاء دار العلوم کراچی","slug":"darululoomkarachi","location":"Karachi, Pakistan","records":1035,"origin":"darululoomkarachi.edu.pk","path":"darulifta.info/d/darululoomkarachi"},{"name":"Darul Ifta Jamia Ashrafia Lahore","urdu":"دار الافتاء جامعہ اشرفیہ لاہور","slug":"ashrafia","location":"Lahore, Pakistan","records":983,"origin":"","path":"darulifta.info/d/ashrafia"},{"name":"Darul Ifta Darul Uloom Waqf Deoband","urdu":"دار الافتاء دار العلوم (وقف) دیوبند","slug":"deobandw","location":"Deoband, UP, India","records":825,"origin":"","path":"darulifta.info/d/deobandw"},{"name":"Darul Ifta Sadiqabad","urdu":"دار الافتاء صادق آباد","slug":"daruliftasadiqabad","location":"Sadiqabad, Punjab, Pakistan","records":91,"origin":"","path":"darulifta.info/d/daruliftasadiqabad"},{"name":"Darul Ifta Jamia Khair-ul-Madaris","urdu":"دار الافتاء خیر المدارس ملتان","slug":"khairulmadaris","location":"Multan, Pakistan","records":56,"origin":"","path":"darulifta.info/d/khairulmadaris"},{"name":"Darul Ifta Jamia Ashraful Madaris","urdu":"دار الافتاء اشرف المدارس کراچی","slug":"ashrafulmadaris","location":"Karachi, Pakistan","records":32,"origin":"","path":"darulifta.info/d/ashrafulmadaris"},{"name":"Darul Ifta Jamia Darul Uloom Yaseenul Quran","urdu":"دارالافتاء جامعہ دارالعلوم یاسین القرآن کراچی","slug":"yaseenulquran","location":"Karachi, Pakistan","records":28,"origin":"","path":"darulifta.info/d/yaseenulquran"},{"name":"Darul Ifta Darul Uloom Haqqania","urdu":"دار الافتاء جامعہ حقانیہ اکوڑہ خٹک","slug":"haqqania","location":"Akora Khattak, KP, Pakistan","records":6,"origin":"","path":"darulifta.info/d/haqqania"},{"name":"Darul Uloom Deoband — Darul Ifta","urdu":"","slug":"deoband","location":"Deoband, UP, India","records":0,"origin":"darulifta-deoband.com","path":"darulifta.info/d/deoband"},{"name":"Darulifta Al-Ikhlas","urdu":"","slug":"alikhlas","location":"Karachi, Pakistan","records":0,"origin":"alikhlasonline.com","path":"darulifta.info/d/alikhlas"},{"name":"Al Mufti Online — Jamiatur Rasheed","urdu":"","slug":"jamiaturrasheed","location":"Karachi, Pakistan","records":0,"origin":"almuftionline.com","path":"darulifta.info/d/jamiaturrasheed"},{"name":"Darul Ifta Jamia Usmania","urdu":"","slug":"usmaniapsh","location":"Peshawar, Pakistan","records":0,"origin":"usmaniapsh.com","path":"darulifta.info/d/usmaniapsh"},{"name":"Darul Ifta Jamia Farooqia","urdu":"","slug":"farooqia","location":"Karachi, Pakistan","records":0,"origin":"farooqia.com","path":"darulifta.info/d/farooqia"}],"confusionNotes":[{"pair":["islamqa.info","islamqa.org"],"explanation":"islamqa.info is Salafi / Ahl-e-Hadees (no madhab taqlid, founded by Shaykh Muhammad Salih al-Munajjid). islamqa.org is a Sunni Multi-Madhab aggregator (Hanafi/Shafi'i/Maliki/Hanbali) of 47 Darul Iftas."},{"pair":["daruliftaa.com","daruliftaa.net"],"explanation":"daruliftaa.com is Mufti Muhammad ibn Adam al-Kawthari (Leicester, UK, Deobandi/Hanafi). daruliftaa.net is unrelated and had SSL errors."},{"pair":["darulifta-deoband.com","darulifta.info"],"explanation":"darulifta-deoband.com is Darul Uloom Deoband's official Darul Ifta. darulifta.info is a third-party multi-institution Urdu hub hosting 14 Darul Iftas."},{"pair":["muftionline.co.za","almuftionline.com"],"explanation":"muftionline.co.za is South African Deobandi (mirrored on islamqa.org). almuftionline.com is Jamia-tur-Rasheed Karachi (Deobandi, standalone in corpus)."},{"pair":["daruliftaahlesunnat.net","fatwaqa.com"],"explanation":"Both are Barelvi (Ahle Sunnat) / Dawat-e-Islami; daruliftaahlesunnat.net is the current platform while fatwaqa.com is the older platform already scraped in this corpus."},{"pair":["jamiat.org.za","jamiatulama.org"],"explanation":"jamiat.org.za is Jamiatul Ulama KZN (South Africa, Deobandi/Hanafi). jamiatulama.org is Jamiat Ulama-i-Hind (India, separate body)."},{"pair":["darulfiqh.com","darulifta.info"],"explanation":"Unrelated organizations; darulfiqh.com is Mufti Faraz Adam (UK, Islamic finance / Hanafi)."},{"pair":["askmufti.co.za","askmufti.co.uk"],"explanation":"askmufti.co.za is Mufti Yusuf Laher (South Africa, mirrored in islamqa.org). askmufti.co.uk is a separate UK site that timed out on probe."}]};
+
+      const STORAGE_KEY = 'yasin_islamic_search_v2';
+
+      const SECT_SCOPES = [
+        { id: 'custom', label: 'Custom / Preset' },
+        { id: 'all', label: 'All Sunni (70)' },
+        { id: 'Deobandi', label: 'Deobandi' },
+        { id: 'Barelvi (Ahle Sunnat)', label: 'Barelvi / Ahle Sunnat' },
+        { id: 'Salafi / Ahl-e-Hadees', label: 'Salafi / Ahl-e-Hadees' },
+        { id: 'Multi-Madhab', label: 'Multi-Madhab' },
+        { id: 'Traditional Sunni', label: 'Traditional Sunni' },
+        { id: 'Quran & Hadith', label: 'Quran & Hadith' }
+      ];
+
+      const MADHAB_SCOPES = [
+        { id: 'all', label: 'All Madhabs' },
+        { id: 'Hanafi', label: 'Hanafi' },
+        { id: "Shafi'i", label: "Shafi'i" },
+        { id: 'Maliki', label: 'Maliki' },
+        { id: 'Hanbali', label: 'Hanbali' },
+        { id: 'Non-madhab', label: 'Athari / Non-madhab' }
+      ];
+
+      const BUILTIN_PRESETS = [
+        {
+          id: 'classic17',
+          name: 'Classic 17 (Default)',
+          desc: 'Original YasinSearch.HTML websites',
+          sect: 'custom',
+          domains: DIRECTORY.classic17.slice()
+        },
+        {
+          id: 'mega_hubs',
+          name: 'Mega Hubs (Fast 4)',
+          desc: 'Covers 280k+ fatwas in 4 operators',
+          sect: 'all',
+          domains: ['islamqa.org', 'darulifta.info', 'islamqa.info', 'islamweb.net']
+        },
+        {
+          id: 'urdu_deobandi',
+          name: 'Top Urdu Deobandi',
+          desc: 'Banuri, Deoband, Rasheed, Binoria, Usmania, Al-Ikhlas',
+          sect: 'Deobandi',
+          domains: ['banuri.edu.pk', 'darulifta-deoband.com', 'almuftionline.com', 'onlinefatawa.com', 'alikhlasonline.com', 'usmaniapsh.com', 'farooqia.com', 'askmahad.org', 'darulifta.info', 'onlinedarulifta.com', 'sabeelurrashad.com']
+        },
+        {
+          id: 'english_hanafi',
+          name: 'Top English Hanafi',
+          desc: 'IslamQA.org, Birmingham, SeekersGuidance, AskImam, Muftionline',
+          sect: 'Deobandi',
+          domains: ['islamqa.org', 'daruliftabirmingham.co.uk', 'seekersguidance.org', 'askimam.org', 'muftionline.co.za', 'darulfiqh.com', 'jamiat.org.za', 'mathabah.org', 'daruliftaa.com', 'islamicportal.co.uk']
+        },
+        {
+          id: 'salafi_ahle_hadees',
+          name: 'Salafi / Ahl-e-Hadees',
+          desc: 'IslamQA.info, BinBaz, BinOthaimeen, Assim, Mohaddis, UrduFatwa',
+          sect: 'Salafi / Ahl-e-Hadees',
+          domains: ['islamqa.info', 'binbaz.org.sa', 'binothaimeen.net', 'assimalhakeem.net', 'fatwa-online.com', 'mohaddis.com', 'forum.mohaddis.com', 'urdufatwa.com', 'alifta.net']
+        },
+        {
+          id: 'barelvi_ahlesunnat',
+          name: 'Barelvi / Ahle Sunnat',
+          desc: 'FatwaQA, Darul Ifta Ahlesunnat, Ashrafia, DawateIslami',
+          sect: 'Barelvi (Ahle Sunnat)',
+          domains: ['fatwaqa.com', 'daruliftaahlesunnat.net', 'aljamiatulashrafia.in', 'dawateislami.net']
+        },
+        {
+          id: 'arabic_classics',
+          name: 'Arabic Fatwa Archives',
+          desc: 'IslamWeb, IslamQA.info, BinBaz, BinOthaimeen, Dar al-Ifta',
+          sect: 'all',
+          domains: ['islamweb.net', 'islamqa.info', 'binbaz.org.sa', 'binothaimeen.net', 'dar-alifta.org', 'alifta.net']
+        },
+        {
+          id: 'quran_hadith',
+          name: 'Quran & Hadith Primary',
+          desc: 'Quran.com, Sunnah.com, Mohaddis, IslamicUrduBooks, HadithAnswers',
+          sect: 'Quran & Hadith',
+          domains: ['quran.com', 'sunnah.com', 'mohaddis.com', 'islamicurdubooks.com', 'hadithanswers.com']
+        }
+      ];
+
+      const THEMES = [
+        { id: 'emerald', name: 'Emerald Daylight', desc: 'Crisp white cards, deep emerald accent, high-contrast ink.', swatches: ['#F3F6F4', '#FFFFFF', '#047857', '#0D1B14'] },
+        { id: 'parchment', name: 'Parchment Classic', desc: 'Warm scholarly paper tone with mahogany contrast.', swatches: ['#F8F3E8', '#FFFDF8', '#8C4A19', '#1B140C'] },
+        { id: 'ink', name: 'Ink Monochrome', desc: 'Pure black-on-white ultra-sharp editorial contrast.', swatches: ['#FFFFFF', '#F1F5F9', '#111827', '#000000'] },
+        { id: 'slate', name: 'Deep Slate Night', desc: 'True dark slate surfaces with bright crisp white text.', swatches: ['#0B1120', '#131C31', '#10B981', '#F8FAFC'] }
+      ];
+
+      const KEYPAD_ITEMS = [
+        'نماز', 'روزہ', 'زکوۃ', 'حج', 'نکاح', 'طلاق', 'وراثت', 'تیمم', 'وضو', 'غسل', 'سجدہ سہو', 'مسافر', 'جماعت', 'حلال', 'حرام', 'سود', 'حکم', 'فتوی',
+        'صلاة', 'زكاة', 'طهارة', 'فقه', 'حديث'
+      ];
+
+      const VOICE_LANGS = [
+        { code: 'ur-PK', label: 'UR' },
+        { code: 'ar-SA', label: 'AR' },
+        { code: 'en-US', label: 'EN' }
+      ];
+
+      // ==================== STATE ====================
+      const defaultState = {
+        activeTab: 'search',
+        activeHubSubtab: 'islamqa',
+        query: 'مسبوق',
+        activeSectScope: 'custom',
+        activeMadhabScope: 'all',
+        aiPromptStyle: 'summary',
+        aiAnswerLang: 'auto',
+        showSelectedChips: true,
+        exactPhrase: false,
+        excludeTerms: '',
+        filetype: '',
+        dateRange: '',
+        langFilter: '',
+        engine: 'google',
+        launchMode: 'tab',
+        batchSize: 20,
+        theme: 'emerald',
+        arabicFont: "'Noto Naskh Arabic', 'IBM Plex Sans Arabic', sans-serif",
+        voiceLangIdx: 0,
+        selectedDomains: DIRECTORY.classic17.slice(),
+        customSources: [],
+        savedPresets: [],
+        history: [],
+        bookmarks: []
+      };
+
+      let state = loadState();
+      let voiceRecognition = null;
+      let isListening = false;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaults();
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(cloneDefaults(), parsed);
+          if (!Array.isArray(merged.selectedDomains)) merged.selectedDomains = DIRECTORY.classic17.slice();
+          if (!Array.isArray(merged.customSources)) merged.customSources = [];
+          if (!Array.isArray(merged.savedPresets)) merged.savedPresets = [];
+          if (!Array.isArray(merged.history)) merged.history = [];
+          else merged.history = dedupeHistoryEntries(merged.history);
+          if (!Array.isArray(merged.bookmarks)) merged.bookmarks = [];
+          merged.batchSize = Math.min(28, Math.max(10, Number(merged.batchSize) || 20));
+          return merged;
+        } catch (e) {
+          return cloneDefaults();
+        }
+      }
+
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Safe ignore in restricted storage contexts
+        }
+      }
+
+      // ==================== UTILITIES ====================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatNumber(n) {
+        if (!n || n <= 0) return '';
+        return Number(n).toLocaleString('en-US');
+      }
+
+      function sanitizeSiteTarget(raw) {
+        let s = String(raw || '').trim().toLowerCase();
+        s = s.replace(/^https?:\/\//, '');
+        s = s.replace(/^www\./, '');
+        s = s.split('?')[0].split('#')[0].replace(/\/+$/, '').trim();
+        if (!s) return '';
+        const slashIdx = s.indexOf('/');
+        const host = slashIdx === -1 ? s : s.slice(0, slashIdx);
+        const path = slashIdx === -1 ? '' : s.slice(slashIdx);
+        if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) return '';
+        if (path && !/^\/[a-z0-9._\-\/]+$/.test(path)) return '';
+        return host + path;
+      }
+
+      function isRTLText(text) {
+        return /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text || '');
+      }
+
+      function getAllSources() {
+        const seen = new Set();
+        const combined = [];
+        DIRECTORY.sources.forEach(s => {
+          seen.add(s.domain);
+          combined.push(s);
+        });
+        state.customSources.forEach(cs => {
+          if (!seen.has(cs.domain)) {
+            seen.add(cs.domain);
+            combined.push(cs);
+          }
+        });
+        return combined;
+      }
+
+      function getSelectedDomainsClean() {
+        const set = new Set();
+        state.selectedDomains.forEach(d => {
+          const clean = sanitizeSiteTarget(d);
+          if (clean) set.add(clean);
+        });
+        return Array.from(set);
+      }
+
+      function chunkArray(arr, size) {
+        const chunks = [];
+        for (let i = 0; i < arr.length; i += size) {
+          chunks.push(arr.slice(i, i + size));
+        }
+        return chunks;
+      }
+
+      function buildQueryString(rawQuery, domainsList) {
+        const q = String(rawQuery || '').trim();
+        if (!q) return '';
+
+        const parts = [];
+        if (state.exactPhrase) {
+          const stripped = q.replace(/^"+|"+$/g, '');
+          parts.push(`"${stripped}"`);
+        } else {
+          parts.push(domainsList.length > 0 ? `(${q})` : q);
+        }
+
+        const excl = String(state.excludeTerms || '').trim();
+        if (excl) {
+          excl.split(/\s+/).forEach(w => {
+            const cleanW = w.replace(/^-+/, '');
+            if (cleanW) parts.push(`-${cleanW}`);
+          });
+        }
+
+        if (state.filetype === 'pdf') {
+          parts.push('filetype:pdf');
+        }
+
+        if (domainsList.length === 1) {
+          parts.push(`site:${domainsList[0]}`);
+        } else if (domainsList.length > 1) {
+          const joiner = state.engine === 'google' ? ' | ' : ' OR ';
+          const siteClause = domainsList.map(d => `site:${d}`).join(joiner);
+          parts.push(`(${siteClause})`);
+        }
+
+        return parts.join(' ');
+      }
+
+      function buildEngineUrl(queryStr) {
+        const enc = encodeURIComponent(queryStr);
+        if (state.engine === 'ddg') return `https://duckduckgo.com/?q=${enc}`;
+        if (state.engine === 'bing') return `https://www.bing.com/search?q=${enc}`;
+        if (state.engine === 'yandex') return `https://yandex.com/search/?text=${enc}`;
+        let url = `https://www.google.com/search?q=${enc}`;
+        if (state.dateRange) url += `&tbs=qdr:${encodeURIComponent(state.dateRange)}`;
+        if (state.langFilter) url += `&lr=${encodeURIComponent(state.langFilter)}`;
+        return url;
+      }
+
+      function getEngineName(code) {
+        if (code === 'ddg') return 'DuckDuckGo';
+        if (code === 'bing') return 'Bing';
+        if (code === 'yandex') return 'Yandex';
+        return 'Google';
+      }
+
+      // ==================== AI SUMMARY PROMPT BUILDER ====================
+      function getScopeDescription() {
+        const sectObj = SECT_SCOPES.find(s => s.id === state.activeSectScope);
+        const madhabObj = MADHAB_SCOPES.find(m => m.id === state.activeMadhabScope);
+        const sectLabel = (sectObj && sectObj.id !== 'custom') ? sectObj.label : 'Selected Authentic Sunni Sources';
+        const madhabLabel = (madhabObj && madhabObj.id !== 'all') ? ` (${madhabObj.label} Fiqh)` : '';
+        return `${sectLabel}${madhabLabel}`;
+      }
+
+      function getAiLangInstruction(rawQuery) {
+        if (state.aiAnswerLang === 'ur') return 'Respond in clear, natural Urdu (اردو).';
+        if (state.aiAnswerLang === 'en') return 'Respond in clear, concise English.';
+        if (state.aiAnswerLang === 'ar') return 'Respond in clear classical/modern Arabic (العربية).';
+        if (state.aiAnswerLang === 'ur_en') return 'Respond bilingually: provide the clear summary first in Urdu (اردو), then in English.';
+        if (isRTLText(rawQuery)) return 'Respond in the same language as the question (Urdu or Arabic).';
+        return 'Respond in the same language as the question.';
+      }
+
+      function getAiStyleInstruction() {
+        if (state.aiPromptStyle === 'dalail') {
+          return 'Structure the answer as: (1) Direct Ruling / Khulasa, (2) Evidences (Dalail from Quran, Sahih Hadith, and classical Fiqh books cited by those Darul Iftas), and (3) Exact direct links & Fatwa numbers for every referenced source.';
+        }
+        if (state.aiPromptStyle === 'comparative') {
+          return 'Compare the ruling across the selected Sunni schools/madhabs clearly, stating where they agree and where they differ, with exact direct source links and Fatwa numbers under each school.';
+        }
+        if (state.aiPromptStyle === 'bilingual') {
+          return 'Provide a clear Fatwa summary in Urdu first, followed by an English summary, and end with a verified list of exact direct source links and Fatwa numbers.';
+        }
+        return 'Provide: (1) A concise, accurate Fatwa Summary (Khulasa / ruling), (2) Key conditions or exceptions if any, and (3) All relevant exact direct source links with Darul Ifta names and Fatwa numbers.';
+      }
+
+      function buildAiPrompt(rawQuery, compactForUrl) {
+        const q = String(rawQuery || '').trim() || 'مسبوق';
+        const domains = getSelectedDomainsClean();
+        const scopeDesc = getScopeDescription();
+        const langInst = getAiLangInstruction(q);
+        const styleInst = getAiStyleInstruction();
+
+        const maxList = compactForUrl ? 14 : domains.length;
+        const shownDomains = domains.slice(0, maxList);
+        const extraCount = domains.length - shownDomains.length;
+        const domainStr = shownDomains.length > 0
+          ? shownDomains.join(', ') + (extraCount > 0 ? ` (+${extraCount} more selected Sunni sources)` : '')
+          : 'authentic Sunni Darul Ifta websites';
+
+        if (compactForUrl) {
+          let prompt = `Islamic Fatwa Research (${scopeDesc}): "${q}". Search ONLY these selected sources: ${domainStr}. ${styleInst} ${langInst} Include exact clickable source URLs and do not mix non-selected sects.`;
+          if (encodeURIComponent(prompt).length > 1850 && shownDomains.length > 6) {
+            const shorterDomains = domains.slice(0, 6).join(', ') + ` (+${domains.length - 6} more)`;
+            prompt = `Islamic Fatwa Research (${scopeDesc}): "${q}". Search ONLY: ${shorterDomains}. Give concise ruling summary + exact direct source links & Fatwa numbers. ${langInst}`;
+          }
+          return prompt;
+        }
+
+        return [
+          `Islamic Fatwa & Q&A Research Query: "${q}"`,
+          `Selected Sect / Fiqh Scope: ${scopeDesc}`,
+          `Authorized Sources (${domains.length || 'All Sunni'}): ${domainStr}`,
+          ``,
+          `Instructions:`,
+          `1. Ground your answer strictly in the selected sect, madhab, and listed Darul Ifta websites above. Do not mix rulings from non-selected sects.`,
+          `2. ${styleInst}`,
+          `3. ${langInst}`,
+          `4. For every point, provide exact, verified direct URLs (and Fatwa numbers / institution names) from the selected sources so I can open and verify each fatwa directly.`
+        ].join('\n');
+      }
+
+      function normalizeHistoryQuery(q) {
+        return String(q || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function inferHistoryKind(h) {
+        if (h.kind) return h.kind;
+        const label = String(h.label || '');
+        if (/Normal Google/i.test(label)) return 'normal_google';
+        if (/Gemini Paste Mode/i.test(label)) return 'ai_gemini_paste';
+        if (/Google AI Mode/i.test(label)) return 'ai_google';
+        if (/Perplexity AI/i.test(label)) return 'ai_perplexity';
+        if (/ChatGPT Search/i.test(label)) return 'ai_chatgpt';
+        return 'search';
+      }
+
+      function historyVariantKey(h) {
+        const kind = inferHistoryKind(h);
+        const domains = Array.isArray(h.domains) ? h.domains.join('|') : '';
+        return [normalizeHistoryQuery(h.query), kind, h.engine || 'google', h.siteCount || 0, String(h.label || '').trim(), domains].join('::');
+      }
+
+      function dedupeHistoryEntries(list) {
+        const seen = new Set();
+        const out = [];
+        (Array.isArray(list) ? list : []).forEach(h => {
+          if (!h || typeof h !== 'object') return;
+          const key = historyVariantKey(h);
+          if (seen.has(key)) return;
+          seen.add(key);
+          out.push(h);
+        });
+        return out.slice(0, 100);
+      }
+
+      function pushHistoryEntry(entry) {
+        const queryKey = normalizeHistoryQuery(entry.query);
+        const variantKey = historyVariantKey(entry);
+        const sameQuery = state.history.filter(h => normalizeHistoryQuery(h.query) === queryKey);
+        const otherQueries = state.history.filter(h => normalizeHistoryQuery(h.query) !== queryKey);
+        const variants = [entry, ...sameQuery.filter(h => historyVariantKey(h) !== variantKey)];
+        state.history = [...variants, ...otherQueries].slice(0, 100);
+        saveState();
+        renderSavedTab();
+        updateBadges();
+      }
+
+      function recordAiLaunch(q, label, kind) {
+        const domains = getSelectedDomainsClean();
+        pushHistoryEntry({
+          id: 'h_' + Date.now(),
+          query: q,
+          siteCount: domains.length,
+          domains: domains.slice(),
+          engine: 'google',
+          kind: kind || 'ai_google',
+          label: label,
+          timestamp: new Date().toISOString()
+        });
+      }
+
+      function getCurrentQuery() {
+        return document.getElementById('searchInput').value.trim();
+      }
+
+      function launchAiPlatform(platform) {
+        const inputEl = document.getElementById('searchInput');
+        const errEl = document.getElementById('queryErrorMsg');
+        const q = inputEl.value.trim();
+        if (!q) {
+          errEl.textContent = "Please enter a mas'alah or question before launching AI Summary.";
+          errEl.classList.remove('hidden');
+          inputEl.focus();
+          showToast('Enter a search query first', 'error');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        if (platform === 'google_ai') {
+          const prompt = buildAiPrompt(q, true);
+          document.getElementById('geminiPromptPreview').textContent = prompt;
+          openModal('geminiLaunchModal');
+          return;
+        }
+
+        const prompt = buildAiPrompt(q, true);
+        const enc = encodeURIComponent(prompt);
+        let url = '';
+        let label = '';
+
+        if (platform === 'perplexity') {
+          url = `https://www.perplexity.ai/search?q=${enc}`;
+          label = 'Perplexity AI';
+        } else if (platform === 'chatgpt') {
+          url = `https://chatgpt.com/?q=${enc}`;
+          label = 'ChatGPT Search';
+        }
+
+        recordAiLaunch(q, `${label} (${getScopeDescription()})`, platform === 'perplexity' ? 'ai_perplexity' : 'ai_chatgpt');
+        launchUrl(url);
+        showToast(`Opened ${label} with sect-locked prompt`);
+      }
+
+      // Option 1: open Google AI Mode with URL prompt (Gemini may show its consent screen)
+      function launchGeminiDirect() {
+        const q = getCurrentQuery();
+        if (!q) return;
+        const prompt = buildAiPrompt(q, true);
+        const url = `https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`;
+        closeModal('geminiLaunchModal');
+        recordAiLaunch(q, `Google AI Mode (${getScopeDescription()})`, 'ai_google');
+        launchUrl(url);
+        showToast('Opened Google AI Mode with sect-locked prompt');
+      }
+
+      // Option 2: auto-copy the prompt and open Gemini chat in a full-screen window
+      function launchGeminiPasteMode() {
+        const q = getCurrentQuery();
+        if (!q) return;
+        const prompt = buildAiPrompt(q, false);
+        closeModal('geminiLaunchModal');
+
+        // Copy BEFORE opening the popup: clipboard must be written while the
+        // app still has focus, otherwise Chrome blocks/prompts for permission.
+        const copied = copyTextSync(prompt);
+
+        // Open Gemini synchronously inside the click gesture so popup blockers don't stop it.
+        const w = screen.availWidth || 1280;
+        const h = screen.availHeight || 800;
+        const left = screen.availLeft || 0;
+        const top = screen.availTop || 0;
+        let win = openExternal(
+          'https://gemini.google.com/app',
+          `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
+        );
+        if (win) {
+          try { win.focus(); } catch (e) {}
+        } else {
+          showFallbackModal(
+            'https://gemini.google.com/app',
+            'Gemini Window Blocked',
+            'Your browser blocked the automatic Gemini window. Tap the button below to open Gemini, then paste the copied prompt (Ctrl+V) and press Enter:',
+            'Open Gemini in New Tab'
+          );
+        }
+
+        recordAiLaunch(q, `Gemini Paste Mode (${getScopeDescription()})`, 'ai_gemini_paste');
+        if (copied) {
+          showToast('Prompt copied — paste in Gemini with Ctrl+V and send', 'success', 7000);
+        } else {
+          showToast('Could not copy automatically — click Copy Full Prompt, then paste in Gemini', 'error', 6000);
+        }
+      }
+
+      // Normal unrestricted Google search (no site: filters, no AI prompt)
+      function executeNormalGoogleSearch() {
+        const inputEl = document.getElementById('searchInput');
+        const errEl = document.getElementById('queryErrorMsg');
+        const q = inputEl.value.trim();
+        if (!q) {
+          errEl.textContent = "Please enter a mas'alah or question before searching Google.";
+          errEl.classList.remove('hidden');
+          inputEl.focus();
+          showToast('Enter a search query first', 'error');
+          return;
+        }
+        errEl.classList.add('hidden');
+        const url = `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+        pushHistoryEntry({
+          id: 'h_' + Date.now(),
+          query: q,
+          siteCount: 0,
+          domains: [],
+          engine: 'google',
+          kind: 'normal_google',
+          label: 'Normal Google (unrestricted)',
+          timestamp: new Date().toISOString()
+        });
+        launchUrl(url);
+        showToast('Opened normal Google search (no restrictions)');
+      }
+
+      function rerunHistoryEntry(h) {
+        if (!h) return;
+        const kind = inferHistoryKind(h);
+        const input = document.getElementById('searchInput');
+        input.value = h.query;
+        state.query = h.query;
+        if (Array.isArray(h.domains)) state.selectedDomains = h.domains.slice();
+        if (h.engine) {
+          state.engine = h.engine;
+          const engSel = document.getElementById('engineSelect');
+          if (engSel) engSel.value = state.engine;
+        }
+        state.activeSectScope = 'custom';
+        saveState();
+        updateInputDirection();
+        renderScopeControls();
+        renderPresetChips();
+        renderSourcesGrid();
+        updateSearchPreview();
+        switchTab('search');
+
+        if (kind === 'normal_google') { executeNormalGoogleSearch(); return; }
+        if (kind === 'ai_gemini_paste') { launchGeminiPasteMode(); return; }
+        if (kind === 'ai_google') { launchAiPlatform('google_ai'); return; }
+        if (kind === 'ai_perplexity') { launchAiPlatform('perplexity'); return; }
+        if (kind === 'ai_chatgpt') { launchAiPlatform('chatgpt'); return; }
+        executeSearch(Array.isArray(h.domains) ? h.domains : undefined, h.label);
+      }
+
+      // ==================== SECT & MADHAB AUTO-SCOPING ====================
+      function applySectAndMadhabScope(sectId, madhabId) {
+        state.activeSectScope = sectId;
+        state.activeMadhabScope = madhabId;
+
+        if (sectId === 'custom' && madhabId === 'all') {
+          saveState();
+          renderScopeControls();
+          updateSearchPreview();
+          return;
+        }
+
+        const all = getAllSources();
+        const matched = all.filter(s => {
+          let sectOk = true;
+          if (sectId !== 'all' && sectId !== 'custom') {
+            if (sectId === 'Multi-Madhab') {
+              sectOk = /multi/i.test(s.sect);
+            } else {
+              sectOk = s.sect === sectId;
+            }
+          }
+          let madhabOk = true;
+          if (madhabId !== 'all') {
+            if (madhabId === 'Non-madhab') {
+              madhabOk = /non-madhab|salafi|athari/i.test(s.madhab || '') || /salafi/i.test(s.sect || '');
+            } else {
+              const mStr = String(s.madhab || '').toLowerCase();
+              madhabOk = mStr.includes(madhabId.toLowerCase()) || mStr === 'multi' || mStr === 'multi-madhab';
+            }
+          }
+          return sectOk && madhabOk;
+        });
+
+        const domains = matched.map(s => s.domain);
+        if (madhabId === "Shafi'i" || madhabId === 'Maliki' || madhabId === 'Hanbali') {
+          const slugPrefix = madhabId.toLowerCase().replace("'", "");
+          const hubPath = `islamqa.org/${slugPrefix}`;
+          if (!domains.includes(hubPath)) domains.unshift(hubPath);
+        }
+
+        if (domains.length > 0) {
+          state.selectedDomains = Array.from(new Set(domains));
+        }
+
+        saveState();
+        renderScopeControls();
+        renderPresetChips();
+        renderSourcesGrid();
+        updateSearchPreview();
+        showToast(`Scope: ${getScopeDescription()} (${state.selectedDomains.length} sites)`);
+      }
+
+      // ==================== TOAST & CLIPBOARD ====================
+      function showToast(message, type, duration) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast-enter pointer-events-auto rounded-xl px-4 py-3 text-xs font-bold shadow-lg flex items-center gap-2';
+        if (type === 'error') {
+          el.style.backgroundColor = 'var(--danger)';
+          el.style.color = '#FFFFFF';
+        } else if (type === 'warn') {
+          el.style.backgroundColor = 'var(--warn)';
+          el.style.color = '#FFFFFF';
+        } else {
+          el.style.backgroundColor = 'var(--text-primary)';
+          el.style.color = 'var(--bg-surface)';
+        }
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, duration || 2800);
+      }
+
+      // Synchronous, permission-free copy (works inside a click gesture without
+      // triggering Chrome's clipboard permission prompt).
+      function copyTextSync(text) {
+        try {
+          const prevFocus = document.activeElement;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          if (prevFocus && typeof prevFocus.focus === 'function') {
+            try { prevFocus.focus(); } catch (e) {}
+          }
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function copyToClipboard(text, successMsg, failureMsg) {
+        if (!text) return false;
+        if (copyTextSync(text)) {
+          showToast(successMsg || 'Copied to clipboard');
+          return true;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg || 'Copied to clipboard'),
+            () => showToast(failureMsg || 'Could not copy automatically', 'error')
+          );
+          return false;
+        }
+        showToast(failureMsg || 'Could not copy automatically', 'error');
+        return false;
+      }
+
+      // ==================== LAUNCH SEARCH ====================
+      function openExternal(url, features) {
+        let win = null;
+        try {
+          win = features ? window.open(url, '_blank', features) : window.open(url, '_blank');
+        } catch (e) {
+          win = null;
+        }
+        if (win) {
+          try { win.opener = null; } catch (e) {}
+        }
+        return win;
+      }
+
+      function showFallbackModal(url, title, desc, label) {
+        const link = document.getElementById('fallbackDirectLink');
+        const titleEl = document.getElementById('fallbackModalTitle');
+        const descEl = document.getElementById('fallbackModalDesc');
+        const labelEl = document.getElementById('fallbackDirectLinkLabel');
+        if (link) link.href = url;
+        if (titleEl) titleEl.textContent = title || 'Open in New Tab';
+        if (descEl) descEl.textContent = desc || 'Your browser blocked the automatic window. Tap the button below to open it directly:';
+        if (labelEl) labelEl.textContent = label || 'Open in New Tab';
+        openModal('launchFallbackModal');
+      }
+
+      function launchUrl(url) {
+        const isMobile = window.innerWidth < 768;
+        let win = null;
+        if (!isMobile && state.launchMode === 'popup') {
+          const w = Math.min(920, Math.max(520, window.screen.availWidth - 80));
+          const h = Math.min(780, Math.max(520, window.screen.availHeight - 100));
+          const screenLeft = typeof window.screenX === 'number' ? window.screenX : 0;
+          const screenTop = typeof window.screenY === 'number' ? window.screenY : 0;
+          const left = Math.max(0, Math.round(screenLeft + (window.outerWidth - w) / 2));
+          const top = Math.max(0, Math.round(screenTop + (window.outerHeight - h) / 2));
+          win = openExternal(url, `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
+        } else {
+          win = openExternal(url);
+        }
+
+        if (!win) {
+          showFallbackModal(url, 'Search Window Blocked', 'Your browser blocked the automatic pop-up window. Tap the button below to open your search directly:', 'Open Search in New Tab');
+        }
+      }
+
+      function executeSearch(overrideDomains, batchLabel) {
+        const inputEl = document.getElementById('searchInput');
+        const errEl = document.getElementById('queryErrorMsg');
+        const q = inputEl.value.trim();
+
+        if (!q) {
+          errEl.textContent = 'Please enter a search term in Urdu, Arabic, or English before searching.';
+          errEl.classList.remove('hidden');
+          inputEl.focus();
+          showToast('Enter a search query first', 'error');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const domains = Array.isArray(overrideDomains) ? overrideDomains : getSelectedDomainsClean();
+        const activeBatch = domains.length > state.batchSize && !overrideDomains
+          ? domains.slice(0, state.batchSize)
+          : domains;
+
+        const queryStr = buildQueryString(q, activeBatch);
+        const url = buildEngineUrl(queryStr);
+
+        const entry = {
+          id: 'h_' + Date.now(),
+          query: q,
+          siteCount: activeBatch.length,
+          domains: activeBatch.slice(),
+          engine: state.engine,
+          kind: 'search',
+          label: batchLabel || '',
+          timestamp: new Date().toISOString()
+        };
+        pushHistoryEntry(entry);
+
+        launchUrl(url);
+        showToast(`Opened ${getEngineName(state.engine)} search (${activeBatch.length || 'all web'} sites)`);
+      }
+
+      function executeHubSiteSearch(sitePath, institutionName) {
+        const q = document.getElementById('searchInput').value.trim();
+        if (!q) {
+          switchTab('search');
+          document.getElementById('searchInput').focus();
+          showToast(`Type a query first, then search ${institutionName}`, 'warn');
+          return;
+        }
+        const queryStr = `(${q}) site:${sitePath}`;
+        const url = buildEngineUrl(queryStr);
+        pushHistoryEntry({
+          id: 'h_' + Date.now(),
+          query: q,
+          siteCount: 1,
+          domains: [sitePath],
+          engine: state.engine,
+          kind: 'hub_search',
+          label: institutionName,
+          timestamp: new Date().toISOString()
+        });
+        launchUrl(url);
+        showToast(`Searching ${institutionName}`);
+      }
+
+      function toggleHubPathInSelection(sitePath, institutionName) {
+        const clean = sanitizeSiteTarget(sitePath);
+        if (!clean) return;
+        const set = new Set(getSelectedDomainsClean());
+        if (set.has(clean)) {
+          set.delete(clean);
+          showToast(`Removed ${institutionName} from selection`);
+        } else {
+          set.add(clean);
+          state.activeSectScope = 'custom';
+          showToast(`Added ${institutionName} to active search`);
+        }
+        state.selectedDomains = Array.from(set);
+        saveState();
+        renderScopeControls();
+        renderPresetChips();
+        renderHubsTab();
+        updateSearchPreview();
+      }
+
+      // ==================== THEME & FONT ====================
+      function applyTheme(themeId) {
+        const valid = THEMES.find(t => t.id === themeId) ? themeId : 'emerald';
+        state.theme = valid;
+        document.documentElement.setAttribute('data-theme', valid);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', valid === 'slate' ? '#0B1120' : valid === 'parchment' ? '#8C4A19' : valid === 'ink' ? '#111827' : '#047857');
+        }
+        const tObj = THEMES.find(t => t.id === valid);
+        const nameEl = document.getElementById('desktopThemeName');
+        if (nameEl && tObj) nameEl.textContent = tObj.name.split(' ')[0];
+        saveState();
+        renderThemeCards();
+      }
+
+      function applyArabicFont(fontCss) {
+        state.arabicFont = fontCss;
+        document.documentElement.style.setProperty('--arabic-font', fontCss);
+        saveState();
+      }
+
+      function updateInputDirection() {
+        const inputEl = document.getElementById('searchInput');
+        const indicator = document.getElementById('dirIndicator');
+        const clearBtn = document.getElementById('clearQueryBtn');
+        const rtl = isRTLText(inputEl.value);
+        inputEl.style.direction = rtl ? 'rtl' : 'ltr';
+        inputEl.style.textAlign = rtl ? 'right' : 'left';
+        if (clearBtn) {
+          clearBtn.classList.toggle('left-2.5', rtl);
+          clearBtn.classList.toggle('right-2.5', !rtl);
+          clearBtn.style.display = inputEl.value ? 'flex' : 'none';
+          inputEl.classList.toggle('pl-11', rtl);
+          inputEl.classList.toggle('pr-4', rtl);
+          inputEl.classList.toggle('pr-11', !rtl);
+          inputEl.classList.toggle('pl-4', !rtl);
+        }
+        indicator.textContent = rtl ? 'RTL' : 'LTR';
+      }
+
+      // ==================== NAVIGATION ====================
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        ['search', 'sources', 'hubs', 'saved', 'settings'].forEach(t => {
+          const sec = document.getElementById(`view-${t}`);
+          if (sec) sec.classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        saveState();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function switchHubSubtab(sub) {
+        state.activeHubSubtab = sub;
+        ['islamqa', 'darulifta', 'confusion', 'stats'].forEach(s => {
+          const panel = document.getElementById(`hub-panel-${s}`);
+          if (panel) panel.classList.toggle('hidden', s !== sub);
+        });
+        document.querySelectorAll('.hub-subtab').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-subtab') === sub);
+        });
+        saveState();
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      // ==================== RENDERERS ====================
+      function updateBadges() {
+        const count = getSelectedDomainsClean().length;
+        document.getElementById('headerSourceCount').textContent = `${count} site${count === 1 ? '' : 's'}`;
+        document.getElementById('desktopSourceBadge').textContent = String(count);
+        document.getElementById('mobileSourceBadge').textContent = String(count);
+
+        const savedCount = state.bookmarks.length + state.history.length;
+        const savedBadge = document.getElementById('desktopSavedBadge');
+        if (savedCount > 0) {
+          savedBadge.textContent = String(savedCount);
+          savedBadge.classList.remove('hidden');
+        } else {
+          savedBadge.classList.add('hidden');
+        }
+      }
+
+      function renderScopeControls() {
+        const sectBox = document.getElementById('sectScopeChips');
+        sectBox.innerHTML = SECT_SCOPES.map(s => `
+          <button type="button" data-sect-scope="${escapeHtml(s.id)}" class="sect-scope-btn chip ${state.activeSectScope === s.id ? 'active' : ''} px-3 py-1.5 rounded-xl text-xs font-bold">${escapeHtml(s.label)}</button>
+        `).join('');
+        sectBox.querySelectorAll('.sect-scope-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-sect-scope');
+            if (id === 'custom') {
+              state.activeSectScope = 'custom';
+              saveState();
+              renderScopeControls();
+              updateSearchPreview();
+              switchTab('sources');
+              return;
+            }
+            applySectAndMadhabScope(id, state.activeMadhabScope);
+          });
+        });
+
+        const madhabBox = document.getElementById('madhabScopeChips');
+        madhabBox.innerHTML = MADHAB_SCOPES.map(m => `
+          <button type="button" data-madhab-scope="${escapeHtml(m.id)}" class="madhab-scope-btn chip ${state.activeMadhabScope === m.id ? 'active' : ''} px-3 py-1.5 rounded-xl text-xs font-bold">${escapeHtml(m.label)}</button>
+        `).join('');
+        madhabBox.querySelectorAll('.madhab-scope-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mId = btn.getAttribute('data-madhab-scope');
+            const sId = state.activeSectScope === 'custom' ? 'all' : state.activeSectScope;
+            applySectAndMadhabScope(sId, mId);
+          });
+        });
+
+        renderActiveSitesStrip();
+      }
+
+      function renderActiveSitesStrip() {
+        const domains = getSelectedDomainsClean();
+        const sumEl = document.getElementById('activeScopeSummary');
+        sumEl.textContent = `Active Scope: ${getScopeDescription()} • ${domains.length} selected`;
+
+        const chipsEl = document.getElementById('activeSitesChips');
+        chipsEl.classList.toggle('hidden', !state.showSelectedChips);
+
+        if (domains.length === 0) {
+          chipsEl.innerHTML = `<span class="text-xs" style="color: var(--text-muted);">No specific websites selected — searching the open web. Pick a Sect, Preset, or Site above.</span>`;
+        } else {
+          const maxShow = 24;
+          const shown = domains.slice(0, maxShow);
+          const extra = domains.length - shown.length;
+          chipsEl.innerHTML = shown.map(d => `
+            <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-secondary);">
+              <span>${escapeHtml(d)}</span>
+              <button type="button" data-remove-active="${escapeHtml(d)}" class="remove-active-site hover:opacity-70" style="color: var(--danger);" aria-label="Remove ${escapeHtml(d)}">&times;</button>
+            </span>
+          `).join('') + (extra > 0 ? `<button type="button" id="viewAllActiveBtn" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg" style="background-color: var(--accent-soft); color: var(--accent-text);">+${extra} more &rarr;</button>` : '');
+
+          chipsEl.querySelectorAll('.remove-active-site').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-remove-active');
+              state.selectedDomains = getSelectedDomainsClean().filter(x => x !== target);
+              state.activeSectScope = 'custom';
+              saveState();
+              renderScopeControls();
+              renderPresetChips();
+              renderSourcesGrid();
+              updateSearchPreview();
+            });
+          });
+          const moreBtn = document.getElementById('viewAllActiveBtn');
+          if (moreBtn) moreBtn.addEventListener('click', () => switchTab('sources'));
+        }
+
+        const dlGrid = document.getElementById('directLinksGrid');
+        if (domains.length === 0) {
+          dlGrid.innerHTML = `<span class="text-xs" style="color: var(--text-muted);">Select websites to see direct clickable links here.</span>`;
+        } else {
+          dlGrid.innerHTML = domains.map(d => `
+            <a href="https://${encodeURI(d)}" target="_blank" rel="noopener noreferrer" class="chip px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold flex items-center gap-1">
+              <span>${escapeHtml(d)}</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          `).join('');
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+
+      function updateSearchPreview() {
+        const q = document.getElementById('searchInput').value.trim();
+        const domains = getSelectedDomainsClean();
+        const batches = domains.length > 0 ? chunkArray(domains, state.batchSize) : [[]];
+        const firstBatch = batches[0] || [];
+        const queryStr = q ? buildQueryString(q, firstBatch) : '';
+
+        const previewBox = document.getElementById('queryPreviewBox');
+        previewBox.textContent = queryStr || '(Enter a search term above)';
+
+        const aiPreviewBox = document.getElementById('aiPromptPreviewBox');
+        aiPreviewBox.textContent = q
+          ? buildAiPrompt(q, false)
+          : '(Enter a search query to preview the AI research prompt)';
+
+        document.getElementById('aiPromptBadge').textContent = `${getScopeDescription()} (${domains.length || 'Web'})`;
+
+        const btnLabel = document.getElementById('mainSearchBtnLabel');
+        const engineName = getEngineName(state.engine);
+        if (domains.length === 0) {
+          btnLabel.textContent = `Search Web on ${engineName}`;
+        } else if (batches.length > 1) {
+          btnLabel.textContent = `Search Batch 1 (${firstBatch.length}/${domains.length}) on ${engineName}`;
+        } else {
+          btnLabel.textContent = `Search ${domains.length} Site${domains.length === 1 ? '' : 's'} on ${engineName}`;
+        }
+
+        const budgetEl = document.getElementById('operatorBudgetBadge');
+        if (domains.length === 0) {
+          budgetEl.textContent = 'All Web';
+          budgetEl.style.backgroundColor = 'var(--bg-subtle)';
+          budgetEl.style.color = 'var(--text-secondary)';
+        } else if (domains.length <= state.batchSize) {
+          budgetEl.textContent = `${domains.length} / ${state.batchSize} safe`;
+          budgetEl.style.backgroundColor = 'var(--accent-soft)';
+          budgetEl.style.color = 'var(--accent-text)';
+        } else {
+          budgetEl.textContent = `${domains.length} sites (${batches.length} batches)`;
+          budgetEl.style.backgroundColor = 'var(--warn-soft)';
+          budgetEl.style.color = 'var(--warn)';
+        }
+
+        const batchCard = document.getElementById('batchSplitCard');
+        const batchDesc = document.getElementById('batchSplitDesc');
+        const batchBtns = document.getElementById('batchButtonsContainer');
+        if (domains.length > state.batchSize) {
+          batchCard.classList.remove('hidden');
+          batchDesc.textContent = `You selected ${domains.length} websites. Because Google enforces a ~32-word query limit, your search is cleanly split into ${batches.length} batches of up to ${state.batchSize} sites each so zero websites are dropped.`;
+          batchBtns.innerHTML = batches.map((b, idx) => `
+            <button type="button" data-batch-idx="${idx}" class="batch-launch-btn btn-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Run Batch ${idx + 1} (${b.length} sites)</span>
+            </button>
+          `).join('');
+          batchBtns.querySelectorAll('.batch-launch-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.getAttribute('data-batch-idx'));
+              executeSearch(batches[i], `Batch ${i + 1}`);
+            });
+          });
+          if (window.lucide) window.lucide.createIcons();
+        } else {
+          batchCard.classList.add('hidden');
+        }
+
+        document.getElementById('launchModeIndicator').textContent = state.launchMode === 'popup' ? 'Centered Popup' : 'New Tab';
+        updateBadges();
+      }
+
+      function renderPresetChips() {
+        const container = document.getElementById('presetChipsContainer');
+        const selectedSet = new Set(getSelectedDomainsClean());
+        const allPresets = [
+          ...BUILTIN_PRESETS,
+          ...state.savedPresets.map(p => ({ id: p.id, name: p.name, desc: 'Custom preset', sect: 'custom', domains: p.domains, custom: true }))
+        ];
+
+        container.innerHTML = allPresets.map(p => {
+          const isMatch = p.domains.length === selectedSet.size && p.domains.every(d => selectedSet.has(d));
+          return `
+            <button type="button" data-preset-id="${escapeHtml(p.id)}" class="preset-chip chip ${isMatch ? 'active' : ''} px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5" title="${escapeHtml(p.desc)}">
+              <span>${escapeHtml(p.name)}</span>
+              <span class="opacity-80 text-[11px]">(${p.domains.length})</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.preset-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-preset-id');
+            const preset = allPresets.find(x => x.id === id);
+            if (!preset) return;
+            state.selectedDomains = preset.domains.slice();
+            state.activeSectScope = preset.sect || 'custom';
+            state.activeMadhabScope = 'all';
+            saveState();
+            renderScopeControls();
+            renderPresetChips();
+            renderSourcesGrid();
+            updateSearchPreview();
+            showToast(`Applied "${preset.name}" (${preset.domains.length} sites)`);
+          });
+        });
+      }
+
+      function renderKeypad() {
+        const grid = document.getElementById('keypadGrid');
+        grid.innerHTML = KEYPAD_ITEMS.map(word => `
+          <button type="button" class="keypad-word chip font-arabic text-sm px-2.5 py-1 rounded-lg" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>
+        `).join('');
+        grid.querySelectorAll('.keypad-word').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const w = btn.getAttribute('data-word');
+            const input = document.getElementById('searchInput');
+            const cur = input.value.trim();
+            input.value = cur ? `${cur} ${w}` : w;
+            state.query = input.value;
+            saveState();
+            updateInputDirection();
+            updateSearchPreview();
+            input.focus();
+          });
+        });
+      }
+
+      function getFilteredSources() {
+        const term = (document.getElementById('sourceFilterInput').value || '').trim().toLowerCase();
+        const sect = document.getElementById('sectFilterSelect').value;
+        const lang = document.getElementById('langSourceFilterSelect').value;
+
+        return getAllSources().filter(s => {
+          if (term) {
+            const hay = `${s.domain} ${s.name} ${s.sect} ${s.madhab}`.toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          if (sect !== 'all') {
+            if (sect === 'Custom') {
+              if (!s.isCustom) return false;
+            } else if (sect === 'Multi-Madhab') {
+              if (!/multi/i.test(s.sect)) return false;
+            } else if (s.sect !== sect) {
+              return false;
+            }
+          }
+          if (lang !== 'all') {
+            if (!Array.isArray(s.langs) || !s.langs.includes(lang)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderSourcesGrid() {
+        const grid = document.getElementById('sourcesGrid');
+        const filtered = getFilteredSources();
+        const selectedSet = new Set(getSelectedDomainsClean());
+
+        document.getElementById('sourcesSummaryLabel').textContent =
+          `Showing ${filtered.length} of ${getAllSources().length} sites • ${selectedSet.size} selected`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="surface-card md:col-span-2 rounded-2xl p-8 text-center text-sm font-semibold" style="color: var(--text-muted);">No websites match your current filter. Try clearing the search box or switching filters.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(s => {
+          const checked = selectedSet.has(s.domain);
+          const recs = formatNumber(s.records);
+          const langsStr = (s.langs || []).map(l => l.toUpperCase()).join(', ');
+          return `
+            <div class="surface-card rounded-2xl p-3.5 flex items-start gap-3 transition-colors" style="${checked ? 'border-color: var(--accent);' : ''}">
+              <input type="checkbox" data-domain="${escapeHtml(s.domain)}" class="source-checkbox mt-1 w-5 h-5 rounded accent-emerald-700 cursor-pointer shrink-0" ${checked ? 'checked' : ''}>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm leading-snug truncate">${escapeHtml(s.name)}</div>
+                    <div class="font-mono text-xs truncate" style="color: var(--accent);">${escapeHtml(s.domain)}</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-quick-domain="${escapeHtml(s.domain)}" data-quick-name="${escapeHtml(s.name)}" class="quick-single-search btn-secondary p-1.5 rounded-lg" title="Search only this site">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </button>
+                    ${s.isCustom ? `<button type="button" data-del-custom="${escapeHtml(s.domain)}" class="del-custom-site btn-secondary p-1.5 rounded-lg" style="color: var(--danger);" title="Remove custom site"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background-color: var(--bg-subtle); color: var(--text-secondary);">${escapeHtml(s.sect)}</span>
+                  ${s.madhab ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background-color: var(--bg-subtle); color: var(--text-muted);">${escapeHtml(s.madhab)}</span>` : ''}
+                  ${langsStr ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-soft); color: var(--accent-text);">${escapeHtml(langsStr)}</span>` : ''}
+                  ${recs ? `<span class="text-[11px] font-semibold" style="color: var(--text-muted);">${recs} records</span>` : ''}
+                  ${s.classic ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded" style="border: 1px solid var(--accent); color: var(--accent);">CLASSIC</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.source-checkbox').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const d = cb.getAttribute('data-domain');
+            const set = new Set(getSelectedDomainsClean());
+            if (cb.checked) set.add(d);
+            else set.delete(d);
+            state.selectedDomains = Array.from(set);
+            state.activeSectScope = 'custom';
+            saveState();
+            renderScopeControls();
+            renderPresetChips();
+            renderSourcesGrid();
+            updateSearchPreview();
+          });
+        });
+
+        grid.querySelectorAll('.quick-single-search').forEach(btn => {
+          btn.addEventListener('click', () => {
+            executeHubSiteSearch(btn.getAttribute('data-quick-domain'), btn.getAttribute('data-quick-name'));
+          });
+        });
+
+        grid.querySelectorAll('.del-custom-site').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = btn.getAttribute('data-del-custom');
+            state.customSources = state.customSources.filter(x => x.domain !== d);
+            state.selectedDomains = state.selectedDomains.filter(x => x !== d);
+            saveState();
+            renderScopeControls();
+            renderSourcesGrid();
+            renderPresetChips();
+            updateSearchPreview();
+            showToast(`Removed ${d}`);
+          });
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderHubsTab() {
+        const selectedSet = new Set(getSelectedDomainsClean());
+
+        const subQ = (document.getElementById('islamqaSubSearch').value || '').trim().toLowerCase();
+        const madhab = document.getElementById('islamqaMadhabFilter').value;
+        const filteredSubs = DIRECTORY.islamqaSubs.filter(s => {
+          if (madhab !== 'all' && s.madhab !== madhab) return false;
+          if (subQ) {
+            const hay = `${s.name} ${s.scholar} ${s.region} ${s.madhab} ${s.slug}`.toLowerCase();
+            if (!hay.includes(subQ)) return false;
+          }
+          return true;
+        });
+
+        const iqGrid = document.getElementById('islamqaSubsGrid');
+        if (filteredSubs.length === 0) {
+          iqGrid.innerHTML = `<div class="surface-card md:col-span-2 rounded-2xl p-6 text-center text-sm" style="color: var(--text-muted);">No matching IslamQA.org institutions found.</div>`;
+        } else {
+          iqGrid.innerHTML = filteredSubs.map(s => {
+            const added = selectedSet.has(s.path.toLowerCase());
+            return `
+              <div class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2.5" style="${added ? 'border-color: var(--accent);' : ''}">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-extrabold text-sm">${escapeHtml(s.name)}</div>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-md shrink-0" style="background-color: var(--accent-soft); color: var(--accent-text);">${escapeHtml(s.madhab)}</span>
+                  </div>
+                  <div class="text-xs mt-1" style="color: var(--text-secondary);">${escapeHtml(s.scholar)}</div>
+                  <div class="text-xs mt-1 font-medium" style="color: var(--text-muted);">${escapeHtml(s.region)} &bull; ${s.records > 0 ? `${formatNumber(s.records)} fatwas` : 'See hub for fatwas'}</div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+                  <code class="text-[11px] truncate max-w-[180px]" style="color: var(--text-muted);">${escapeHtml(s.path)}</code>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-hub-toggle="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-toggle-btn ${added ? 'chip active' : 'btn-secondary'} px-2.5 py-1.5 rounded-lg text-xs font-bold">
+                      ${added ? 'Added' : '+ Add'}
+                    </button>
+                    <button type="button" data-hub-path="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-search-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">
+                      Search
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const diGrid = document.getElementById('daruliftaSubsGrid');
+        diGrid.innerHTML = DIRECTORY.daruliftaSubs.map(s => {
+          const added = selectedSet.has(s.path.toLowerCase());
+          return `
+            <div class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2" style="${added ? 'border-color: var(--accent);' : ''}">
+              <div>
+                <div class="font-extrabold text-sm">${escapeHtml(s.name)}</div>
+                ${s.urdu ? `<div class="font-arabic text-base font-semibold mt-0.5" dir="rtl" style="color: var(--accent);">${escapeHtml(s.urdu)}</div>` : ''}
+                <div class="text-xs mt-1" style="color: var(--text-muted);">${escapeHtml(s.location)} ${s.records > 0 ? `&bull; ${formatNumber(s.records)} records on hub` : '&bull; Direct origin active'}</div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+                <code class="text-[11px] truncate max-w-[180px]" style="color: var(--text-muted);">${escapeHtml(s.path)}</code>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-hub-toggle="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-toggle-btn ${added ? 'chip active' : 'btn-secondary'} px-2.5 py-1.5 rounded-lg text-xs font-bold">
+                    ${added ? 'Added' : '+ Add'}
+                  </button>
+                  <button type="button" data-hub-path="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-search-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">
+                    Search
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.hub-search-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            executeHubSiteSearch(btn.getAttribute('data-hub-path'), btn.getAttribute('data-hub-name'));
+          });
+        });
+        document.querySelectorAll('.hub-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            toggleHubPathInSelection(btn.getAttribute('data-hub-toggle'), btn.getAttribute('data-hub-name'));
+          });
+        });
+
+        const confGrid = document.getElementById('confusionCardsGrid');
+        confGrid.innerHTML = DIRECTORY.confusionNotes.map(n => `
+          <div class="surface-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg" style="background-color: var(--accent-soft); color: var(--accent-text);">${escapeHtml(n.pair[0])}</span>
+              <span class="text-xs font-extrabold" style="color: var(--text-muted);">vs</span>
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg" style="background-color: var(--warn-soft); color: var(--warn);">${escapeHtml(n.pair[1])}</span>
+            </div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(n.explanation)}</p>
+          </div>
+        `).join('');
+
+        const sum = DIRECTORY.summary;
+        const langEntries = Object.entries(sum.by_language).sort((a, b) => b[1] - a[1]);
+        const maxLang = langEntries[0] ? langEntries[0][1] : 1;
+        const langLabels = { ur: 'Urdu', en: 'English', ar: 'Arabic', fr: 'French', id: 'Indonesian', tr: 'Turkish', hi: 'Hindi' };
+
+        document.getElementById('corpusStatsContainer').innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="surface-card rounded-2xl p-4">
+              <div class="text-xs font-bold" style="color: var(--text-muted);">Total Records</div>
+              <div class="text-xl font-extrabold mt-1" style="color: var(--accent);">${formatNumber(sum.total_records)}</div>
+            </div>
+            <div class="surface-card rounded-2xl p-4">
+              <div class="text-xs font-bold" style="color: var(--text-muted);">Corpus Datasets</div>
+              <div class="text-xl font-extrabold mt-1">${sum.total_datasets}</div>
+            </div>
+            <div class="surface-card rounded-2xl p-4">
+              <div class="text-xs font-bold" style="color: var(--text-muted);">Unique Domains</div>
+              <div class="text-xl font-extrabold mt-1">${sum.unique_domains}</div>
+            </div>
+            <div class="surface-card rounded-2xl p-4">
+              <div class="text-xs font-bold" style="color: var(--text-muted);">Archive Size</div>
+              <div class="text-xl font-extrabold mt-1">${escapeHtml(sum.total_human)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="surface-card rounded-2xl p-4 space-y-3">
+              <h3 class="text-sm font-extrabold">Records by Language</h3>
+              <div class="space-y-2.5">
+                ${langEntries.map(([code, cnt]) => {
+                  const pct = Math.max(2, Math.round((cnt / maxLang) * 100));
+                  return `
+                    <div class="space-y-1">
+                      <div class="flex justify-between text-xs font-bold">
+                        <span>${escapeHtml(langLabels[code] || code.toUpperCase())} (${escapeHtml(code)})</span>
+                        <span>${formatNumber(cnt)}</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+                        <div class="h-full rounded-full" style="width: ${pct}%; background-color: var(--accent);"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-4 space-y-3">
+              <h3 class="text-sm font-extrabold">Records by Sunni School &amp; Fiqh</h3>
+              <div class="space-y-2">
+                ${sum.by_sect.map(s => `
+                  <div class="subtle-box rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                      <div class="font-bold truncate">${escapeHtml(s.sect)}</div>
+                      <div style="color: var(--text-muted);">Fiqh: ${escapeHtml(s.fiqh)} &bull; ${s.folders} dataset${s.folders === 1 ? '' : 's'}</div>
+                    </div>
+                    <div class="font-extrabold shrink-0" style="color: var(--accent);">${formatNumber(s.records)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSavedTab() {
+        const bmList = document.getElementById('bookmarksList');
+        document.getElementById('bookmarkCountLabel').textContent = `${state.bookmarks.length} saved`;
+        if (state.bookmarks.length === 0) {
+          bmList.innerHTML = `<div class="subtle-box rounded-xl p-4 text-xs text-center" style="color: var(--text-muted);">No saved queries yet. Tap <strong>Save Query</strong> on the Search tab to bookmark any mas'alah.</div>`;
+        } else {
+          bmList.innerHTML = state.bookmarks.map(b => `
+            <div class="subtle-box rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-arabic font-bold text-sm truncate" dir="${isRTLText(b.query) ? 'rtl' : 'ltr'}">${escapeHtml(b.query)}</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">${b.domains && b.domains.length ? `${b.domains.length} sites` : 'All Web'} &bull; ${escapeHtml(getEngineName(b.engine))}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-run-bm="${escapeHtml(b.id)}" class="run-bm-btn btn-primary px-2.5 py-1.5 rounded-lg text-xs font-bold">Run</button>
+                <button type="button" data-del-bm="${escapeHtml(b.id)}" class="del-bm-btn btn-secondary p-1.5 rounded-lg" style="color: var(--danger);" aria-label="Delete bookmark">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const cpList = document.getElementById('customPresetsList');
+        document.getElementById('customPresetCountLabel').textContent = `${state.savedPresets.length} preset${state.savedPresets.length === 1 ? '' : 's'}`;
+        if (state.savedPresets.length === 0) {
+          cpList.innerHTML = `<div class="subtle-box rounded-xl p-4 text-xs text-center" style="color: var(--text-muted);">No custom presets yet. Select websites in <strong>Sources</strong> and tap <strong>Save Preset</strong>.</div>`;
+        } else {
+          cpList.innerHTML = state.savedPresets.map(p => `
+            <div class="subtle-box rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-sm truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">${p.domains.length} selected websites</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-apply-cp="${escapeHtml(p.id)}" class="apply-cp-btn btn-primary px-2.5 py-1.5 rounded-lg text-xs font-bold">Apply</button>
+                <button type="button" data-del-cp="${escapeHtml(p.id)}" class="del-cp-btn btn-secondary p-1.5 rounded-lg" style="color: var(--danger);" aria-label="Delete preset">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const hList = document.getElementById('historyList');
+        if (state.history.length === 0) {
+          hList.innerHTML = `<div class="subtle-box rounded-xl p-4 text-xs text-center" style="color: var(--text-muted);">Your recent searches will appear here automatically after you run a search or AI Summary.</div>`;
+        } else {
+          const groupsMap = new Map();
+          state.history.forEach(h => {
+            const key = normalizeHistoryQuery(h.query) || '(empty)';
+            if (!groupsMap.has(key)) groupsMap.set(key, { key, query: h.query, entries: [] });
+            groupsMap.get(key).entries.push(h);
+          });
+          const groups = Array.from(groupsMap.values()).map(g => {
+            g.entries.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+            g.latest = g.entries[0];
+            g.latestTime = new Date(g.latest.timestamp).getTime() || 0;
+            return g;
+          }).sort((a, b) => b.latestTime - a.latestTime);
+
+          const fmtTime = (ts) => {
+            const d = new Date(ts);
+            return isNaN(d.getTime()) ? '' : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          };
+          const variantSummary = (h) => {
+            const scope = h.siteCount === 0 ? 'All Web' : `${h.siteCount} site${h.siteCount === 1 ? '' : 's'}`;
+            return `${h.label ? `${escapeHtml(h.label)} &bull; ` : ''}${scope} &bull; ${escapeHtml(getEngineName(h.engine))}`;
+          };
+
+          hList.innerHTML = groups.map(g => {
+            const latest = g.latest;
+            const count = g.entries.length;
+            const latestDir = isRTLText(g.query) ? 'rtl' : 'ltr';
+            return `
+              <div class="subtle-box rounded-xl p-3 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="font-arabic font-bold text-sm truncate" dir="${latestDir}">${escapeHtml(g.query)}</span>
+                      ${count > 1 ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0" style="background-color: var(--accent-soft); color: var(--accent-text);" title="${count} different runs of this query">${count} runs</span>` : ''}
+                    </div>
+                    <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                      ${variantSummary(latest)} &bull; ${escapeHtml(fmtTime(latest.timestamp))}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-rerun-h="${escapeHtml(latest.id)}" class="rerun-h-btn btn-primary px-2.5 py-1.5 rounded-lg text-xs font-bold">Re-run</button>
+                    <button type="button" data-pin-h="${escapeHtml(latest.id)}" class="pin-h-btn btn-secondary p-1.5 rounded-lg" title="Save to bookmarks" aria-label="Save to bookmarks">
+                      <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+                ${count > 1 ? `
+                  <details class="group">
+                    <summary class="text-[11px] font-bold cursor-pointer select-none" style="color: var(--accent);">Show all ${count} runs</summary>
+                    <div class="mt-2 space-y-1.5">
+                      ${g.entries.map(h => `
+                        <div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2" style="background-color: var(--bg-surface); border: 1px solid var(--border-color);">
+                          <div class="min-w-0 text-[11px]" style="color: var(--text-secondary);">
+                            <div class="font-bold truncate">${variantSummary(h)}</div>
+                            <div style="color: var(--text-muted);">${escapeHtml(fmtTime(h.timestamp))}</div>
+                          </div>
+                          <button type="button" data-rerun-h="${escapeHtml(h.id)}" class="rerun-h-btn btn-secondary px-2 py-1 rounded-lg text-[11px] font-bold shrink-0">Re-run</button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </details>
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+
+        bmList.querySelectorAll('.run-bm-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const b = state.bookmarks.find(x => x.id === btn.getAttribute('data-run-bm'));
+            if (!b) return;
+            document.getElementById('searchInput').value = b.query;
+            state.query = b.query;
+            state.selectedDomains = b.domains.slice();
+            state.engine = b.engine || 'google';
+            document.getElementById('engineSelect').value = state.engine;
+            saveState();
+            updateInputDirection();
+            renderScopeControls();
+            renderPresetChips();
+            renderSourcesGrid();
+            updateSearchPreview();
+            switchTab('search');
+            executeSearch();
+          });
+        });
+
+        bmList.querySelectorAll('.del-bm-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.bookmarks = state.bookmarks.filter(x => x.id !== btn.getAttribute('data-del-bm'));
+            saveState();
+            renderSavedTab();
+            updateBadges();
+            showToast('Bookmark removed');
+          });
+        });
+
+        cpList.querySelectorAll('.apply-cp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.savedPresets.find(x => x.id === btn.getAttribute('data-apply-cp'));
+            if (!p) return;
+            state.selectedDomains = p.domains.slice();
+            state.activeSectScope = 'custom';
+            saveState();
+            renderScopeControls();
+            renderPresetChips();
+            renderSourcesGrid();
+            updateSearchPreview();
+            switchTab('search');
+            showToast(`Applied "${p.name}"`);
+          });
+        });
+
+        cpList.querySelectorAll('.del-cp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.savedPresets = state.savedPresets.filter(x => x.id !== btn.getAttribute('data-del-cp'));
+            saveState();
+            renderSavedTab();
+            renderPresetChips();
+            showToast('Custom preset deleted');
+          });
+        });
+
+        hList.querySelectorAll('.rerun-h-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const h = state.history.find(x => x.id === btn.getAttribute('data-rerun-h'));
+            if (!h) return;
+            rerunHistoryEntry(h);
+          });
+        });
+
+        hList.querySelectorAll('.pin-h-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const h = state.history.find(x => x.id === btn.getAttribute('data-pin-h'));
+            if (!h) return;
+            state.bookmarks.unshift({
+              id: 'b_' + Date.now(),
+              query: h.query,
+              domains: Array.isArray(h.domains) ? h.domains.slice() : [],
+              engine: h.engine,
+              createdAt: new Date().toISOString()
+            });
+            saveState();
+            renderSavedTab();
+            updateBadges();
+            showToast('Saved to bookmarks');
+          });
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderThemeCards() {
+        const grid = document.getElementById('themeCardsGrid');
+        grid.innerHTML = THEMES.map(t => {
+          const active = state.theme === t.id;
+          return `
+            <button type="button" data-theme-pick="${t.id}" class="theme-pick-card text-left surface-card rounded-2xl p-4 space-y-2.5 transition-all" style="${active ? 'border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);' : ''}">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-sm">${escapeHtml(t.name)}</span>
+                ${active ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background-color: var(--accent); color: #fff;">Active</span>` : ''}
+              </div>
+              <p class="text-xs" style="color: var(--text-muted);">${escapeHtml(t.desc)}</p>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                ${t.swatches.map(hex => `<span class="w-6 h-6 rounded-lg border" style="background-color: ${hex}; border-color: rgba(128,128,128,0.35);"></span>`).join('')}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.theme-pick-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyTheme(btn.getAttribute('data-theme-pick'));
+            showToast('Theme updated');
+          });
+        });
+      }
+
+      // ==================== VOICE SEARCH ====================
+      function initVoiceSearch() {
+        const btn = document.getElementById('voiceSearchBtn');
+        const cycleBtn = document.getElementById('voiceLangCycleBtn');
+        const langLabel = document.getElementById('voiceLangLabel');
+        langLabel.textContent = VOICE_LANGS[state.voiceLangIdx % VOICE_LANGS.length].label;
+
+        cycleBtn.addEventListener('click', () => {
+          state.voiceLangIdx = (state.voiceLangIdx + 1) % VOICE_LANGS.length;
+          langLabel.textContent = VOICE_LANGS[state.voiceLangIdx].label;
+          saveState();
+          showToast(`Voice language: ${VOICE_LANGS[state.voiceLangIdx].code}`);
+        });
+
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        btn.addEventListener('click', () => {
+          if (!SpeechRec) {
+            showToast('Voice input is not supported in this browser', 'warn');
+            return;
+          }
+          if (isListening && voiceRecognition) {
+            voiceRecognition.stop();
+            return;
+          }
+          const langObj = VOICE_LANGS[state.voiceLangIdx % VOICE_LANGS.length];
+          voiceRecognition = new SpeechRec();
+          voiceRecognition.lang = langObj.code;
+          voiceRecognition.interimResults = false;
+          voiceRecognition.maxAlternatives = 1;
+
+          voiceRecognition.onstart = () => {
+            isListening = true;
+            btn.style.borderColor = 'var(--danger)';
+            btn.style.color = 'var(--danger)';
+            showToast(`Listening (${langObj.code})...`);
+          };
+          voiceRecognition.onresult = (ev) => {
+            const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+            if (transcript) {
+              const input = document.getElementById('searchInput');
+              input.value = transcript;
+              state.query = transcript;
+              saveState();
+              updateInputDirection();
+              updateSearchPreview();
+              showToast('Voice query captured');
+            }
+          };
+          voiceRecognition.onerror = () => {
+            showToast('Voice recognition stopped or unavailable', 'warn');
+          };
+          voiceRecognition.onend = () => {
+            isListening = false;
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          };
+          try {
+            voiceRecognition.start();
+          } catch (e) {
+            isListening = false;
+            showToast('Unable to start microphone', 'warn');
+          }
+        });
+      }
+
+      // ==================== EVENT BINDINGS ====================
+      function bindEvents() {
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+        document.getElementById('headerSourcesPill').addEventListener('click', () => switchTab('sources'));
+        document.getElementById('goToSourcesBtn').addEventListener('click', () => switchTab('sources'));
+        document.getElementById('quickAddIftaBtn').addEventListener('click', () => switchTab('hubs'));
+
+        document.getElementById('toggleSelectedListBtn').addEventListener('click', () => {
+          state.showSelectedChips = !state.showSelectedChips;
+          saveState();
+          renderActiveSitesStrip();
+        });
+
+        document.querySelectorAll('.hub-subtab').forEach(btn => {
+          btn.addEventListener('click', () => switchHubSubtab(btn.getAttribute('data-subtab')));
+        });
+
+        const cycleTheme = () => {
+          const idx = THEMES.findIndex(t => t.id === state.theme);
+          const next = THEMES[(idx + 1) % THEMES.length];
+          applyTheme(next.id);
+          showToast(`Theme: ${next.name}`);
+        };
+        document.getElementById('headerThemeBtn').addEventListener('click', cycleTheme);
+        document.getElementById('desktopThemeCycleBtn').addEventListener('click', cycleTheme);
+
+        // Search input
+        const searchInput = document.getElementById('searchInput');
+        searchInput.value = state.query;
+        searchInput.addEventListener('input', () => {
+          state.query = searchInput.value;
+          document.getElementById('queryErrorMsg').classList.add('hidden');
+          saveState();
+          updateInputDirection();
+          updateSearchPreview();
+        });
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            executeSearch();
+          }
+        });
+
+        document.getElementById('clearQueryBtn').addEventListener('click', () => {
+          searchInput.value = '';
+          state.query = '';
+          saveState();
+          updateInputDirection();
+          updateSearchPreview();
+          searchInput.focus();
+        });
+
+        document.getElementById('mainSearchBtn').addEventListener('click', () => executeSearch());
+        document.getElementById('mainAiSummaryBtn').addEventListener('click', () => launchAiPlatform('google_ai'));
+        document.getElementById('mainNormalGoogleBtn').addEventListener('click', executeNormalGoogleSearch);
+        document.getElementById('launchGoogleAiBtn').addEventListener('click', () => launchAiPlatform('google_ai'));
+        document.getElementById('launchPerplexityBtn').addEventListener('click', () => launchAiPlatform('perplexity'));
+        document.getElementById('launchChatGptBtn').addEventListener('click', () => launchAiPlatform('chatgpt'));
+        document.getElementById('launchNormalGoogleBtn').addEventListener('click', executeNormalGoogleSearch);
+
+        document.getElementById('geminiDirectBtn').addEventListener('click', launchGeminiDirect);
+        document.getElementById('geminiPasteModeBtn').addEventListener('click', launchGeminiPasteMode);
+        document.getElementById('geminiNormalGoogleBtn').addEventListener('click', () => {
+          closeModal('geminiLaunchModal');
+          executeNormalGoogleSearch();
+        });
+
+        document.getElementById('copyAiPromptBtn').addEventListener('click', () => {
+          const q = searchInput.value.trim();
+          if (!q) { showToast('Enter a search term first', 'error'); return; }
+          copyToClipboard(buildAiPrompt(q, false), 'Full AI research prompt copied');
+        });
+
+        const aiPrevBox = document.getElementById('aiPromptPreviewBox');
+        document.getElementById('toggleAiPromptPreviewBtn').addEventListener('click', () => {
+          aiPrevBox.classList.toggle('hidden');
+        });
+
+        const aiStyleSel = document.getElementById('aiPromptStyleSelect');
+        const aiLangSel = document.getElementById('aiAnswerLangSelect');
+        aiStyleSel.value = state.aiPromptStyle || 'summary';
+        aiLangSel.value = state.aiAnswerLang || 'auto';
+        aiStyleSel.addEventListener('change', () => {
+          state.aiPromptStyle = aiStyleSel.value;
+          saveState();
+          updateSearchPreview();
+        });
+        aiLangSel.addEventListener('change', () => {
+          state.aiAnswerLang = aiLangSel.value;
+          saveState();
+          updateSearchPreview();
+        });
+
+        // Direct Site Links Drawer
+        const dlPanel = document.getElementById('directLinksPanel');
+        document.getElementById('toggleDirectLinksBtn').addEventListener('click', () => dlPanel.classList.toggle('hidden'));
+        document.getElementById('closeDirectLinksBtn').addEventListener('click', () => dlPanel.classList.add('hidden'));
+
+        // Quick topics
+        document.querySelectorAll('.quick-topic').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const q = btn.getAttribute('data-q');
+            searchInput.value = q;
+            state.query = q;
+            document.getElementById('queryErrorMsg').classList.add('hidden');
+            saveState();
+            updateInputDirection();
+            updateSearchPreview();
+          });
+        });
+
+        // Keypad toggle
+        const kpPanel = document.getElementById('virtualKeypadPanel');
+        document.getElementById('toggleKeyboardBtn').addEventListener('click', () => kpPanel.classList.toggle('hidden'));
+        document.getElementById('closeKeypadBtn').addEventListener('click', () => kpPanel.classList.add('hidden'));
+
+        // Advanced Filters
+        const advPanel = document.getElementById('advancedFiltersPanel');
+        document.getElementById('toggleAdvancedBtn').addEventListener('click', () => advPanel.classList.toggle('hidden'));
+
+        const exactToggle = document.getElementById('exactPhraseToggle');
+        const exclInput = document.getElementById('excludeInput');
+        const ftSelect = document.getElementById('filetypeSelect');
+        const drSelect = document.getElementById('dateRangeSelect');
+        const lfSelect = document.getElementById('langFilterSelect');
+        const engSelect = document.getElementById('engineSelect');
+
+        exactToggle.checked = Boolean(state.exactPhrase);
+        exclInput.value = state.excludeTerms || '';
+        ftSelect.value = state.filetype || '';
+        drSelect.value = state.dateRange || '';
+        lfSelect.value = state.langFilter || '';
+        engSelect.value = state.engine || 'google';
+
+        const syncFilters = () => {
+          state.exactPhrase = exactToggle.checked;
+          state.excludeTerms = exclInput.value;
+          state.filetype = ftSelect.value;
+          state.dateRange = drSelect.value;
+          state.langFilter = lfSelect.value;
+          state.engine = engSelect.value;
+          saveState();
+          updateSearchPreview();
+        };
+
+        [exactToggle, exclInput, ftSelect, drSelect, lfSelect, engSelect].forEach(el => {
+          el.addEventListener('input', syncFilters);
+          el.addEventListener('change', syncFilters);
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          exactToggle.checked = false;
+          exclInput.value = '';
+          ftSelect.value = '';
+          drSelect.value = '';
+          lfSelect.value = '';
+          engSelect.value = 'google';
+          syncFilters();
+          showToast('Search filters reset');
+        });
+
+        // Copy Query / Copy Link / Bookmark
+        document.getElementById('copyQueryBtn').addEventListener('click', () => {
+          const domains = getSelectedDomainsClean().slice(0, state.batchSize);
+          const qs = buildQueryString(searchInput.value.trim(), domains);
+          if (!qs) { showToast('Enter a search term first', 'error'); return; }
+          copyToClipboard(qs, 'Google query copied');
+        });
+
+        document.getElementById('copyUrlBtn').addEventListener('click', () => {
+          const domains = getSelectedDomainsClean().slice(0, state.batchSize);
+          const qs = buildQueryString(searchInput.value.trim(), domains);
+          if (!qs) { showToast('Enter a search term first', 'error'); return; }
+          copyToClipboard(buildEngineUrl(qs), 'Search URL copied');
+        });
+
+        document.getElementById('bookmarkQueryBtn').addEventListener('click', () => {
+          const q = searchInput.value.trim();
+          if (!q) { showToast('Enter a search term to save', 'error'); return; }
+          state.bookmarks.unshift({
+            id: 'b_' + Date.now(),
+            query: q,
+            domains: getSelectedDomainsClean(),
+            engine: state.engine,
+            createdAt: new Date().toISOString()
+          });
+          saveState();
+          renderSavedTab();
+          updateBadges();
+          showToast('Query saved to Bookmarks');
+        });
+
+        // Sources Directory Filters & Bulk Buttons
+        document.getElementById('sourceFilterInput').addEventListener('input', renderSourcesGrid);
+        document.getElementById('sectFilterSelect').addEventListener('change', renderSourcesGrid);
+        document.getElementById('langSourceFilterSelect').addEventListener('change', renderSourcesGrid);
+
+        document.getElementById('selectFilteredBtn').addEventListener('click', () => {
+          const set = new Set(getSelectedDomainsClean());
+          getFilteredSources().forEach(s => set.add(s.domain));
+          state.selectedDomains = Array.from(set);
+          state.activeSectScope = 'custom';
+          saveState();
+          renderScopeControls();
+          renderSourcesGrid();
+          renderPresetChips();
+          updateSearchPreview();
+          showToast(`Selected ${set.size} websites`);
+        });
+
+        document.getElementById('deselectFilteredBtn').addEventListener('click', () => {
+          const toRemove = new Set(getFilteredSources().map(s => s.domain));
+          state.selectedDomains = getSelectedDomainsClean().filter(d => !toRemove.has(d));
+          state.activeSectScope = 'custom';
+          saveState();
+          renderScopeControls();
+          renderSourcesGrid();
+          renderPresetChips();
+          updateSearchPreview();
+          showToast('Deselected filtered websites');
+        });
+
+        document.getElementById('resetClassic17Btn').addEventListener('click', () => {
+          state.selectedDomains = DIRECTORY.classic17.slice();
+          state.activeSectScope = 'custom';
+          state.activeMadhabScope = 'all';
+          saveState();
+          renderScopeControls();
+          renderSourcesGrid();
+          renderPresetChips();
+          updateSearchPreview();
+          showToast('Restored Classic 17 websites');
+        });
+
+        document.getElementById('clearAllSitesBtn').addEventListener('click', () => {
+          state.selectedDomains = [];
+          state.activeSectScope = 'custom';
+          saveState();
+          renderScopeControls();
+          renderSourcesGrid();
+          renderPresetChips();
+          updateSearchPreview();
+          showToast('Cleared all selected websites');
+        });
+
+        // Add Custom Site Modal
+        document.getElementById('openAddSiteModalBtn').addEventListener('click', () => {
+          document.getElementById('newSiteDomain').value = '';
+          document.getElementById('newSiteName').value = '';
+          openModal('addSiteModal');
+        });
+
+        document.getElementById('confirmAddSiteBtn').addEventListener('click', () => {
+          const domain = sanitizeSiteTarget(document.getElementById('newSiteDomain').value);
+          if (!domain) {
+            showToast('Enter a valid domain or path (e.g. example.com)', 'error');
+            return;
+          }
+          const name = document.getElementById('newSiteName').value.trim() || domain;
+          const sect = document.getElementById('newSiteSect').value;
+          const lang = document.getElementById('newSiteLang').value;
+
+          if (!getAllSources().some(s => s.domain === domain)) {
+            state.customSources.push({
+              domain,
+              name,
+              sect,
+              madhab: 'Custom',
+              langs: [lang],
+              status: 'custom',
+              records: 0,
+              classic: false,
+              isCustom: true
+            });
+          }
+          const set = new Set(getSelectedDomainsClean());
+          set.add(domain);
+          state.selectedDomains = Array.from(set);
+          state.activeSectScope = 'custom';
+          saveState();
+          closeModal('addSiteModal');
+          renderScopeControls();
+          renderSourcesGrid();
+          renderPresetChips();
+          updateSearchPreview();
+          showToast(`Added & selected ${domain}`);
+        });
+
+        // Save Preset Modal
+        document.getElementById('openSavePresetModalBtn').addEventListener('click', () => {
+          const cnt = getSelectedDomainsClean().length;
+          if (cnt === 0) {
+            showToast('Select at least 1 website before saving a preset', 'warn');
+            return;
+          }
+          document.getElementById('newPresetName').value = '';
+          document.getElementById('savePresetMeta').textContent = `This preset will save your ${cnt} currently selected website${cnt === 1 ? '' : 's'}.`;
+          openModal('savePresetModal');
+        });
+
+        document.getElementById('confirmSavePresetBtn').addEventListener('click', () => {
+          const name = document.getElementById('newPresetName').value.trim();
+          if (!name) {
+            showToast('Enter a preset name', 'error');
+            return;
+          }
+          state.savedPresets.unshift({
+            id: 'cp_' + Date.now(),
+            name,
+            domains: getSelectedDomainsClean()
+          });
+          saveState();
+          closeModal('savePresetModal');
+          renderPresetChips();
+          renderSavedTab();
+          showToast(`Saved preset "${name}"`);
+        });
+
+        // Hubs filters
+        document.getElementById('islamqaSubSearch').addEventListener('input', renderHubsTab);
+        document.getElementById('islamqaMadhabFilter').addEventListener('change', renderHubsTab);
+
+        // History clear & Backup Export/Import
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+          state.history = [];
+          saveState();
+          renderSavedTab();
+          updateBadges();
+          showToast('Search history cleared');
+        });
+
+        document.getElementById('exportBackupBtn').addEventListener('click', () => {
+          const payload = JSON.stringify({
+            app: 'YasinIslamicSearch',
+            version: '2.1',
+            exportedAt: new Date().toISOString(),
+            selectedDomains: state.selectedDomains,
+            customSources: state.customSources,
+            savedPresets: state.savedPresets,
+            bookmarks: state.bookmarks,
+            history: state.history
+          }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'yasin-islamic-search-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Backup JSON downloaded');
+        });
+
+        document.getElementById('importBackupInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (Array.isArray(parsed.selectedDomains)) state.selectedDomains = parsed.selectedDomains;
+              if (Array.isArray(parsed.customSources)) state.customSources = parsed.customSources;
+              if (Array.isArray(parsed.savedPresets)) state.savedPresets = parsed.savedPresets;
+              if (Array.isArray(parsed.bookmarks)) state.bookmarks = parsed.bookmarks;
+              if (Array.isArray(parsed.history)) state.history = parsed.history;
+              saveState();
+              renderScopeControls();
+              renderPresetChips();
+              renderSourcesGrid();
+              renderHubsTab();
+              renderSavedTab();
+              updateSearchPreview();
+              showToast('Backup imported successfully');
+            } catch (err) {
+              showToast('Invalid JSON backup file', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Settings Controls
+        const fontSelect = document.getElementById('arabicFontSelect');
+        fontSelect.value = state.arabicFont;
+        fontSelect.addEventListener('change', () => {
+          applyArabicFont(fontSelect.value);
+          showToast('Script font updated');
+        });
+
+        const lmSelect = document.getElementById('launchModeSelect');
+        lmSelect.value = state.launchMode;
+        lmSelect.addEventListener('change', () => {
+          state.launchMode = lmSelect.value;
+          saveState();
+          updateSearchPreview();
+          showToast(`Launch mode: ${lmSelect.value === 'popup' ? 'Centered Popup' : 'New Tab'}`);
+        });
+
+        const bsSlider = document.getElementById('batchSizeSlider');
+        const bsVal = document.getElementById('batchSizeValue');
+        bsSlider.value = String(state.batchSize);
+        bsVal.textContent = `${state.batchSize} sites`;
+        bsSlider.addEventListener('input', () => {
+          state.batchSize = Number(bsSlider.value);
+          bsVal.textContent = `${state.batchSize} sites`;
+          saveState();
+          updateSearchPreview();
+        });
+
+        document.getElementById('openResetModalBtn').addEventListener('click', () => openModal('resetConfirmModal'));
+        document.getElementById('confirmResetAppBtn').addEventListener('click', () => {
+          state = cloneDefaults();
+          saveState();
+          document.getElementById('searchInput').value = state.query;
+          document.getElementById('arabicFontSelect').value = state.arabicFont;
+          document.getElementById('launchModeSelect').value = state.launchMode;
+          document.getElementById('batchSizeSlider').value = String(state.batchSize);
+          document.getElementById('batchSizeValue').textContent = `${state.batchSize} sites`;
+          document.getElementById('engineSelect').value = state.engine;
+          document.getElementById('aiPromptStyleSelect').value = state.aiPromptStyle;
+          document.getElementById('aiAnswerLangSelect').value = state.aiAnswerLang;
+          applyTheme(state.theme);
+          applyArabicFont(state.arabicFont);
+          updateInputDirection();
+          renderScopeControls();
+          renderPresetChips();
+          renderSourcesGrid();
+          renderHubsTab();
+          renderSavedTab();
+          updateSearchPreview();
+          closeModal('resetConfirmModal');
+          showToast('App reset to factory defaults');
+        });
+
+        // Modal close buttons & backdrop click
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+        });
+        ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(id => {
+          const m = document.getElementById(id);
+          m.addEventListener('click', (e) => {
+            if (e.target === m) closeModal(id);
+          });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(closeModal);
+            return;
+          }
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (e.key === '/') {
+            e.preventDefault();
+            switchTab('search');
+            document.getElementById('searchInput').focus();
+          } else if (e.key === '1') switchTab('search');
+          else if (e.key === '2') switchTab('sources');
+          else if (e.key === '3') switchTab('hubs');
+          else if (e.key === '4') switchTab('saved');
+          else if (e.key === '5') switchTab('settings');
+        });
+      }
+
+      // ==================== INIT ====================
+      function init() {
+        applyTheme(state.theme);
+        applyArabicFont(state.arabicFont);
+        renderKeypad();
+        bindEvents();
+        initVoiceSearch();
+        updateInputDirection();
+        renderScopeControls();
+        renderPresetChips();
+        renderSourcesGrid();
+        renderHubsTab();
+        renderSavedTab();
+        updateSearchPreview();
+        switchTab(state.activeTab || 'search');
+        switchHubSubtab(state.activeHubSubtab || 'islamqa');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
