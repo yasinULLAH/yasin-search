@@ -2084,9 +2084,8 @@
           navigator.clipboard.writeText(promptText).catch(() => {});
           copied = true;
         }
-        // The new tab is the one the user will look at, so open our own small
-        // page there first: it shows the paste hint and then opens the chat.
-        // A toast alone stays hidden behind the new tab.
+        // Show the message first, then open the chat, so the hint is painted
+        // before this tab goes to the background.
         showToast(
           copied
             ? `Prompt copied — in ${label}, click the message box and paste (Ctrl+V, or long-press → Paste), then send. If Chrome asked for clipboard access, tap Allow.`
@@ -2094,22 +2093,7 @@
           copied ? 'success' : 'warn',
           8000
         );
-
-        let hintUrl;
-        try {
-          hintUrl = new URL('launch.html', window.location.href);
-          hintUrl.searchParams.set('label', label);
-          hintUrl.searchParams.set('url', chatUrl);
-          hintUrl.searchParams.set('copied', copied ? '1' : '0');
-        } catch (e) {
-          hintUrl = null;
-        }
-
-        const hintWin = hintUrl ? openExternal(hintUrl.href) : null;
-        if (!hintWin) {
-          // Pop-up blocked: open the chat directly so the click still works.
-          launchUrl(chatUrl);
-        }
+        launchUrl(chatUrl);
       }
 
       // Option 1: open Google AI Mode with URL prompt (Gemini may show its consent screen)
