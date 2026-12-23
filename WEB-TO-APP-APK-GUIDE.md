@@ -1,88 +1,151 @@
 # Build the Yasin Islamic Search APK with WebToApp
 
-Short, easy guide to convert **Yasin Islamic Search** into an Android APK using **[shiaho777/web-to-app](https://github.com/shiaho777/web-to-app)** — including the WhatsApp Copy userscript for all 76 fatwa & ifta sites.
+Short, accurate, step-by-step guide to build an Android APK for **Yasin Islamic Search** using **[shiaho777/web-to-app](https://github.com/shiaho777/web-to-app)** — with the **WhatsApp Copy userscript (v3.2.0)** and ready-to-share messages for **WhatsApp & Facebook**.
 
 ---
 
-## 1. Install WebToApp on Your Android Phone
+## 1. Install WebToApp (Android 7.0+)
 
-1. Open [github.com/shiaho777/web-to-app/releases](https://github.com/shiaho777/web-to-app/releases) on your phone.
-2. Download the latest `.apk` file and install it (allow **Install from unknown sources** if asked).
-3. Requires **Android 7.0+** (API 24 or newer).
+1. Open [github.com/shiaho777/web-to-app/releases](https://github.com/shiaho777/web-to-app/releases) on your Android phone.
+2. Download and install the latest `.apk` (allow **Install from unknown sources** if prompted).
 
 ---
 
-## 2. Create the App Project
+## 2. Create the App
 
-1. Open **WebToApp** → on **My Apps**, tap **Create App**.
-2. Choose **Web App** (URL wrapper).
-3. Fill in the details:
+1. Open **WebToApp** → **My Apps** → **Create App** → choose **Web App** (URL wrapper).
+2. Enter:
    - **App Name:** `Yasin Islamic Search`
-   - **Website URL:** `https://yasinullah.github.io/yasin-search/`
-   - **Package Name:** `com.yasinullah.islamicsearch` (or your own unique ID)
-   - **App Icon:** Pick `icon-512.png` from this repo (or `icon-maskable-512.png`)
-4. Save the project.
+   - **URL:** `https://yasinullah.github.io/yasin-search/`
+   - **Package Name:** `com.yasinullah.islamicsearch` *(or your own unique ID)*
+   - **Icon:** `icon-512.png` *(or `icon-maskable-512.png`)*
+   - **Theme / Status Bar Color:** `#047857`
+3. Save the project.
 
-> **Tip:** To bundle it fully offline instead of pointing to GitHub Pages, choose **HTML / Offline App** and import this project folder (or a ZIP containing `index.html`, `fatwa_websites_directory.json`, `manifest.json`, and the icons). Using the live URL is recommended so updates appear automatically without rebuilding the APK.
+> **Live URL vs Offline Pack:** Using the live URL keeps the app automatically updated without rebuilding the APK. If you want a fully offline bundle instead, pick **HTML / Offline App** and import this repo folder/ZIP.
 
 ---
 
-## 3. Recommended WebView & Safe-Area Settings
-
-Inside your project settings in WebToApp:
+## 3. Recommended Settings
 
 - **JavaScript:** ON
-- **DOM Storage (`localStorage`):** ON (required to save themes, selected sources, presets, and history)
-- **Clipboard / Copy permission:** Allow
-- **Safe Area / Edge-to-Edge:** Enabled (this app already reads both `env(safe-area-inset-*)` and WebToApp's `--wta-safe-area-inset-*` CSS variables, so notches, status bars, and gesture bars will not hide buttons or the bottom tab bar)
-- **External Links / Popups:** Allow opening Google Search, AI Mode, Perplexity, ChatGPT, and fatwa sites (in-app or system browser — keep **in-app WebView** if you want the WhatsApp Copy script to run inside fatwa pages!)
-- **Zoom / Pinch:** Optional (leave text scaling at 100%)
-- **Splash Screen / Theme Color:** `#047857` (Emerald)
+- **DOM Storage (`localStorage`):** ON *(saves themes, sources, presets, and history)*
+- **Clipboard permission:** Allow
+- **Safe Area / Edge-to-Edge:** ON *(app already supports both `env(safe-area-inset-*)` and WebToApp's `--wta-safe-area-inset-*` CSS variables)*
+- **Fatwa / External Links:** Keep opening **inside WebToApp's WebView** so the WhatsApp Copy pill appears on fatwa pages *(links opened in external Chrome won't run WebToApp userscripts)*
 
 ---
 
-## 4. Add the Fatwa WhatsApp Copy Userscript
+## 4. Import the Fatwa WhatsApp Copy Userscript (v3.2.0)
 
-File included in this repo:
-[`userscripts/yasin-fatwa-whatsapp-copy.user.js`](userscripts/yasin-fatwa-whatsapp-copy.user.js)
+File: [`userscripts/yasin-fatwa-whatsapp-copy.user.js`](userscripts/yasin-fatwa-whatsapp-copy.user.js)
+Direct URL: `https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js`
 
-1. Copy `yasin-fatwa-whatsapp-copy.user.js` to your phone (or download it from your GitHub repo / live URL).
+1. Download or copy `yasin-fatwa-whatsapp-copy.user.js` to your phone.
 2. In **WebToApp**, open your project → **Extensions / Modules / Userscripts**.
-3. Tap **Import / Add UserScript** and select `yasin-fatwa-whatsapp-copy.user.js`.
-4. Enable the script and make sure **Clipboard (`GM_setClipboard`)** permission is allowed.
+3. Tap **Import / Add UserScript** → select the file → enable it and allow **`GM_setClipboard`** permission.
 
-What it adds on **all 76 fatwa & ifta websites** (Deobandi, Barelvi, Salafi, Multi-Madhab, IslamQA.info, IslamQA.org, Darulifta.info, etc.):
+What it adds on **76 Sunni fatwa & ifta sites** *(Urdu, Arabic, English & Hindi — 30 dedicated verified parsers + universal 4-layer fallback; covers all 14 `darulifta.info` institutions, 47 `islamqa.org` sub-institutions, and 17+ `islamqa.info` mirrors)*:
 
-- A compact, draggable, **icon-only** pill in the bottom-right corner (safe-area aware):
-  - **Question icon** → Copies formatted Question for WhatsApp
-  - **Answer icon** → Copies formatted Answer for WhatsApp
-  - **Copy Both icon** (green) → Copies Title + Fatwa No + Source + Question + Answer (and optional Link) for WhatsApp
-  - **Link toggle icon** → Switch **with link / without link** (**OFF by default**, saved automatically across pages)
-- Auto-detects **Urdu, Arabic, and English** labels and formatting.
-- Also works directly in **Tampermonkey / Violentmonkey** on desktop and Android browsers (Firefox / Kiwi / Edge).
-
-> **Note:** If a fatwa site opens in an *external* browser (Chrome) instead of inside the WebToApp WebView, the WebToApp userscript won't run there. Keep fatwa links opening inside the app's WebView for the floating copy icons to appear.
+- Compact, draggable **icon-only pill** in the bottom-right corner (`30–32px` buttons, safe-area aware):
+  - **`?` bubble** → Copy **Question**
+  - **Document lines** → Copy **Answer**
+  - **Stacked copy** *(green)* → Copy **Question & Answer**
+  - **Link icon** → Toggle **With Link / Without Link** (**OFF by default** — saved across pages)
+- Also works directly in **Tampermonkey / Violentmonkey** on desktop & Android browsers — see [`userscripts/README.md`](userscripts/README.md).
 
 ---
 
-## 5. Preview, Build & Sign the APK
+## 5. Preview, Build & Sign
 
-1. Tap your project card to **Preview** and check:
-   - Top header clears the notch / status bar
-   - Bottom navigation bar clears the gesture bar / buttons
-   - Search, themes, and saving work
-   - Opening a fatwa site shows the 3 floating copy icons
-2. Go back → tap the menu (**⋮**) on your project → **Build APK**.
-3. Wait a few seconds for WebToApp to build and sign the APK directly on your phone (V1/V2/V3 signing supported).
-4. **Important:** Save/back up your signing keystore if you create a custom one. Android requires the same key to install future updates over an existing APK.
-5. Tap **Install** to test on your phone, or **Share** the `.apk` file with tulaba, ulama, and users!
+1. Tap your project to **Preview** and check:
+   - Header clears the notch / status bar; bottom nav clears the gesture / 3-button bar.
+   - Search, themes, sources, and saved history work.
+   - Opening a fatwa page (e.g. Deoband, Banuri, IslamQA) shows the compact 4-icon copy pill.
+2. Go back → tap **⋮** → **Build APK** (signs locally on-device with V1/V2/V3 signing).
+3. **Back up your signing keystore** so future APK updates can install over the previous version.
+4. Tap **Install** or **Share** the `.apk`.
 
 ---
 
-## 6. Quick Checklist Before Sharing to Production
+## Ready-to-Share Messages (WhatsApp & Facebook)
 
-- [ ] Tested on a phone with notch / punch-hole camera (portrait & landscape)
-- [ ] Tested on gesture navigation AND 3-button Android navigation
-- [ ] Tested Search, AI Mode launcher, Sources, Hubs, Saved, and Settings
-- [ ] Tested WhatsApp Copy icons (Q, A, Both) on Urdu, Arabic, and English fatwa pages
-- [ ] Confirmed APK installs cleanly and keeps a backup of the signing key
+### 1. Urdu — WhatsApp (Ulama, Tulaba & Islamic Groups)
+
+```text
+السلام علیکم ورحمۃ اللہ وبرکاتہ 🌙
+
+طلبہ، علماء کرام اور عوام الناس کے لیے ایک مفید اور بالکل مفت اسلامی تحقيقی ایپ:
+
+📜 *Yasin Islamic Search — یاسین اسلامک سرچ*
+*مستند اہلِ سنت فتاویٰ، سوال و جواب اور AI خلاصہ انجن*
+
+━━━━━━━━━━━━━━
+✨ *اہم خصوصیات:*
+• 70+ مستند سنی دارالافتاء اور علمی ویب سائٹس میں ایک ساتھ تلاش
+  *(دارالعلوم دیوبند، جامعہ بنوری ٹاؤن، دارالعلوم کراچی، المفتی آن لائن، فتاویٰ اہلِ سنت، IslamQA، IslamWeb وغیرہ)*
+• مسلک اور فقہی مذہب کے مطابق فلٹر *(دیوبندی، بریلوی، سلفی/اہلِ حدیث، حنفی، شافعی، مالکی، حنبلی)*
+• AI Research Prompt *(Google AI Mode / Gemini، Perplexity اور ChatGPT کے لیے مستند حوالوں کے ساتھ)*
+• اردو، عربی اور انگلش میں تلاش + وائس ان پٹ اور فقہی کی پیڈ
+• *100% مفت، کوئی اکاؤنٹ نہیں، کوئی اشتہار نہیں — انسٹال ایبل PWA*
+
+📲 *موبائل پر ابھی استعمال کریں / ایپ انسٹال کریں:*
+https://yasinullah.github.io/yasin-search/
+
+📋 *اضافی سہولت (Tampermonkey / WebToApp):*
+76 فتاویٰ ویب سائٹس سے *سوال، جواب یا دونوں* ایک کلک میں واٹس ایپ فارمیٹ میں کاپی کریں *(ربط کے ساتھ یا بغیر ربط — بطورِ ڈیفالٹ بغیر ربط)*:
+https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
+
+جزاکم اللہ خیراً — صدقہ جاریہ سمجھ کر علماء و طلبہ کے ساتھ شیئر کریں۔ 🤲
+```
+
+---
+
+### 2. English — WhatsApp & Facebook (General Public, Ulama & Students)
+
+```text
+Assalamu Alaikum wa Rahmatullahi wa Barakatuh 🌙
+
+A free, ad-free Islamic research app built for *Ulama, Tulaba (students of knowledge), and the general public*:
+
+📜 *Yasin Islamic Search*
+_Multi-Site Sunni Fatawa Search & AI Summary Engine_
+
+━━━━━━━━━━━━━━
+✨ *What it does:*
+• Search *70+ verified Sunni fatwa & Q&A websites* at once (887,874+ indexed records across 41 datasets)
+• Scope by *Sect & Madhab* — Deobandi, Barelvi (Ahle Sunnat), Salafi / Ahl-e-Hadees, Hanafi, Shafi'i, Maliki, Hanbali, or custom Darul Iftas
+• One-tap *sect-locked AI research prompts* for Google AI Mode (Gemini), Perplexity, and ChatGPT
+• Urdu, Arabic & English support with auto RTL/LTR, voice search & quick Fiqh keypad
+• *Installable offline-capable PWA* — zero ads, zero login, zero tracking
+
+🔗 *Open / Install the App:*
+https://yasinullah.github.io/yasin-search/
+
+📋 *Optional Fatwa WhatsApp Copy Tool (Tampermonkey / WebToApp):*
+Adds a tiny icon-only pill on *76 fatwa & ifta sites* to copy the Question, Answer, or Both in clean WhatsApp format (with or without link — default is *without link*):
+https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
+
+Please share with scholars, students, and anyone seeking authentic Islamic guidance. JazakAllahu Khairan! 🤲
+```
+
+---
+
+### 3. Short Facebook Post (Bilingual — Urdu + English)
+
+```text
+🌙 Yasin Islamic Search — Free Sunni Fatawa Search & AI Research Tool
+
+Search 70+ authentic Sunni fatwa websites in one click — scoped by sect, madhab & specific Darul Iftas — with Urdu, Arabic & English support, voice search, and sect-locked AI prompts (Gemini, Perplexity, ChatGPT).
+
+70 سے زائد مستند اہلِ سنت دارالافتاء اور علمی ویب سائٹس میں ایک ساتھ تلاش — دیوبندی، بریلوی، سلفی، حنفی، شافعی، مالکی، حنبلی فلٹرز کے ساتھ۔ مکمل طور پر مفت اور بغیر اشتہارات!
+
+✅ Install / Open Now (PWA):
+https://yasinullah.github.io/yasin-search/
+
+📋 Bonus WhatsApp Copy UserScript (for 76 fatwa sites):
+https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
+
+Built for Ulama, Tulaba & the general public. Share as Sadaqah Jariyah! 🤲
+#IslamicSearch #Fatawa #DarulIfta #Ulama #Tulaba #SunniSources #Fiqh #IslamicApp
+```
