@@ -69,17 +69,15 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Window window = getWindow();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.setDecorFitsSystemWindows(false);
-            WindowInsetsController ctrl = window.getInsetsController();
-            if (ctrl != null) {
-                ctrl.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
-            }
+        try {
+            initApp(savedInstanceState);
+        } catch (Throwable t) {
+            showCrashScreen(t);
         }
-        window.setStatusBarColor(Color.parseColor("#047857"));
-        window.setNavigationBarColor(Color.parseColor("#F3F6F4"));
+    }
 
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    private void initApp(Bundle savedInstanceState) {
         loadUserscript();
 
         rootLayout = new FrameLayout(this);
@@ -116,7 +114,30 @@ public class MainActivity extends Activity {
         ));
 
         setContentView(rootLayout);
+
+        try {
+            Window window = getWindow();
+            if (window != null) {
+                window.setStatusBarColor(Color.parseColor("#047857"));
+                window.setNavigationBarColor(Color.parseColor("#F3F6F4"));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    window.setDecorFitsSystemWindows(false);
+                    rootLayout.post(() -> {
+                        try {
+                            WindowInsetsController ctrl = window.getInsetsController();
+                            if (ctrl != null) {
+                                ctrl.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                    });
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+
         applySafeInsets(rootLayout);
+        rootLayout.requestApplyInsets();
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
@@ -138,9 +159,12 @@ public class MainActivity extends Activity {
             s.setUserAgentString(defaultUa.replace("; wv", ""));
         }
 
-        CookieManager cookieManager = CookieManager.getInstance();
-        cookieManager.setAcceptCookie(true);
-        cookieManager.setAcceptThirdPartyCookies(webView, true);
+        try {
+            CookieManager cookieManager = CookieManager.getInstance();
+            cookieManager.setAcceptCookie(true);
+            cookieManager.setAcceptThirdPartyCookies(webView, true);
+        } catch (Throwable ignored) {
+        }
 
         webView.addJavascriptInterface(new YasinBridge(), "YasinBridge");
 
@@ -314,21 +338,58 @@ public class MainActivity extends Activity {
                 right = insets.getSystemWindowInsetRight();
             }
             v.setPadding(left, top, right, bottom);
-            if (webView != null) {
-                injectSafeAreaVars(webView);
-            }
             return insets;
         });
     }
 
+    private void showCrashScreen(Throwable t) {
+        try {
+            String msg = android.util.Log.getStackTraceString(t);
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.setBackgroundColor(Color.parseColor("#F3F6F4"));
+            android.widget.LinearLayout ll = new android.widget.LinearLayout(this);
+            ll.setOrientation(android.widget.LinearLayout.VERTICAL);
+            int pad = Math.round(20 * getResources().getDisplayMetrics().density);
+            ll.setPadding(pad, pad * 2, pad, pad);
+            android.widget.TextView tvTitle = new android.widget.TextView(this);
+            tvTitle.setText("Startup Error");
+            tvTitle.setTextSize(18f);
+            tvTitle.setTextColor(Color.parseColor("#B91C1C"));
+            ll.addView(tvTitle);
+            android.widget.TextView tvBody = new android.widget.TextView(this);
+            tvBody.setText(msg);
+            tvBody.setTextSize(11f);
+            tvBody.setTextColor(Color.parseColor("#0D1B14"));
+            tvBody.setTextIsSelectable(true);
+            ll.addView(tvBody);
+            android.widget.Button btn = new android.widget.Button(this);
+            btn.setText("Copy Error");
+            btn.setOnClickListener(v -> {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    cm.setPrimaryClip(ClipData.newPlainText("Error", msg));
+                    Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show();
+                }
+            });
+            ll.addView(btn);
+            sv.addView(ll);
+            setContentView(sv);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void injectSafeAreaVars(WebView view) {
-        String js = "(function(){var r=document.documentElement;if(!r)return;"
-                + "r.style.setProperty('--wta-safe-area-inset-top','0px');"
-                + "r.style.setProperty('--wta-safe-area-inset-bottom','0px');"
-                + "r.style.setProperty('--wta-safe-area-inset-left','0px');"
-                + "r.style.setProperty('--wta-safe-area-inset-right','0px');"
-                + "})();";
-        view.evaluateJavascript(js, null);
+        if (view == null) return;
+        try {
+            String js = "(function(){var r=document.documentElement;if(!r)return;"
+                    + "r.style.setProperty('--wta-safe-area-inset-top','0px');"
+                    + "r.style.setProperty('--wta-safe-area-inset-bottom','0px');"
+                    + "r.style.setProperty('--wta-safe-area-inset-left','0px');"
+                    + "r.style.setProperty('--wta-safe-area-inset-right','0px');"
+                    + "})();";
+            view.evaluateJavascript(js, null);
+        } catch (Throwable ignored) {
+        }
     }
 
     private void loadUserscript() {
