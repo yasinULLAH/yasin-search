@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace 'com.yasinullah.islamicsearch'
-    compileSdk 35
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.yasinullah.islamicsearch"
         minSdk 24
-        targetSdk 35
+        targetSdk 34
         def vc = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
         def vn = System.getenv("APP_VERSION_NAME") ?: "1.0.0"
         versionCode vc
@@ -24,6 +24,9 @@ android {
                 storePassword System.getenv("KEYSTORE_PASSWORD") ?: "yasinsearch123"
                 keyAlias System.getenv("KEY_ALIAS") ?: "yasin"
                 keyPassword System.getenv("KEY_PASSWORD") ?: "yasinsearch123"
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
             }
         }
     }
