@@ -11,7 +11,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -356,32 +355,17 @@ public class MainActivity extends Activity {
 
     private void applySafeInsets(View target) {
         target.setOnApplyWindowInsetsListener((v, insets) -> {
-            int top;
-            int bottom;
-            int left;
-            int right;
+            int bottom = 0;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                Insets cutout = insets.getInsets(WindowInsets.Type.displayCutout());
-                Insets ime = insets.getInsets(WindowInsets.Type.ime());
-                top = Math.max(cutout.top, ime.top);
-                bottom = Math.max(cutout.bottom, ime.bottom);
-                left = Math.max(cutout.left, ime.left);
-                right = Math.max(cutout.right, ime.right);
+                bottom = insets.getInsets(WindowInsets.Type.ime()).bottom;
             } else {
                 int minIme = Math.round(120 * getResources().getDisplayMetrics().density);
                 int rawBottom = insets.getSystemWindowInsetBottom();
-                top = 0;
-                bottom = rawBottom > minIme ? rawBottom : 0;
-                left = 0;
-                right = 0;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && insets.getDisplayCutout() != null) {
-                    top = insets.getDisplayCutout().getSafeInsetTop();
-                    left = insets.getDisplayCutout().getSafeInsetLeft();
-                    right = insets.getDisplayCutout().getSafeInsetRight();
-                    bottom = Math.max(bottom, insets.getDisplayCutout().getSafeInsetBottom());
+                if (rawBottom > minIme) {
+                    bottom = rawBottom;
                 }
             }
-            v.setPadding(left, top, right, bottom);
+            v.setPadding(0, 0, 0, bottom);
             return insets;
         });
     }
