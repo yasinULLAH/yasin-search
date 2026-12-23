@@ -57,7 +57,7 @@ What it adds on **all 76 fatwa & ifta websites** (Deobandi, Barelvi, Salafi, Mul
   - **Question icon** → Copies formatted Question for WhatsApp
   - **Answer icon** → Copies formatted Answer for WhatsApp
   - **Copy Both icon** (green) → Copies Title + Fatwa No + Source + Question + Answer (and optional Link) for WhatsApp
-  - **Link toggle icon** → Switch **with link / without link** (saved automatically across pages)
+  - **Link toggle icon** → Switch **with link / without link** (**OFF by default**, saved automatically across pages)
 - Auto-detects **Urdu, Arabic, and English** labels and formatting.
 - Also works directly in **Tampermonkey / Violentmonkey** on desktop and Android browsers (Firefox / Kiwi / Edge).
 

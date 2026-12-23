@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Yasin Fatwa WhatsApp Copy
 // @namespace    https://yasinullah.github.io/yasin-search/
-// @version      3.1.0
+// @version      3.2.0
 // @description  Compact icon-only WhatsApp formatted copy buttons (Question, Answer, Both + Link toggle) using exact verified parsers for all Sunni fatwa and ifta sites.
 // @author       Yasin Ullah
 // @match        *://albalagh.net/*
@@ -177,7 +177,7 @@
     return Boolean(document.querySelector('#challenge-form, #cf-wrapper, .cf-browser-verification'));
   }
 
-  const PREF_LINK_KEY = 'yasin_wa_include_link';
+  const PREF_LINK_KEY = 'yasin_wa_include_link_v2';
   const SEP_LINE = '━━━━━━━━━━━━━━';
 
   const SITE_NAMES = {
@@ -325,6 +325,9 @@
     if (viewsCount >= 2) return true;
     const qBullets = (t.match(/(?:^|\n)\s*[•\-*]\s*Q\./g) || []).length;
     if (qBullets >= 2) return true;
+    if (/^(?:\*|_)?(?:this page is available in the following languages|یہ صفحہ درج ذیل زبانوں میں موجود ہے|هذه الصفحة متوفرة باللغات التالية|halaman ini tersedia dalam bahasa|bu sayfa,?\s*aşağıdaki dillerde|cette page est disponible dans)/i.test(t)) {
+      return true;
+    }
     return false;
   }
 
@@ -674,11 +677,12 @@
         label = cleanSpaces(us[j].textContent || '').toLowerCase();
         us[j].remove();
       }
-      const txt = cleanSpaces(elementToWaText(h));
+      let txt = cleanSpaces(elementToWaText(h));
       if (!txt) continue;
-      if (label.indexOf('title') !== -1 || label.indexOf('عنوان') !== -1) {
+      if (/^\*[^*]+\*$/.test(txt)) txt = txt.slice(1, -1).trim();
+      if (label.indexOf('title') !== -1 || label.indexOf('عنوان') !== -1 || label.indexOf('शीर्षक') !== -1) {
         title = waSafeInline(txt);
-      } else if (label.indexOf('question') !== -1 || label.indexOf('سوال') !== -1) {
+      } else if (label.indexOf('question') !== -1 || label.indexOf('سوال') !== -1 || label.indexOf('सवाल') !== -1 || label.indexOf('प्रश्न') !== -1) {
         qParts.push(stripLeadingLabel(txt, 'question'));
       } else if (!title) {
         title = waSafeInline(txt);
@@ -710,10 +714,13 @@
       if (ansDiv) answer = elementToWaText(ansDiv);
     }
 
+    const question = cleanSpaces(qParts.join('\n'));
+    if (!title && !question && !answer) return null;
+
     const qidEl = item.querySelector('p.quesid');
     const aidEl = item.querySelector('span.ans_urdu_id, span.answer_id, span.ans_id');
     const dateEl = item.querySelector('span.answer_date_urdu, span.answer_date, span.ans_date');
-    const fatwaMatch = answer.match(/(?:Fatwa|فتو[یىٰ]?)\s*(?:\([^)\n]{1,10}\))?\s*[:：]?\s*(?=[A-Za-z0-9\-/\.=۰-۹]*[0-9۰-۹])([0-9A-Za-z\-/\.=۰-۹]+)/i);
+    const fatwaMatch = answer.match(/(?:Fatwa|فتو[یىٰ]?|फ़तवा|फतवा)\s*(?:\([^)\n]{1,10}\))?\s*[:：]?\s*(?=[A-Za-z0-9\-/\.=۰-۹]*[0-9۰-۹])([0-9A-Za-z\-/\.=۰-۹]+)/i);
     let fatwaNo = fatwaMatch ? fatwaMatch[1] : '';
     if (!fatwaNo && aidEl) {
       const m = (aidEl.textContent || '').match(/\d{3,}/);
@@ -737,7 +744,7 @@
 
     return {
       title,
-      question: cleanSpaces(qParts.join('\n')),
+      question,
       answer: stripTrailingNoise(answer),
       fatwaNo,
       date
@@ -1150,7 +1157,7 @@
     if (baseDomain === 'urdufatwa.com') return parseUrduFatwa();
     if (baseDomain === 'hadithanswers.com') return parseHadithAnswers();
     if (baseDomain === 'almuftionline.com') {
-      const h1 = document.querySelector('h1.urdu-fatwa-title');
+      const h1 = document.querySelector('h1.urdu-fatwa-title') || document.querySelector('h1');
       if (ld.question && ld.answer) {
         return { title: h1 ? waSafeInline(h1.textContent || '') : ld.title, question: ld.question, answer: ld.answer, fatwaNo: '', date: ld.date };
       }
@@ -1160,6 +1167,12 @@
         const q = stripLeadingLabel(elementToWaText(qBox), 'question');
         const sp = splitQAByMarkers(elementToWaText(docBody));
         if (q && sp.answer) return { title: h1 ? waSafeInline(h1.textContent || '') : '', question: q, answer: sp.answer, fatwaNo: '', date: ld.date };
+      }
+      const tbls = document.querySelectorAll('table');
+      if (tbls.length >= 2) {
+        const q = stripLeadingLabel(elementToWaText(tbls[0]), 'question');
+        const a = stripTrailingNoise(stripLeadingLabel(elementToWaText(tbls[tbls.length - 1]), 'answer'));
+        if (q.length >= 10 && a.length >= 15) return { title: h1 ? waSafeInline(h1.textContent || '') : ld.title, question: q, answer: a, fatwaNo: '', date: ld.date };
       }
     }
     if (baseDomain === 'thefatwa.com') {
@@ -1392,10 +1405,12 @@
   function detectLang(sample, title) {
     const s = String(sample || '');
     const t = String(title || '');
+    const devaChars = (s.match(/[\u0900-\u097F]/g) || []).length;
     const tArabic = (t.match(/[\u0600-\u06FF]/g) || []).length;
     const tLatin = (t.match(/[A-Za-z]/g) || []).length;
     const arabicChars = (s.match(/[\u0600-\u06FF]/g) || []).length;
     const latinChars = (s.match(/[A-Za-z]/g) || []).length;
+    if (devaChars >= 12 && devaChars >= latinChars * 0.5 && devaChars >= arabicChars) return 'hi';
     const titleIsEnglish = tLatin >= 8 && tArabic < 3;
     const threshold = titleIsEnglish ? 2.0 : 0.7;
     if (arabicChars > 10 && arabicChars >= latinChars * threshold) {
@@ -1408,6 +1423,14 @@
   }
 
   function getLabels(lang) {
+    if (lang === 'hi') {
+      return {
+        q: 'सवाल', a: 'जवाब', no: 'फ़तवा नंबर', src: 'दारुल इफ़्ता', date: 'तारीख़', link: 'असल लिंक',
+        copiedQ: 'सवाल कॉपी हो गया', copiedA: 'जवाब कॉपी हो गया', copiedBoth: 'सवाल व जवाब कॉपी हो गए',
+        missingQ: 'सवाल नहीं मिला', missingA: 'जवाब नहीं मिला', copyFail: 'कॉपी नहीं हो सका',
+        linkOn: 'लिंक शामिल है', linkOff: 'लिंक बंद है'
+      };
+    }
     if (lang === 'ur') {
       return {
         q: 'سوال', a: 'جواب', no: 'فتویٰ نمبر', src: 'دارالافتاء', date: 'تاریخ', link: 'اصل ربط',
@@ -1546,13 +1569,13 @@
 
   function readIncludeLink() {
     try {
-      if (typeof GM_getValue === 'function') return GM_getValue(PREF_LINK_KEY, true) !== false;
+      if (typeof GM_getValue === 'function') return GM_getValue(PREF_LINK_KEY, false) === true;
     } catch (e) {}
     try {
       const s = localStorage.getItem(PREF_LINK_KEY);
-      if (s === '0' || s === 'false') return false;
+      if (s === '1' || s === 'true') return true;
     } catch (e) {}
-    return true;
+    return false;
   }
 
   function saveIncludeLink(val) {

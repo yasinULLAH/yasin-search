@@ -1,8 +1,9 @@
-# Yasin Fatwa WhatsApp Copy (UserScript v3.1.0)
+# Yasin Fatwa WhatsApp Copy (UserScript v3.2.0)
 
 Adds a **compact, draggable, icon-only floating pill** on **76 Sunni fatwa & ifta websites** to copy Questions, Answers, or Both in clean, professional **WhatsApp format** — with a built-in **With Link / Without Link** toggle.
 
-- Works on **Urdu, Arabic, and English** fatwa pages (auto-detects language & labels).
+- Works on **Urdu, Arabic, English, and Hindi** fatwa pages (auto-detects language & labels).
+- **Default: copies without link** (toggle the Link icon ON anytime to append the original URL).
 - Safe-area aware (`env(safe-area-inset-*)` + WebToApp `--wta-safe-area-inset-*`).
 - Zero tracking, zero external dependencies, Shadow DOM isolated.
 - Automatically skips Cloudflare challenge screens and never mounts on `/yasin-search`.
@@ -49,7 +50,7 @@ Your userscript manager will automatically detect the `.user.js` header and prom
 | **Speech bubble `?`** | Copy **Question** formatted for WhatsApp |
 | **Document lines** | Copy **Answer** formatted for WhatsApp |
 | **Stacked copy** *(green)* | Copy **Question & Answer** formatted for WhatsApp |
-| **Link / Slashed link** | Toggle **With Link / Without Link** (saved across pages) |
+| **Link / Slashed link** | Toggle **With Link / Without Link** (**OFF by default**, saved across pages) |
 
 - **Drag** the pill anywhere to keep it out of the way while reading.
 - Hover/tap shows a short confirmation toast (`Question copied`, `Answer copied`, `Q & A copied`, `Link ON/OFF`, or localized Urdu/Arabic message).
