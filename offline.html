@@ -7,9 +7,12 @@
 <title>Offline — Yasin Islamic Search</title>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#F3F6F4;
-       color:#0D1B14;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:20px;box-sizing:border-box}
+  :root{--safe-top:env(safe-area-inset-top,0px);--safe-top:max(env(safe-area-inset-top,0px),var(--wta-safe-area-inset-top,0px));--safe-bottom:env(safe-area-inset-bottom,0px);--safe-bottom:max(env(safe-area-inset-bottom,0px),var(--wta-safe-area-inset-bottom,0px));--safe-left:env(safe-area-inset-left,0px);--safe-left:max(env(safe-area-inset-left,0px),var(--wta-safe-area-inset-left,0px));--safe-right:env(safe-area-inset-right,0px);--safe-right:max(env(safe-area-inset-right,0px),var(--wta-safe-area-inset-right,0px))}
+  html,body{min-height:100%;margin:0;background:#F3F6F4}
+  body{min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#F3F6F4;
+       color:#0D1B14;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       padding:max(20px,var(--safe-top)) max(20px,var(--safe-right)) max(20px,var(--safe-bottom)) max(20px,var(--safe-left));
+       box-sizing:border-box}
   .card{max-width:420px;width:100%;padding:36px 26px;text-align:center;background:#FFFFFF;
         border:1.5px solid #C7D6CD;border-radius:20px;box-shadow:0 6px 20px rgba(13,27,20,0.08)}
   .badge{width:84px;height:84px;margin:0 auto 20px;border-radius:20px;overflow:hidden;

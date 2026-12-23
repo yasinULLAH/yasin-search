@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#047857">
   <meta name="description" content="Yasin Islamic Search — Mobile-first Sunni Fatawa, Q&A, Quran & Hadith multi-site search & Google AI Summary prompt engine covering 70+ authentic Islamic sources and 887,874+ indexed records.">
   <meta property="og:type" content="website">
@@ -129,14 +132,26 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    html {
+      background-color: var(--bg-canvas);
+      scroll-padding-top: max(0.75rem, var(--safe-top));
+      scroll-padding-bottom: calc(6rem + var(--safe-bottom));
+    }
+
     body {
       margin: 0;
       font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100dvh;
+      overflow-x: clip;
       line-height: 1.5;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     .font-arabic {
@@ -213,9 +228,13 @@
 
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
+      --safe-top: max(env(safe-area-inset-top, 0px), var(--wta-safe-area-inset-top, 0px));
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--wta-safe-area-inset-bottom, 0px));
       --safe-left: env(safe-area-inset-left, 0px);
+      --safe-left: max(env(safe-area-inset-left, 0px), var(--wta-safe-area-inset-left, 0px));
       --safe-right: env(safe-area-inset-right, 0px);
+      --safe-right: max(env(safe-area-inset-right, 0px), var(--wta-safe-area-inset-right, 0px));
     }
 
     button, a, input, select, label {
@@ -228,7 +247,17 @@
     }
 
     .app-header {
-      padding-top: max(0.875rem, var(--safe-top));
+      padding-top: max(0.875rem, calc(0.5rem + var(--safe-top)));
+      padding-bottom: 0.5rem;
+      padding-left: max(0.875rem, var(--safe-left));
+      padding-right: max(0.875rem, var(--safe-right));
+    }
+
+    .app-content {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      padding-left: max(1rem, var(--safe-left));
+      padding-right: max(1rem, var(--safe-right));
     }
 
     .brand-icon-img {
@@ -249,7 +278,7 @@
       padding-top: 0.375rem;
       padding-left: max(0.25rem, var(--safe-left));
       padding-right: max(0.25rem, var(--safe-right));
-      padding-bottom: calc(0.45rem + var(--safe-bottom));
+      padding-bottom: max(0.45rem, calc(0.35rem + var(--safe-bottom)));
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.09);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
@@ -306,14 +335,64 @@
       background-color: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
+      padding-top: max(0.75rem, var(--safe-top));
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      padding-bottom: 0;
     }
 
     .modal-sheet {
-      max-height: 90dvh;
       max-height: 90vh;
+      max-height: calc(100dvh - max(1.5rem, var(--safe-top)) - var(--safe-bottom));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
+    }
+
+    @media (min-width: 640px) {
+      .app-header {
+        padding-left: max(1rem, var(--safe-left));
+        padding-right: max(1rem, var(--safe-right));
+      }
+
+      .modal-backdrop {
+        padding: max(1rem, var(--safe-top)) max(1rem, var(--safe-right)) max(1rem, var(--safe-bottom)) max(1rem, var(--safe-left));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      html {
+        scroll-padding-bottom: max(1.5rem, var(--safe-bottom));
+      }
+
+      aside.desktop-rail {
+        padding-top: max(1rem, var(--safe-top));
+        padding-right: 1rem;
+        padding-bottom: max(1rem, var(--safe-bottom));
+        padding-left: max(1rem, var(--safe-left));
+      }
+
+      main.app-main {
+        padding-top: var(--safe-top);
+        padding-bottom: max(2.5rem, var(--safe-bottom));
+        padding-right: var(--safe-right);
+      }
+
+      .app-header {
+        padding-top: 0.875rem;
+        padding-left: 1rem;
+        padding-right: max(1rem, var(--safe-right));
+      }
+
+      .app-content {
+        padding-left: 1rem;
+        padding-right: max(1rem, var(--safe-right));
+      }
+
+      #toastContainer {
+        bottom: max(1.5rem, var(--safe-bottom));
+        right: max(1rem, var(--safe-right));
+      }
     }
 
     .sheet-handle {
@@ -328,11 +407,13 @@
     /* Mobile & Tablet refinements (< 1024px) while leaving Desktop (>= 1024px) untouched */
     @media (max-width: 1023px) {
       main.app-main {
-        padding-bottom: calc(6rem + var(--safe-bottom)) !important;
+        padding-bottom: calc(6.5rem + var(--safe-bottom)) !important;
       }
 
       #toastContainer {
-        bottom: calc(5.25rem + var(--safe-bottom)) !important;
+        bottom: calc(5.5rem + var(--safe-bottom)) !important;
+        left: max(1rem, var(--safe-left)) !important;
+        right: max(1rem, var(--safe-right)) !important;
       }
 
       /* Prevent iOS Safari auto-zoom on form controls (< 16px triggers zoom) */
@@ -408,6 +489,12 @@
       }
     }
 
+    @media (min-width: 640px) and (max-width: 1023px) {
+      #toastContainer {
+        left: auto !important;
+      }
+    }
+
     .toast-enter {
       animation: toastIn 0.2s ease-out forwards;
     }
@@ -420,9 +507,9 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
 <body>
-  <div class="min-h-screen flex flex-col lg:flex-row">
+  <div class="app-shell min-h-screen flex flex-col lg:flex-row">
     <!-- Desktop Adaptive Navigation Rail (>= 1024px) -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 desktop-rail p-4 gap-5">
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 desktop-rail gap-5">
       <div class="flex items-center gap-3 px-2 pt-1">
         <img src="./icon-192.png" alt="Yasin Islamic Search Logo" class="w-10 h-10 rounded-xl shrink-0 brand-icon-img">
         <div class="min-w-0">
@@ -476,9 +563,9 @@
     </aside>
 
     <!-- Main Scrollable Viewport -->
-    <main class="app-main flex-1 min-w-0 pb-24 lg:pb-10">
+    <main class="app-main flex-1 min-w-0">
       <!-- Non-Sticky Top Header (scrolls cleanly out of view on mobile) -->
-      <header class="app-header px-3.5 sm:px-4 pt-3.5 pb-2 max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+      <header class="app-header max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
           <img src="./icon-192.png" alt="Yasin Islamic Search Logo" class="w-10 h-10 rounded-xl shrink-0 lg:hidden brand-icon-img">
           <div class="min-w-0">
@@ -501,7 +588,7 @@
         </div>
       </header>
 
-      <div class="px-4 py-2 max-w-5xl mx-auto">
+      <div class="app-content max-w-5xl mx-auto">
         <!-- ==================== TAB 1: SEARCH & AI SUMMARY ==================== -->
         <section id="view-search" class="space-y-4">
           <!-- Main Search Composer Card -->
@@ -1100,7 +1187,7 @@
 
   <!-- ==================== MODALS ==================== -->
   <!-- Add Custom Site Modal -->
-  <div id="addSiteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  <div id="addSiteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
     <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
@@ -1148,7 +1235,7 @@
   </div>
 
   <!-- Save Custom Preset Modal -->
-  <div id="savePresetModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  <div id="savePresetModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
     <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
@@ -1170,7 +1257,7 @@
   </div>
 
   <!-- Popup Blocked / Direct Launch Fallback Modal -->
-  <div id="launchFallbackModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  <div id="launchFallbackModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
     <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
@@ -1188,7 +1275,7 @@
   </div>
 
   <!-- PWA Install Guide Modal -->
-  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
     <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between gap-2">
@@ -1208,7 +1295,7 @@
   </div>
 
   <!-- Gemini / Google AI Launch Choice Modal -->
-  <div id="geminiLaunchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  <div id="geminiLaunchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
     <div class="surface-card modal-sheet w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between gap-2">
@@ -1263,7 +1350,7 @@
   </div>
 
   <!-- Confirm Reset Modal -->
-  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
     <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
@@ -1281,7 +1368,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-80 flex flex-col gap-2 pointer-events-none" style="z-index: 60;"></div>
+  <div id="toastContainer" class="fixed sm:w-80 flex flex-col gap-2 pointer-events-none" style="z-index: 60;"></div>
 
   <script>
     (function () {
