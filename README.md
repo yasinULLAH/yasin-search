@@ -1,5 +1,9 @@
 # Yasin Islamic Search
 
+<p align="center">
+  <img src="assets/social-preview.png" alt="Yasin Islamic Search — Sect-Filtered Fatawa Search & AI Summary Engine" width="100%">
+</p>
+
 [![Live App](https://img.shields.io/badge/Live_App-yasinullah.github.io-047857?style=flat-square&logo=githubpages&logoColor=white)](https://yasinullah.github.io/yasin-search/)
 [![PWA](https://img.shields.io/badge/PWA-Installable_&_Offline-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://yasinullah.github.io/yasin-search/)
 [![HTML](https://img.shields.io/badge/Single--File-HTML_App-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
