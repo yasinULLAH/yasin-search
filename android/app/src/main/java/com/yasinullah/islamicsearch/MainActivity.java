@@ -1,0 +1,489 @@
+package com.yasinullah.islamicsearch;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Message;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.URLUtil;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+
+public class MainActivity extends Activity {
+
+    private static final String APP_URL = "https://yasinullah.github.io/yasin-search/";
+    private static final String OFFLINE_URL = "file:///android_asset/offline.html";
+    private static final String USERSCRIPT_ASSET = "yasin-fatwa-whatsapp-copy.user.js";
+    private static final String PREFS_NAME = "yasin_search_prefs";
+    private static final int REQ_FILE_CHOOSER = 1001;
+    private static final int REQ_AUDIO_PERM = 1002;
+
+    private WebView webView;
+    private ProgressBar progressBar;
+    private FrameLayout rootLayout;
+    private ValueCallback<Uri[]> filePathCallback;
+    private PermissionRequest pendingPermissionRequest;
+    private String userscriptBody = "";
+    private final List<Pattern> matchPatterns = new ArrayList<>();
+    private final List<Pattern> excludePatterns = new ArrayList<>();
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.setDecorFitsSystemWindows(false);
+            WindowInsetsController ctrl = window.getInsetsController();
+            if (ctrl != null) {
+                ctrl.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+            }
+        }
+        window.setStatusBarColor(Color.parseColor("#047857"));
+        window.setNavigationBarColor(Color.parseColor("#F3F6F4"));
+
+        loadUserscript();
+
+        rootLayout = new FrameLayout(this);
+        rootLayout.setBackgroundColor(Color.parseColor("#047857"));
+
+        FrameLayout contentFrame = new FrameLayout(this);
+        contentFrame.setBackgroundColor(Color.parseColor("#F3F6F4"));
+
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.parseColor("#F3F6F4"));
+        contentFrame.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
+        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progressBar.setMax(100);
+        progressBar.setVisibility(View.GONE);
+        int barHeight = Math.round(3 * getResources().getDisplayMetrics().density);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            progressBar.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#10B981")));
+            progressBar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.TRANSPARENT));
+        }
+        FrameLayout.LayoutParams barParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                barHeight,
+                Gravity.TOP
+        );
+        contentFrame.addView(progressBar, barParams);
+
+        rootLayout.addView(contentFrame, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
+        setContentView(rootLayout);
+        applySafeInsets(rootLayout);
+
+        WebSettings s = webView.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setAllowContentAccess(true);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
+        s.setSupportMultipleWindows(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        String defaultUa = s.getUserAgentString();
+        if (defaultUa != null && defaultUa.contains("; wv")) {
+            s.setUserAgentString(defaultUa.replace("; wv", ""));
+        }
+
+        CookieManager cookieManager = CookieManager.getInstance();
+        cookieManager.setAcceptCookie(true);
+        cookieManager.setAcceptThirdPartyCookies(webView, true);
+
+        webView.addJavascriptInterface(new YasinBridge(), "YasinBridge");
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                return handleUri(uri);
+            }
+
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                super.onPageCommitVisible(view, url);
+                injectSafeAreaVars(view);
+                maybeInjectUserscript(view, url);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                progressBar.setVisibility(View.GONE);
+                injectSafeAreaVars(view);
+                if (url != null && url.startsWith(OFFLINE_URL)) {
+                    view.evaluateJavascript(
+                            "(function(){var b=document.querySelector('button');if(b){b.onclick=function(){location.href='" + APP_URL + "';};}})();",
+                            null
+                    );
+                    return;
+                }
+                maybeInjectUserscript(view, url);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                super.onReceivedError(view, request, error);
+                if (request.isForMainFrame()) {
+                    String failing = request.getUrl() != null ? request.getUrl().toString() : "";
+                    if (failing.startsWith(APP_URL)) {
+                        view.loadUrl(OFFLINE_URL);
+                    }
+                }
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                if (newProgress < 100) {
+                    progressBar.setVisibility(View.VISIBLE);
+                    progressBar.setProgress(newProgress);
+                } else {
+                    progressBar.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                WebView.HitTestResult result = view.getHitTestResult();
+                String extra = result != null ? result.getExtra() : null;
+                if (extra != null && (extra.startsWith("http://") || extra.startsWith("https://"))) {
+                    view.loadUrl(extra);
+                    return false;
+                }
+                WebView temp = new WebView(MainActivity.this);
+                temp.getSettings().setJavaScriptEnabled(true);
+                final boolean[] handled = {false};
+                temp.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+                        if (!handled[0]) {
+                            handled[0] = true;
+                            Uri u = req.getUrl();
+                            if (!handleUri(u)) {
+                                webView.loadUrl(u.toString());
+                            }
+                            v.post(v::destroy);
+                        }
+                        return true;
+                    }
+                });
+                WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(temp);
+                resultMsg.sendToTarget();
+                return true;
+            }
+
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                for (String res : request.getResources()) {
+                    if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) {
+                        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                            request.grant(request.getResources());
+                        } else {
+                            pendingPermissionRequest = request;
+                            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO_PERM);
+                        }
+                        return;
+                    }
+                }
+                request.deny();
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                }
+                filePathCallback = callback;
+                try {
+                    startActivityForResult(params.createIntent(), REQ_FILE_CHOOSER);
+                } catch (Exception e) {
+                    filePathCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
+            try {
+                if (url.startsWith("blob:") || url.startsWith("data:")) {
+                    return;
+                }
+                DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+                req.setMimeType(mimetype);
+                String cookies = CookieManager.getInstance().getCookie(url);
+                if (cookies != null) req.addRequestHeader("cookie", cookies);
+                req.addRequestHeader("User-Agent", userAgent);
+                String fileName = URLUtil.guessFileName(url, contentDisposition, mimetype);
+                req.setTitle(fileName);
+                req.allowScanningByMediaScanner();
+                req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
+                DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                if (dm != null) {
+                    dm.enqueue(req);
+                    Toast.makeText(this, "Downloading " + fileName, Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception e) {
+                openExternal(Uri.parse(url));
+            }
+        });
+
+        if (savedInstanceState != null) {
+            webView.restoreState(savedInstanceState);
+        } else {
+            webView.loadUrl(APP_URL);
+        }
+    }
+
+    private void applySafeInsets(View target) {
+        target.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top;
+            int bottom;
+            int left;
+            int right;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Insets bars = insets.getInsets(
+                        WindowInsets.Type.systemBars()
+                                | WindowInsets.Type.displayCutout()
+                                | WindowInsets.Type.ime()
+                );
+                top = bars.top;
+                bottom = bars.bottom;
+                left = bars.left;
+                right = bars.right;
+            } else {
+                top = insets.getSystemWindowInsetTop();
+                bottom = insets.getSystemWindowInsetBottom();
+                left = insets.getSystemWindowInsetLeft();
+                right = insets.getSystemWindowInsetRight();
+            }
+            v.setPadding(left, top, right, bottom);
+            if (webView != null) {
+                injectSafeAreaVars(webView);
+            }
+            return insets;
+        });
+    }
+
+    private void injectSafeAreaVars(WebView view) {
+        String js = "(function(){var r=document.documentElement;if(!r)return;"
+                + "r.style.setProperty('--wta-safe-area-inset-top','0px');"
+                + "r.style.setProperty('--wta-safe-area-inset-bottom','0px');"
+                + "r.style.setProperty('--wta-safe-area-inset-left','0px');"
+                + "r.style.setProperty('--wta-safe-area-inset-right','0px');"
+                + "})();";
+        view.evaluateJavascript(js, null);
+    }
+
+    private void loadUserscript() {
+        StringBuilder sb = new StringBuilder();
+        try (InputStream is = getAssets().open(USERSCRIPT_ASSET);
+             BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+            String line;
+            boolean inHeader = false;
+            while ((line = br.readLine()) != null) {
+                String trim = line.trim();
+                if (trim.startsWith("// ==UserScript==")) {
+                    inHeader = true;
+                } else if (trim.startsWith("// ==/UserScript==")) {
+                    inHeader = false;
+                } else if (inHeader && trim.startsWith("// @match")) {
+                    String pat = trim.substring("// @match".length()).trim();
+                    Pattern compiled = compileMatchPattern(pat);
+                    if (compiled != null) matchPatterns.add(compiled);
+                } else if (inHeader && trim.startsWith("// @exclude")) {
+                    String pat = trim.substring("// @exclude".length()).trim();
+                    Pattern compiled = compileMatchPattern(pat);
+                    if (compiled != null) excludePatterns.add(compiled);
+                }
+                sb.append(line).append('\n');
+            }
+        } catch (Exception ignored) {
+        }
+        userscriptBody = sb.toString();
+    }
+
+    private Pattern compileMatchPattern(String match) {
+        try {
+            StringBuilder regex = new StringBuilder("^");
+            for (int i = 0; i < match.length(); i++) {
+                char c = match.charAt(i);
+                if (c == '*') {
+                    regex.append(".*");
+                } else if (".+?^${}()|[]\\".indexOf(c) != -1) {
+                    regex.append('\\').append(c);
+                } else {
+                    regex.append(c);
+                }
+            }
+            regex.append('$');
+            return Pattern.compile(regex.toString(), Pattern.CASE_INSENSITIVE);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private boolean urlMatchesUserscript(String url) {
+        if (url == null || userscriptBody.isEmpty()) return false;
+        if (!url.startsWith("http://") && !url.startsWith("https://")) return false;
+        for (Pattern ex : excludePatterns) {
+            if (ex.matcher(url).matches()) return false;
+        }
+        for (Pattern mp : matchPatterns) {
+            if (mp.matcher(url).matches()) return true;
+        }
+        return false;
+    }
+
+    private void maybeInjectUserscript(WebView view, String url) {
+        if (!urlMatchesUserscript(url)) return;
+        String shim = "window.GM_setClipboard=function(t){try{window.YasinBridge.copyText(String(t||''));}catch(e){}};"
+                + "window.GM_getValue=function(k,d){try{return window.YasinBridge.getPref(String(k),Boolean(d));}catch(e){return d;}};"
+                + "window.GM_setValue=function(k,v){try{window.YasinBridge.setPref(String(k),Boolean(v));}catch(e){}};";
+        String wrapped = "(function(){try{" + shim + "\n" + userscriptBody + "\n}catch(e){}})();";
+        view.evaluateJavascript(wrapped, null);
+    }
+
+    private boolean handleUri(Uri uri) {
+        if (uri == null) return false;
+        String scheme = uri.getScheme();
+        if (scheme == null) return false;
+        if (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https") || scheme.equalsIgnoreCase("file")) {
+            return false;
+        }
+        openExternal(uri);
+        return true;
+    }
+
+    private void openExternal(Uri uri) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            startActivity(intent);
+        } catch (Exception ignored) {
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        webView.saveState(outState);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_FILE_CHOOSER && filePathCallback != null) {
+            Uri[] results = null;
+            if (resultCode == RESULT_OK && data != null) {
+                String dataString = data.getDataString();
+                if (dataString != null) {
+                    results = new Uri[]{Uri.parse(dataString)};
+                }
+            }
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_AUDIO_PERM && pendingPermissionRequest != null) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                pendingPermissionRequest.grant(pendingPermissionRequest.getResources());
+            } else {
+                pendingPermissionRequest.deny();
+            }
+            pendingPermissionRequest = null;
+        }
+    }
+
+    private final class YasinBridge {
+        @JavascriptInterface
+        public void copyText(String text) {
+            runOnUiThread(() -> {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    cm.setPrimaryClip(ClipData.newPlainText("Fatwa", text));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean getPref(String key, boolean defaultValue) {
+            SharedPreferences sp = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            return sp.getBoolean(key, defaultValue);
+        }
+
+        @JavascriptInterface
+        public void setPref(String key, boolean value) {
+            SharedPreferences sp = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            sp.edit().putBoolean(key, value).apply();
+        }
+    }
+}

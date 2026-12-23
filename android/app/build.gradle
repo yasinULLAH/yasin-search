@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.yasinullah.islamicsearch'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.yasinullah.islamicsearch"
+        minSdk 24
+        targetSdk 35
+        versionCode (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+        versionName (System.getenv("APP_VERSION_NAME") ?: "1.0.0")
+    }
+
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("KEYSTORE_FILE")
+            if (ksPath && file(ksPath).exists()) {
+                storeFile file(ksPath)
+                storePassword System.getenv("KEYSTORE_PASSWORD") ?: "yasinsearch123"
+                keyAlias System.getenv("KEY_ALIAS") ?: "yasin"
+                keyPassword System.getenv("KEY_PASSWORD") ?: "yasinsearch123"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            def ksPath = System.getenv("KEYSTORE_FILE")
+            if (ksPath && file(ksPath).exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+}
