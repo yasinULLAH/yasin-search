@@ -26,13 +26,23 @@ Short, accurate, step-by-step guide to build an Android APK for **Yasin Islamic 
 
 ---
 
-## 3. Recommended Settings
+## 3. Where to Find the Settings in WebToApp
 
-- **JavaScript:** ON
-- **DOM Storage (`localStorage`):** ON *(saves themes, sources, presets, and history)*
-- **Clipboard permission:** Allow
-- **Safe Area / Edge-to-Edge:** ON *(app already supports both `env(safe-area-inset-*)` and WebToApp's `--wta-safe-area-inset-*` CSS variables)*
-- **Fatwa / External Links:** Keep opening **inside WebToApp's WebView** so the WhatsApp Copy pill appears on fatwa pages *(links opened in external Chrome won't run WebToApp userscripts)*
+1. Go to the **My Apps** home screen.
+2. Find your **Yasin Islamic Search** project card and tap **`⋮`** → **Edit** (to reopen the project editor).
+   *(You can also set these right while creating the app in Step 2 before tapping **Save**.)*
+3. Inside the project editor cards, configure:
+   - **Browser / WebView & Advanced Settings:**
+     - **JavaScript:** ON
+     - **DOM Storage (`localStorage`):** ON *(saves themes, sources, presets, and history)*
+     - **Clipboard permission:** Allow
+     - **WebView Engine:** Keep **System WebView** (default)
+     - **External / Fatwa Links:** Keep opening **inside WebToApp's WebView** so the WhatsApp Copy pill appears on fatwa pages *(links opened in external Chrome won't run WebToApp userscripts)*
+   - **Fullscreen & Orientation / Status & Nav Bar:**
+     - Keep status bar / navigation bar color `#047857` (or enable edge-to-edge — this app already reads both `env(safe-area-inset-*)` and WebToApp's `--wta-safe-area-inset-*` CSS variables)
+   - *(Global WebToApp preferences like UI language, runtime binaries, and proxy/hosts live in the app's **Tools / Settings / More** section — separate from your project card.)*
+
+> **Looking for Yasin Islamic Search's own app settings (themes, fonts, batch size, launch mode)?** Inside the running web app, tap **Settings** (bottom navigation bar on mobile, or **Settings & Themes** on the left sidebar on desktop).
 
 ---
 
@@ -42,8 +52,8 @@ File: [`userscripts/yasin-fatwa-whatsapp-copy.user.js`](userscripts/yasin-fatwa-
 Direct URL: `https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js`
 
 1. Download or copy `yasin-fatwa-whatsapp-copy.user.js` to your phone.
-2. In **WebToApp**, open your project → **Extensions / Modules / Userscripts**.
-3. Tap **Import / Add UserScript** → select the file → enable it and allow **`GM_setClipboard`** permission.
+2. In **WebToApp**, go to **My Apps** → tap **`⋮`** on your project card → **Edit** → open the **Extensions / Modules / Plugins** card (or **Userscripts**).
+3. Tap **Import / Add UserScript** → select `yasin-fatwa-whatsapp-copy.user.js` → enable it and allow **`GM_setClipboard`** permission.
 
 What it adds on **76 Sunni fatwa & ifta sites** *(Urdu, Arabic, English & Hindi — 30 dedicated verified parsers + universal 4-layer fallback; covers all 14 `darulifta.info` institutions, 47 `islamqa.org` sub-institutions, and 17+ `islamqa.info` mirrors)*:
 
