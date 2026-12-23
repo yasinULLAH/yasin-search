@@ -259,6 +259,8 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
   </style>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
 <body>
   <div class="min-h-screen flex flex-col lg:flex-row">
@@ -331,7 +333,11 @@
             <p class="text-xs font-medium truncate" style="color: var(--text-muted);">Sect-Filtered Fatawa Search &amp; Google AI Summary Engine</p>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="headerInstallPwaBtn" class="btn-primary px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5" title="Install Yasin Islamic Search as an app" aria-label="Install App">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Install App</span>
+          </button>
           <button type="button" id="headerSourcesPill" class="chip px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5" title="Manage active websites">
             <i data-lucide="globe" class="w-3.5 h-3.5"></i>
             <span id="headerSourceCount">17 sites</span>
@@ -871,6 +877,20 @@
 
           <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
+              <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4" style="color: var(--accent);"></i>
+                <span>Install as App (PWA)</span>
+              </h3>
+              <p id="pwaInstallStatus" class="text-xs mt-0.5" style="color: var(--text-muted);">Install Yasin Islamic Search on your device for offline access and a full-screen app experience.</p>
+            </div>
+            <button type="button" id="settingsInstallPwaBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shrink-0">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span id="settingsInstallPwaBtnLabel">Install App</span>
+            </button>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
               <h3 class="text-sm font-extrabold" style="color: var(--danger);">Reset App Data</h3>
               <p class="text-xs" style="color: var(--text-muted);">Restore Classic 17 sources, clear custom sites, history, and bookmarks.</p>
             </div>
@@ -1001,6 +1021,25 @@
         <i data-lucide="external-link" class="w-4 h-4"></i>
         <span id="fallbackDirectLinkLabel">Open in New Tab</span>
       </a>
+    </div>
+  </div>
+
+  <!-- PWA Install Guide Modal -->
+  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold flex items-center gap-1.5">
+          <i data-lucide="download" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span>Install Yasin Islamic Search</span>
+        </h3>
+        <button type="button" data-close-modal="pwaInstallModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="pwaInstallSteps"></div>
+      <div class="flex justify-end">
+        <button type="button" data-close-modal="pwaInstallModal" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold">Got it</button>
+      </div>
     </div>
   </div>
 
@@ -1217,6 +1256,8 @@
       let state = loadState();
       let voiceRecognition = null;
       let isListening = false;
+      let deferredInstallPrompt = null;
+      let pwaInstalledThisSession = false;
 
       function loadState() {
         try {
@@ -2694,6 +2735,120 @@
         });
       }
 
+      // ==================== PWA INSTALL ====================
+      function isPwaStandalone() {
+        return Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true
+        );
+      }
+
+      function updatePwaInstallUi() {
+        const installed = pwaInstalledThisSession || isPwaStandalone();
+        const statusEl = document.getElementById('pwaInstallStatus');
+        const settingsLabel = document.getElementById('settingsInstallPwaBtnLabel');
+        const headerBtn = document.getElementById('headerInstallPwaBtn');
+        if (!statusEl) return;
+        if (installed) {
+          statusEl.textContent = 'App is installed — running in standalone app mode.';
+          if (settingsLabel) settingsLabel.textContent = 'Installed';
+          if (headerBtn) headerBtn.classList.add('hidden');
+        } else if (deferredInstallPrompt) {
+          statusEl.textContent = 'Ready to install! Tap Install App to add Yasin Islamic Search to your device.';
+          if (settingsLabel) settingsLabel.textContent = 'Install App';
+          if (headerBtn) headerBtn.classList.remove('hidden');
+        } else {
+          statusEl.textContent = 'Install Yasin Islamic Search for offline access and a full-screen app experience. Use Chrome/Edge over HTTPS (or localhost) for one-click install, or view the steps for your browser.';
+          if (settingsLabel) settingsLabel.textContent = 'Install App';
+          if (headerBtn) headerBtn.classList.remove('hidden');
+        }
+      }
+
+      function openPwaInstallGuide() {
+        const stepsEl = document.getElementById('pwaInstallSteps');
+        const ua = navigator.userAgent || '';
+        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isSafari = /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(ua);
+        const isFirefox = /firefox|fxios/i.test(ua);
+        let intro = 'Yasin Islamic Search can be installed as an app (PWA).';
+        let steps = [];
+        if (isPwaStandalone() || pwaInstalledThisSession) {
+          intro = 'This app is already installed and running in standalone mode.';
+          steps = ['Launch it from your home screen, Start menu, or app list anytime.'];
+        } else if (isIOS || isSafari) {
+          steps = [
+            'Tap the Share button in Safari (or the browser menu).',
+            'Scroll down and tap "Add to Home Screen".',
+            'Tap "Add" to install Yasin Islamic Search.'
+          ];
+        } else if (isFirefox) {
+          steps = [
+            'On Firefox mobile: open the browser menu (⋮) and tap "Install" or "Add to Home Screen".',
+            'On desktop: open this page in Chrome or Edge for one-click install from the address bar.'
+          ];
+        } else {
+          steps = [
+            'Open this page in Chrome or Edge over HTTPS (or localhost).',
+            'Click the install icon in the address bar, or open the browser menu and choose "Install app" or "Apps → Install this site as an app".',
+            'If the page was just opened, wait a few seconds for the service worker to register and try again.'
+          ];
+        }
+        stepsEl.innerHTML = `
+          <p class="text-xs mb-2" style="color: var(--text-secondary);">${escapeHtml(intro)}</p>
+          <ol class="text-xs list-decimal pl-4 space-y-1" style="color: var(--text-muted);">
+            ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+          </ol>
+        `;
+        openModal('pwaInstallModal');
+      }
+
+      async function handleInstallPwaClick() {
+        if (isPwaStandalone() || pwaInstalledThisSession) {
+          showToast('App is already installed');
+          updatePwaInstallUi();
+          return;
+        }
+        if (deferredInstallPrompt) {
+          const promptEvent = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          try {
+            promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Installing app...');
+            } else {
+              showToast('Installation dismissed — you can install anytime from this button', 'warn');
+            }
+          } catch (e) {
+            openPwaInstallGuide();
+          }
+          updatePwaInstallUi();
+          return;
+        }
+        openPwaInstallGuide();
+      }
+
+      function initPwaInstall() {
+        updatePwaInstallUi();
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          updatePwaInstallUi();
+        });
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          pwaInstalledThisSession = true;
+          updatePwaInstallUi();
+          showToast('Yasin Islamic Search installed successfully');
+        });
+        const mq = window.matchMedia ? window.matchMedia('(display-mode: standalone)') : null;
+        if (mq) {
+          const onChange = () => updatePwaInstallUi();
+          if (mq.addEventListener) mq.addEventListener('change', onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      }
+
       // ==================== VOICE SEARCH ====================
       function initVoiceSearch() {
         const btn = document.getElementById('voiceSearchBtn');
@@ -2828,6 +2983,9 @@
           closeModal('geminiLaunchModal');
           executeNormalGoogleSearch();
         });
+
+        document.getElementById('headerInstallPwaBtn').addEventListener('click', handleInstallPwaClick);
+        document.getElementById('settingsInstallPwaBtn').addEventListener('click', handleInstallPwaClick);
 
         document.getElementById('copyAiPromptBtn').addEventListener('click', () => {
           const q = searchInput.value.trim();
@@ -3201,7 +3359,7 @@
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
         });
-        ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(id => {
+        ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'pwaInstallModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(id => {
           const m = document.getElementById(id);
           m.addEventListener('click', (e) => {
             if (e.target === m) closeModal(id);
@@ -3211,7 +3369,7 @@
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(closeModal);
+            ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'pwaInstallModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(closeModal);
             return;
           }
           const tag = (e.target && e.target.tagName) || '';
@@ -3242,6 +3400,7 @@
         renderHubsTab();
         renderSavedTab();
         updateSearchPreview();
+        initPwaInstall();
         switchTab(state.activeTab || 'search');
         switchHubSubtab(state.activeHubSubtab || 'islamqa');
         if (window.lucide) window.lucide.createIcons();
@@ -3254,5 +3413,6 @@
       }
     })();
   </script>
+<script src="./pwa-register.js" defer></script>
 </body>
 </html>
