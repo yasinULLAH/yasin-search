@@ -1,4 +1,4 @@
-# Yasin Fatwa WhatsApp Copy (UserScript v3.0.0)
+# Yasin Fatwa WhatsApp Copy (UserScript v3.1.0)
 
 Adds a **compact, draggable, icon-only floating pill** on **76 Sunni fatwa & ifta websites** to copy Questions, Answers, or Both in clean, professional **WhatsApp format** — with a built-in **With Link / Without Link** toggle.
 
@@ -60,7 +60,7 @@ Your userscript manager will automatically detect the `.user.js` header and prom
 
 All **76** fatwa, ifta, fiqh, and Q&A domains from the directory are matched via `@match` (excluding non-fatwa `quran.com`, `sunnah.com`, `archive.org`, and the search app itself `/yasin-search`).
 
-### A. Dedicated Verified Parsers (26 primary domains)
+### A. Dedicated Verified Parsers (30 primary domains)
 Built directly from real HTML + the corpus scrapers (`deobandScrap` & `Islamic-Fatwa-Corpus`):
 
 | Domain | Scope / Verification |
@@ -91,16 +91,25 @@ Built directly from real HTML + the corpus scrapers (`deobandScrap` & `Islamic-F
 | `darulihsan.com` | `.itemFullText` — **verified** |
 | `fatwa.org.au` | `.WordSection1` — **verified** |
 | `forum.mohaddis.com` | `h1.p-title-value`, `article.message .bbWrapper` — **verified** |
+| `askourimam.com` | `#content .col-sm-9` — **verified** |
+| `themufti.com` | `.the_content_wrapper` (`Q.`/`A.`) — **verified** |
+| `binbayyah.net` | `.post .entry` — **verified** |
+| `albalagh.net` | `.elementor-widget-theme-post-content` — **verified** |
 
-### B. Mirrored on `islamqa.org` or `darulifta.info` (29 domains)
+> **56 / 56 real HTML pages verified in `jsdom`** (9 real `darulifta-deoband.com` HTML files from `deobandScrap` + 47 live fatwa/article pages covering Urdu, Arabic, and English — including `daruliftabirmingham.co.uk`, `jamiat.org.za`, `mathabah.org`, `sabeelurrashad.com`, `dar-alifta.org`, `fatwa-online.com`, `farooqia.com`, `islamweb.net/en`, `aljamiatulashrafia.in`, `darulfiqh.com`, `daruliftaazambia.com`, `fatwa-tt.com`, `fatwa.ca`, `hanbalidisciples.com`, `islamicsolutions.org`, `muftionline.co.za`, `dawateislami.net`, `darultahqiq.com`, `islamicurdubooks.com`, `darululoomkarachi.edu.pk`, `zamzamacademy.com`).
+
+### B. Mirrored on `islamqa.org` or `darulifta.info` (25 remaining domains)
 When opened via `islamqa.org` or `darulifta.info`, these use the **dedicated hub parser above** (`#qna_only` / `darulifta.info`). When opened directly on their own origin domain, they use the **4-layer universal fallback** (JSON-LD → DOM labels → multi-language marker splitter → clean container):
 
-`albalagh.net`, `askimam.org`, `askmufti.co.za`, `askourimam.com`, `binbayyah.net`, `councilofulama.co.za`, `daruliftaa.com`, `daruliftaa.us`, `daruliftaamw.com`, `daruliftaazambia.com`, `darululoomkarachi.edu.pk`, `darululoomtt.net`, `efiqh.com`, `fatwa-tt.com`, `fatwa.ca`, `fatwaa.com`, `fatwacentre.org`, `hanbalidisciples.com`, `islamicportal.co.uk`, `islamicsolutions.org`, `muftionline.co.za`, `muslimacoaching.com`, `onlinefatawa.com`, `qibla.com`, `shafiifiqh.com`, `shariahboard.org`, `thehanbalimadhhab.com`, `themufti.com`, `zamzamacademy.com`
+- **Live-verified on origin domain:** `daruliftaazambia.com`, `darululoomkarachi.edu.pk`, `fatwa-tt.com`, `fatwa.ca`, `hanbalidisciples.com`, `islamicsolutions.org`, `muftionline.co.za`, `zamzamacademy.com`
+- **Other mirrored origins:** `askimam.org`, `askmufti.co.za`, `councilofulama.co.za`, `daruliftaa.com`, `daruliftaa.us`, `daruliftaamw.com`, `darululoomtt.net`, `efiqh.com`, `fatwaa.com`, `fatwacentre.org`, `islamicportal.co.uk`, `muslimacoaching.com`, `onlinefatawa.com`, `qibla.com`, `shafiifiqh.com`, `shariahboard.org`, `thehanbalimadhhab.com`
 
 ### C. Standalone / Candidate Domains Using Universal 4-Layer Fallback (21 domains)
-Matched and supported via the 4-layer universal fallback (JSON-LD → DOM labels → multi-language marker splitter → clean container), **not** yet individually verified with a dedicated custom parser:
+Matched and supported via the 4-layer universal fallback (JSON-LD → DOM labels → multi-language marker splitter → clean container):
 
-`alifta.net`, `askmufti.co.uk`, `binothaimeen.net`, `daruliftaa.net`, `daruliftaahlesunnat.net`, `daruliftabirmingham.co.uk`, `darultahqiq.com`, `darululoom-deoband.com`, `dawateislami.net`, `ifa-india.org`, `islamicfiqh.net`, `islamicurdubooks.com`, `jamianaeemia.com`, `jamianizamia.org`, `jamiat.org.za`, `mathabah.org`, `mazahiruloom.org`, `mohaddis.com`, `onlinedarulifta.com`, `sabeelurrashad.com`, `yasinullah.github.io`
+- **Live-verified with universal fallback:** `daruliftabirmingham.co.uk`, `darultahqiq.com`, `dawateislami.net`, `islamicurdubooks.com`, `jamiat.org.za`, `mathabah.org`, `sabeelurrashad.com`
+- **JS SPA (renders client-side in browser/WebView):** `binothaimeen.net`
+- **Form-only / archive / unreachable from automated HTTP (still matched in `@match`):** `alifta.net`, `askmufti.co.uk`, `daruliftaa.net`, `daruliftaahlesunnat.net`, `darululoom-deoband.com`, `ifa-india.org`, `islamicfiqh.net`, `jamianaeemia.com`, `jamianizamia.org`, `mazahiruloom.org`, `mohaddis.com`, `onlinedarulifta.com`, `yasinullah.github.io`
 
 ---
 

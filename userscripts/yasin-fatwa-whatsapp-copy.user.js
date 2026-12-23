@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Yasin Fatwa WhatsApp Copy
 // @namespace    https://yasinullah.github.io/yasin-search/
-// @version      3.0.0
+// @version      3.1.0
 // @description  Compact icon-only WhatsApp formatted copy buttons (Question, Answer, Both + Link toggle) using exact verified parsers for all Sunni fatwa and ifta sites.
 // @author       Yasin Ullah
 // @match        *://albalagh.net/*
@@ -461,8 +461,8 @@
     text = text
       .replace(/\*{2,}/g, '*')
       .replace(/_{2,}/g, '_')
-      .replace(/\*\s+\*/g, ' ')
-      .replace(/_\s+_/g, ' ');
+      .replace(/\*[ \t]+\*/g, ' ')
+      .replace(/_[ \t]+_/g, ' ');
     return cleanSpaces(text);
   }
 
@@ -486,8 +486,8 @@
     s = s.replace(/^https?%3A%2F%2F\S+(?:\s+\d+)?\s*/i, '');
     s = s.replace(/^https?:\/\/\S+(?:\s+\d+)?\s*/i, '');
     const norm = normalizeMarkers(s);
-    const reQ = /^(?:[\*_\s]*)(?:السؤال|نص\s*السؤال|السوال|سوال(?:\s*نمبر[\*_]*\s*[:：\-]?\s*[\d۰-۹٠-٩]+)?|الاستفتاء|استفتاء|Question(?:\s*(?:#|No\.?|ID)?\s*[:：]?\s*\d+)?|Inquiry|Q|س)(?:[\*_\s]*(?:[:：\-–—]+|\n|\s|$)[\*_\s]*)/i;
-    const reA = /^(?:[\*_\s]*)(?:الجواب|نص\s*الجواب|الاجابة|الإجابة|جواب(?:\s*نمبر[\*_]*\s*[:：\-]?\s*[\d۰-۹٠-٩]+)?|Answer(?:\s*(?:#|No\.?|ID)?\s*[:：]?\s*\d+)?|Response|Fatwa|A|ج)(?:[\*_\s]*(?:[:：\-–—]+|\n|$)[\*_\s]*)/i;
+    const reQ = /^(?:[\*_\s]*)(?:السؤال|نص\s*السؤال|السوال|سوال(?:\s*نمبر[\*_]*\s*[:：\-]?\s*[\d۰-۹٠-٩]+)?|الاستفتاء|استفتاء|Question(?:\s*(?:#|No\.?|ID)?\s*[:：]?\s*\d+)?|Inquiry|Q|س)(?:[\*_\s]*(?:[:：.\-–—]+|\n|\s|$)[\*_\s]*)/i;
+    const reA = /^(?:[\*_\s]*)(?:الجواب|نص\s*الجواب|الاجابة|الإجابة|جواب(?:\s*نمبر[\*_]*\s*[:：\-]?\s*[\d۰-۹٠-٩]+)?|Answer(?:\s*(?:#|No\.?|ID)?\s*[:：]?\s*\d+)?|Response|Fatwa|A|ج)(?:[\*_\s]*(?:[:：.\-–—]+|\n|$)[\*_\s]*)/i;
     const re = type === 'question' ? reQ : reA;
     const m = norm.match(re);
     if (m) {
@@ -521,8 +521,8 @@
     if (!clean || looksLikeRelatedList(clean)) return { question: '', answer: '' };
 
     const norm = normalizeMarkers(clean);
-    const qRegex = /(?:^|\n)\s*[\*_#•\-]*\s*(?:السؤال|نص\s*السؤال|السوال|سوال(?:\s*نمبر[\*_]*\s*[:：\-]?\s*[\d۰-۹٠-٩]+(?=\s|[\*_]*$))?|الاستفتاء|استفتاء|Question(?:\s*(?:#|No\.?|ID)\s*[:：]?\s*\d+)?|Inquiry|Q(?=\s*[\*_]*[:：])|س(?=\s*[\*_]*[:：]))\s*[\*_]*\s*(?:[:：\-–—]|\n|\s|$)/im;
-    const aRegex = /(?:^|\n)\s*[\*_#•\-]*\s*(?:الجواب(?:\s+(?:وبالله|وباللہ|حامدا|حامداً|بعون)\b[^\n]{0,40})?|نص\s*الجواب|الإجابة|الاجابة|جواب(?:\s+(?:حامدا|حامداً|وباللہ)\b[^\n]{0,40})?|Answer(?:\s*(?:#|No\.?|ID)\s*[:：]?\s*\d+)?|Response|A(?=\s*[\*_]*[:：])|ج(?=\s*[\*_]*[:：]))\s*[\*_]*\s*(?:[:：\-–—]|\n|$)/im;
+    const qRegex = /(?:^|\n)\s*[\*_#•\-]*\s*(?:السؤال|نص\s*السؤال|السوال|سوال(?:\s*نمبر[\*_]*\s*[:：\-]?\s*[\d۰-۹٠-٩]+(?=\s|[\*_]*$))?|الاستفتاء|استفتاء|Question(?:\s*(?:#|No\.?|ID)\s*[:：]?\s*\d+)?|Inquiry|Q(?=\s*[\*_]*[:：.])|س(?=\s*[\*_]*[:：]))\s*[\*_]*\s*(?:[:：.\-–—]+[\*_]*|\n|\s|$)/im;
+    const aRegex = /(?:^|\n)\s*[\*_#•\-]*\s*(?:الجواب(?:\s+(?:وبالله|وباللہ|حامدا|حامداً|بعون)\b[^\n]{0,40})?|نص\s*الجواب|الإجابة|الاجابة|جواب(?:\s+(?:حامدا|حامداً|وباللہ)\b[^\n]{0,40})?|Answer(?:\s*(?:#|No\.?|ID)\s*[:：]?\s*\d+)?|Response|A(?=\s*[\*_]*[:：.])|ج(?=\s*[\*_]*[:：]))\s*[\*_]*\s*(?:[:：.\-–—]+[\*_]*|\n|$)/im;
 
     const qMatch = qRegex.exec(norm);
     const tailAfterQ = qMatch ? norm.slice(qMatch.index + qMatch[0].length) : norm;
@@ -824,11 +824,12 @@
     if (!answer) {
       const imgs = col.querySelectorAll('img[src*="data/ans/"]');
       if (imgs.length) {
-        answer = imgs[0].src || imgs[0].getAttribute('src') || '';
+        const imgSrc = imgs[0].src || imgs[0].getAttribute('src') || '';
+        if (imgSrc) answer = '🖼️ ' + imgSrc;
       }
     }
     if (!question && !answer) return null;
-    return { title: '', question: stripLeadingLabel(question, 'question'), answer: stripLeadingLabel(answer, 'answer'), fatwaNo, date: '' };
+    return { title: '', question: stripLeadingLabel(question, 'question'), answer: answer.indexOf('🖼️ ') === 0 ? answer : stripLeadingLabel(answer, 'answer'), fatwaNo, date: '' };
   }
 
   function parseAskMahad() {
@@ -932,9 +933,11 @@
     const qEl = document.querySelector('.question-box');
     const aEl = document.querySelector('.answer-box');
     if (!qEl && !aEl) return null;
+    const title = h1 ? waSafeInline(h1.textContent || '') : '';
+    const q = qEl ? stripLeadingLabel(elementToWaText(qEl), 'question') : title;
     return {
-      title: h1 ? waSafeInline(h1.textContent || '') : '',
-      question: qEl ? stripLeadingLabel(elementToWaText(qEl), 'question') : '',
+      title,
+      question: q,
       answer: aEl ? stripTrailingNoise(stripLeadingLabel(elementToWaText(aEl), 'answer')) : '',
       fatwaNo: '',
       date: ''
@@ -1229,6 +1232,38 @@
         return { title: ld.title, question: sp.question, answer: sp.answer, fatwaNo: '', date: '' };
       }
     }
+    if (baseDomain === 'askourimam.com') {
+      const c = document.querySelector('#content .col-sm-9') || document.querySelector('.col-sm-9');
+      const h1 = document.querySelector('#content h1, h1');
+      if (c) {
+        const sp = splitQAByMarkers(elementToWaText(c));
+        return { title: h1 ? waSafeInline(h1.textContent || '') : '', question: sp.question, answer: sp.answer || stripTrailingNoise(elementToWaText(c)), fatwaNo: '', date: '' };
+      }
+    }
+    if (baseDomain === 'themufti.com') {
+      const c = document.querySelector('.the_content_wrapper') || document.querySelector('.post-wrapper-content');
+      const h1 = document.querySelector('h1.entry-title, h1');
+      if (c) {
+        const sp = splitQAByMarkers(elementToWaText(c));
+        return { title: h1 ? waSafeInline(h1.textContent || '') : ld.title, question: sp.question, answer: sp.answer || stripTrailingNoise(elementToWaText(c)), fatwaNo: '', date: ld.date };
+      }
+    }
+    if (baseDomain === 'binbayyah.net') {
+      const c = document.querySelector('.post .entry') || document.querySelector('.entry');
+      const h = document.querySelector('.post h2, .post h1, h1');
+      if (c) {
+        const sp = splitQAByMarkers(elementToWaText(c));
+        return { title: h ? waSafeInline(h.textContent || '') : '', question: sp.question, answer: sp.answer || stripTrailingNoise(elementToWaText(c)), fatwaNo: '', date: '' };
+      }
+    }
+    if (baseDomain === 'albalagh.net') {
+      const c = document.querySelector('.elementor-widget-theme-post-content') || document.querySelector('.entry-content');
+      const h1 = document.querySelector('h1.elementor-heading-title, h1');
+      if (c) {
+        const sp = splitQAByMarkers(elementToWaText(c));
+        return { title: h1 ? waSafeInline(h1.textContent || '') : ld.title, question: sp.question, answer: sp.answer || stripTrailingNoise(elementToWaText(c)), fatwaNo: '', date: ld.date };
+      }
+    }
     return null;
   }
 
@@ -1354,11 +1389,16 @@
     return jsonDate || '';
   }
 
-  function detectLang(sample) {
+  function detectLang(sample, title) {
     const s = String(sample || '');
+    const t = String(title || '');
+    const tArabic = (t.match(/[\u0600-\u06FF]/g) || []).length;
+    const tLatin = (t.match(/[A-Za-z]/g) || []).length;
     const arabicChars = (s.match(/[\u0600-\u06FF]/g) || []).length;
     const latinChars = (s.match(/[A-Za-z]/g) || []).length;
-    if (arabicChars > 10 && arabicChars >= latinChars * 0.7) {
+    const titleIsEnglish = tLatin >= 8 && tArabic < 3;
+    const threshold = titleIsEnglish ? 2.0 : 0.7;
+    if (arabicChars > 10 && arabicChars >= latinChars * threshold) {
       const urduOnly = (s.match(/[ٹڈڑںےگچپژکۂھۓہ]/g) || []).length;
       const urduWords = (s.match(/(?:^|\s)(?:ہے|ہیں|نہیں|اور|کو|کا|کی|کے|میں|سوال|جواب|فتویٰ|فتوی|دارالافتاء|ہوتے|کرنے|والے|صاحب|گیا)(?=\s|$|[۔،؟])/g) || []).length;
       if (urduOnly >= 3 || urduWords >= 2) return 'ur';
@@ -1412,7 +1452,7 @@
 
     let containerText = '';
     if (!question || !answer) {
-      const cSels = ['#qna_only', '.entry-content', '.post-content', '.article-content', '.fatwa-content', '.fatwa-detail', '[itemprop="articleBody"]', 'article', 'main', '[role="main"]'];
+      const cSels = ['#qna_only', '.entry-content', '.the_content_wrapper', '.elementor-widget-theme-post-content', '.post-content', '.article-content', '.fatwa-content', '.fatwa-detail', '.post .entry', '.post-inner', '[itemprop="articleBody"]', 'article', 'main', '[role="main"]'];
       for (let i = 0; i < cSels.length; i++) {
         const nodes = document.querySelectorAll(cSels[i]);
         for (let j = 0; j < nodes.length; j++) {
@@ -1443,7 +1483,7 @@
     const bodyText = document.body ? (document.body.innerText || document.body.textContent || '').slice(0, 1500) : '';
     const fatwaNo = extractFatwaNo(spec.fatwaNo || '', [title, containerText.slice(0, 600), bodyText].join(' '));
     const date = extractDate(spec.date || '', ld.date);
-    const lang = detectLang([title, question, answer, containerText].join(' '));
+    const lang = detectLang([title, question, answer, containerText].join(' '), title);
 
     return { title, source, fatwaNo, date, question, answer, lang, url: location.href };
   }
