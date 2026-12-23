@@ -677,35 +677,27 @@
             <!-- Quick Launch to Other Free / Generous AI & Search Engines (sect-locked prompt) -->
             <div class="space-y-1.5">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Quick Launch (AI &amp; Search Engines)</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Free models only. Where a site cannot read a prompt from the link, the prompt is copied for you and the chat opens.</div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" id="mainLaunchChatGptBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="message-square-text" class="w-3.5 h-3.5"></i><span>ChatGPT</span></button>
                 <button type="button" id="mainLaunchPerplexityBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="compass" class="w-3.5 h-3.5"></i><span>Perplexity</span></button>
-                <button type="button" id="mainLaunchCopilotBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="bot" class="w-3.5 h-3.5"></i><span>Copilot</span></button>
+                <button type="button" id="mainLaunchCopilotBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Copilot ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="bot" class="w-3.5 h-3.5"></i><span>Copilot</span></button>
                 <button type="button" id="mainLaunchYoucomBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>You.com</span></button>
                 <button type="button" id="mainLaunchPhindBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="code-2" class="w-3.5 h-3.5"></i><span>Phind</span></button>
                 <button type="button" id="mainLaunchClaudeBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Claude</span></button>
                 <button type="button" id="mainLaunchGrokBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5"></i><span>Grok</span></button>
                 <button type="button" id="mainLaunchMistralBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="wind" class="w-3.5 h-3.5"></i><span>Mistral</span></button>
-                <button type="button" id="mainLaunchDeepseekBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="brain" class="w-3.5 h-3.5"></i><span>DeepSeek</span></button>
-                <button type="button" id="mainLaunchHuggingchatBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span>HuggingChat</span></button>
+                <button type="button" id="mainLaunchDeepseekBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="DeepSeek ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="brain" class="w-3.5 h-3.5"></i><span>DeepSeek</span></button>
+                <button type="button" id="mainLaunchHuggingchatBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="HuggingChat ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span>HuggingChat</span></button>
               </div>
             </div>
 
-            <!-- Quick Launch to Chinese AI & Search Engines (sect-locked prompt / normal) -->
+            <!-- Quick Launch to Chinese AI & Search Engines (free tiers only) -->
             <div class="space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Quick Launch (Chinese AI &amp; Search)</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Quick Launch (Chinese AI &amp; Search — free)</div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" id="mainLaunchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
-                <button type="button" id="mainLaunchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
-                <button type="button" id="mainLaunchDoubaoBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="circle" class="w-3.5 h-3.5"></i><span>Doubao</span></button>
-                <button type="button" id="mainLaunchYiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="infinity" class="w-3.5 h-3.5"></i><span>Yi</span></button>
-                <button type="button" id="mainLaunchChatglmBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="message-square" class="w-3.5 h-3.5"></i><span>ChatGLM</span></button>
-                <button type="button" id="mainLaunchErnieBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i><span>Ernie</span></button>
-                <button type="button" id="mainLaunchSparkBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="flame" class="w-3.5 h-3.5"></i><span>Spark</span></button>
-                <button type="button" id="mainLaunchHunyuanBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="cloud" class="w-3.5 h-3.5"></i><span>Hunyuan</span></button>
-                <button type="button" id="mainLaunchMinimaxBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="maximize" class="w-3.5 h-3.5"></i><span>MiniMax</span></button>
-                <button type="button" id="mainLaunchBaichuanBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="waves" class="w-3.5 h-3.5"></i><span>Baichuan</span></button>
-                <button type="button" id="mainLaunchStepfunBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="list" class="w-3.5 h-3.5"></i><span>StepFun</span></button>
+                <button type="button" id="mainLaunchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Qwen ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
+                <button type="button" id="mainLaunchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Kimi ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
                 <button type="button" id="mainNormalBaiduBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>Baidu</span></button>
                 <button type="button" id="mainNormalSogouBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>Sogou</span></button>
                 <button type="button" id="mainNormalSo360Btn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>360</span></button>
@@ -816,15 +808,6 @@
                     <option value="huggingchat">HuggingChat</option>
                     <option value="qwen">Qwen (通义千问)</option>
                     <option value="kimi">Kimi (月之暗面)</option>
-                    <option value="doubao">Doubao (豆包)</option>
-                    <option value="yi">Yi (零一万物)</option>
-                    <option value="chatglm">ChatGLM (智谱)</option>
-                    <option value="ernie">Ernie (文心一言)</option>
-                    <option value="spark">Spark (星火)</option>
-                    <option value="hunyuan">Hunyuan (混元)</option>
-                    <option value="minimax">MiniMax</option>
-                    <option value="baichuan">Baichuan (百川)</option>
-                    <option value="stepfun">StepFun (阶跃)</option>
                     <option value="baidu">Baidu (百度)</option>
                     <option value="sogou">Sogou (搜狗)</option>
                     <option value="so360">360 Search</option>
@@ -1007,22 +990,13 @@
               </div>
             </div>
 
-            <!-- Chinese AI & Search Engines (generous free tiers) -->
+            <!-- Chinese AI & Search Engines (free tiers only) -->
             <div class="space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Chinese AI &amp; Search Engines (generous free tiers)</div>
-              <div class="text-[11px]" style="color: var(--text-muted);">Sect-locked prompt launch:</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Chinese AI &amp; Search Engines (free tiers only)</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Sect-locked prompt launch (prompt is copied, no URL prompt support):</div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" id="launchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
-                <button type="button" id="launchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
-                <button type="button" id="launchDoubaoBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="circle" class="w-3.5 h-3.5"></i><span>Doubao</span></button>
-                <button type="button" id="launchYiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="infinity" class="w-3.5 h-3.5"></i><span>Yi</span></button>
-                <button type="button" id="launchChatglmBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="message-square" class="w-3.5 h-3.5"></i><span>ChatGLM</span></button>
-                <button type="button" id="launchErnieBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i><span>Ernie</span></button>
-                <button type="button" id="launchSparkBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="flame" class="w-3.5 h-3.5"></i><span>Spark</span></button>
-                <button type="button" id="launchHunyuanBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="cloud" class="w-3.5 h-3.5"></i><span>Hunyuan</span></button>
-                <button type="button" id="launchMinimaxBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="maximize" class="w-3.5 h-3.5"></i><span>MiniMax</span></button>
-                <button type="button" id="launchBaichuanBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="waves" class="w-3.5 h-3.5"></i><span>Baichuan</span></button>
-                <button type="button" id="launchStepfunBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="list" class="w-3.5 h-3.5"></i><span>StepFun</span></button>
+                <button type="button" id="launchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Qwen ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
+                <button type="button" id="launchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Kimi ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
               </div>
               <div class="text-[11px] mt-1" style="color: var(--text-muted);">Chinese search engines (normal):</div>
               <div class="flex flex-wrap gap-1.5">
@@ -1716,7 +1690,7 @@
           if (!Array.isArray(merged.bookmarks)) merged.bookmarks = [];
           merged.batchSize = Math.min(28, Math.max(10, Number(merged.batchSize) || 20));
           if (!['ask', 'direct', 'paste', 'normal'].includes(merged.geminiLaunchPref)) merged.geminiLaunchPref = 'ask';
-          const validEngines = ['google','brave','ddg','bing','startpage','ecosia','qwant','mojeek','swisscows','yandex','baidu','sogou','so360','shenma','chatgpt','perplexity','copilot','youcom','phind','claude','grok','mistral','deepseek','huggingchat','qwen','kimi','doubao','yi','chatglm','ernie','spark','hunyuan','minimax','baichuan','stepfun'];
+          const validEngines = ['google','brave','ddg','bing','startpage','ecosia','qwant','mojeek','swisscows','yandex','baidu','sogou','so360','shenma','chatgpt','perplexity','copilot','youcom','phind','claude','grok','mistral','deepseek','huggingchat','qwen','kimi'];
           if (!validEngines.includes(merged.normalEngine)) merged.normalEngine = 'google';
           if (!validEngines.includes(merged.engine)) merged.engine = 'google';
           return merged;
@@ -1888,6 +1862,13 @@
         if (code === 'copilot') return 'Microsoft Copilot';
         if (code === 'youcom') return 'You.com';
         if (code === 'phind') return 'Phind';
+        if (code === 'claude') return 'Claude';
+        if (code === 'grok') return 'Grok';
+        if (code === 'mistral') return 'Mistral Le Chat';
+        if (code === 'deepseek') return 'DeepSeek';
+        if (code === 'huggingchat') return 'HuggingChat';
+        if (code === 'qwen') return 'Qwen';
+        if (code === 'kimi') return 'Kimi';
         return 'Google';
       }
 
@@ -1933,13 +1914,13 @@
         const shownDomains = domains.slice(0, maxList);
         const extraCount = domains.length - shownDomains.length;
         const domainStr = shownDomains.length > 0
-          ? shownDomains.join(', ') + (extraCount > 0 ? ` (+${extraCount} more selected Sunni sources)` : '')
+          ? shownDomains.join(', ') + (extraCount > 0 ? ` (+${extraCount} more selected sources from the same scope; ${domains.length} selected in total)` : '')
           : 'authentic Sunni Darul Ifta websites';
 
         if (compactForUrl) {
           let prompt = `Islamic Fatwa Research (${scopeDesc}): "${q}". Search ONLY these selected sources: ${domainStr}. ${styleInst} ${langInst} Include exact clickable source URLs and do not mix non-selected sects.`;
           if (encodeURIComponent(prompt).length > 1850 && shownDomains.length > 6) {
-            const shorterDomains = domains.slice(0, 6).join(', ') + ` (+${domains.length - 6} more)`;
+            const shorterDomains = domains.slice(0, 6).join(', ') + ` (+${domains.length - 6} more selected sources from the same scope)`;
             prompt = `Islamic Fatwa Research (${scopeDesc}): "${q}". Search ONLY: ${shorterDomains}. Give concise ruling summary + exact direct source links & Fatwa numbers. ${langInst}`;
           }
           return prompt;
@@ -2057,79 +2038,60 @@
           return;
         }
 
-        const prompt = buildAiPrompt(q, true);
-        const enc = encodeURIComponent(prompt);
-        let url = '';
-        let label = '';
-
-        if (platform === 'perplexity') {
-          url = `https://www.perplexity.ai/search?q=${enc}`;
-          label = 'Perplexity AI';
-        } else if (platform === 'chatgpt') {
-          url = `https://chatgpt.com/?q=${enc}`;
-          label = 'ChatGPT Search';
-        } else if (platform === 'copilot') {
-          url = `https://copilot.microsoft.com/?q=${enc}`;
-          label = 'Microsoft Copilot';
-        } else if (platform === 'youcom') {
-          url = `https://you.com/search?q=${enc}`;
-          label = 'You.com';
-        } else if (platform === 'phind') {
-          url = `https://www.phind.com/search?q=${enc}`;
-          label = 'Phind';
-        } else if (platform === 'claude') {
-          url = `https://claude.ai/new?q=${enc}`;
-          label = 'Claude';
-        } else if (platform === 'grok') {
-          url = `https://grok.com/?q=${enc}`;
-          label = 'Grok';
-        } else if (platform === 'mistral') {
-          url = `https://chat.mistral.ai/chat?q=${enc}`;
-          label = 'Mistral Le Chat';
-        } else if (platform === 'deepseek') {
-          url = `https://chat.deepseek.com/?q=${enc}`;
-          label = 'DeepSeek';
-        } else if (platform === 'huggingchat') {
-          url = `https://huggingface.co/chat/?q=${enc}`;
-          label = 'HuggingChat';
-        } else if (platform === 'qwen') {
-          url = `https://chat.qwenlm.ai/?q=${enc}`;
-          label = 'Qwen (通义千问)';
-        } else if (platform === 'kimi') {
-          url = `https://kimi.moonshot.cn/?q=${enc}`;
-          label = 'Kimi (月之暗面)';
-        } else if (platform === 'doubao') {
-          url = `https://www.doubao.com/chat/?q=${enc}`;
-          label = 'Doubao (豆包)';
-        } else if (platform === 'yi') {
-          url = `https://www.wanzhi.com/?q=${enc}`;
-          label = 'Yi (零一万物)';
-        } else if (platform === 'chatglm') {
-          url = `https://chatglm.cn/?q=${enc}`;
-          label = 'ChatGLM (智谱)';
-        } else if (platform === 'ernie') {
-          url = `https://yiyan.baidu.com/?q=${enc}`;
-          label = 'Ernie (文心一言)';
-        } else if (platform === 'spark') {
-          url = `https://xinghuo.xfyun.cn/?q=${enc}`;
-          label = 'Spark (星火)';
-        } else if (platform === 'hunyuan') {
-          url = `https://hunyuan.tencent.com/?q=${enc}`;
-          label = 'Hunyuan (混元)';
-        } else if (platform === 'minimax') {
-          url = `https://hailuoai.com/?q=${enc}`;
-          label = 'MiniMax';
-        } else if (platform === 'baichuan') {
-          url = `https://www.baichuan-ai.com/?q=${enc}`;
-          label = 'Baichuan (百川)';
-        } else if (platform === 'stepfun') {
-          url = `https://www.stepfun.com/?q=${enc}`;
-          label = 'StepFun (阶跃)';
+        const target = AI_LAUNCH_TARGETS[platform];
+        if (!target) {
+          showToast('This AI site is not free or cannot take a prompt from a link', 'error');
+          return;
         }
 
-        recordAiLaunch(q, `${label} (${getScopeDescription()})`, 'ai_' + platform, platform);
-        launchUrl(url);
-        showToast(`Opened ${label} with sect-locked prompt`);
+        recordAiLaunch(q, `${target.label} (${getScopeDescription()})`, 'ai_' + platform, platform);
+
+        if (target.mode === 'url') {
+          const prompt = buildAiPrompt(q, true);
+          launchUrl(target.url(encodeURIComponent(prompt)));
+          showToast(`Opened ${target.label} with sect-locked prompt`);
+          return;
+        }
+
+        // Site ignores URL prompts: copy the full prompt, then open the chat.
+        copyPromptThenOpenChat(buildAiPrompt(q, false), target.label, target.url());
+      }
+
+      // Free AI chat sites only. 'url' = the site reads the prompt from the link.
+      // 'copy' = the site ignores URL prompts, so we copy the prompt and open the chat.
+      const AI_LAUNCH_TARGETS = {
+        perplexity: { label: 'Perplexity AI', mode: 'url', url: e => `https://www.perplexity.ai/search?q=${e}` },
+        chatgpt: { label: 'ChatGPT Search', mode: 'url', url: e => `https://chatgpt.com/?q=${e}` },
+        youcom: { label: 'You.com', mode: 'url', url: e => `https://you.com/search?q=${e}` },
+        phind: { label: 'Phind', mode: 'url', url: e => `https://www.phind.com/search?q=${e}` },
+        claude: { label: 'Claude', mode: 'url', url: e => `https://claude.ai/new?q=${e}` },
+        grok: { label: 'Grok', mode: 'url', url: e => `https://grok.com/?q=${e}` },
+        mistral: { label: 'Mistral Le Chat', mode: 'url', url: e => `https://chat.mistral.ai/chat?q=${e}` },
+        copilot: { label: 'Microsoft Copilot', mode: 'copy', url: () => 'https://copilot.microsoft.com/' },
+        deepseek: { label: 'DeepSeek', mode: 'copy', url: () => 'https://chat.deepseek.com/' },
+        huggingchat: { label: 'HuggingChat', mode: 'copy', url: () => 'https://huggingface.co/chat/' },
+        qwen: { label: 'Qwen (通义千问)', mode: 'copy', url: () => 'https://chat.qwenlm.ai/' },
+        kimi: { label: 'Kimi (月之暗面)', mode: 'copy', url: () => 'https://kimi.moonshot.cn/' }
+      };
+
+      // Copy the prompt without waiting on Chrome's clipboard permission prompt,
+      // then open the chat. A self-dismissing toast tells the user what to do next.
+      function copyPromptThenOpenChat(promptText, label, chatUrl) {
+        let copied = copyTextSync(promptText);
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          // Chrome may ask for clipboard access here. Start the copy and open the
+          // chat in the same click; do not block on the permission answer.
+          navigator.clipboard.writeText(promptText).catch(() => {});
+          copied = true;
+        }
+        launchUrl(chatUrl);
+        showToast(
+          copied
+            ? `Prompt copied — in ${label}, click the message box and paste (Ctrl+V, or long-press → Paste), then send. If Chrome asked for clipboard access, tap Allow.`
+            : `Could not copy the prompt. In ${label}, use Copy Prompt, then paste it and send.`,
+          copied ? 'success' : 'warn',
+          8000
+        );
       }
 
       // Option 1: open Google AI Mode with URL prompt (Gemini may show its consent screen)
@@ -2214,31 +2176,11 @@
           return;
         }
         errEl.classList.add('hidden');
-        const engine = engineOverride || state.normalEngine || 'google';
-        // AI chat engines: open with the plain query (no sect lock)
-        let url = '';
-        if (engine === 'chatgpt') url = `https://chatgpt.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'perplexity') url = `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}`;
-        else if (engine === 'copilot') url = `https://copilot.microsoft.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'youcom') url = `https://you.com/search?q=${encodeURIComponent(q)}`;
-        else if (engine === 'phind') url = `https://www.phind.com/search?q=${encodeURIComponent(q)}`;
-        else if (engine === 'claude') url = `https://claude.ai/new?q=${encodeURIComponent(q)}`;
-        else if (engine === 'grok') url = `https://grok.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'mistral') url = `https://chat.mistral.ai/chat?q=${encodeURIComponent(q)}`;
-        else if (engine === 'deepseek') url = `https://chat.deepseek.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'huggingchat') url = `https://huggingface.co/chat/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'qwen') url = `https://chat.qwenlm.ai/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'kimi') url = `https://kimi.moonshot.cn/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'doubao') url = `https://www.doubao.com/chat/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'yi') url = `https://www.wanzhi.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'chatglm') url = `https://chatglm.cn/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'ernie') url = `https://yiyan.baidu.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'spark') url = `https://xinghuo.xfyun.cn/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'hunyuan') url = `https://hunyuan.tencent.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'minimax') url = `https://hailuoai.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'baichuan') url = `https://www.baichuan-ai.com/?q=${encodeURIComponent(q)}`;
-        else if (engine === 'stepfun') url = `https://www.stepfun.com/?q=${encodeURIComponent(q)}`;
-        else url = buildEngineUrlFor(engine, q);
+        const requestedEngine = engineOverride || state.normalEngine || 'google';
+        const knownSearchEngines = ['google', 'brave', 'ddg', 'bing', 'startpage', 'ecosia', 'qwant', 'mojeek', 'swisscows', 'yandex', 'baidu', 'sogou', 'so360', 'shenma'];
+        const engine = (AI_LAUNCH_TARGETS[requestedEngine] || knownSearchEngines.includes(requestedEngine)) ? requestedEngine : 'google';
+        const aiTarget = AI_LAUNCH_TARGETS[engine];
+
         pushHistoryEntry({
           id: 'h_' + Date.now(),
           query: q,
@@ -2249,7 +2191,20 @@
           label: `Normal ${getEngineName(engine)} (unrestricted)`,
           timestamp: new Date().toISOString()
         });
-        launchUrl(url);
+
+        // AI chat engines: plain query, no sect lock. URL-prompt sites get the
+        // query in the link; the rest get a copied query and an open chat.
+        if (aiTarget) {
+          if (aiTarget.mode === 'url') {
+            launchUrl(aiTarget.url(encodeURIComponent(q)));
+            showToast(`Opened normal ${aiTarget.label} search (no restrictions)`);
+          } else {
+            copyPromptThenOpenChat(q, aiTarget.label, aiTarget.url());
+          }
+          return;
+        }
+
+        launchUrl(buildEngineUrlFor(engine, q));
         showToast(`Opened normal ${getEngineName(engine)} search (no restrictions)`);
       }
 
@@ -3666,9 +3621,7 @@
           if (el) el.addEventListener('click', () => launchAiPlatform(platform));
         });
         const mainChineseAiMap = {
-          mainLaunchQwenBtn: 'qwen', mainLaunchKimiBtn: 'kimi', mainLaunchDoubaoBtn: 'doubao', mainLaunchYiBtn: 'yi',
-          mainLaunchChatglmBtn: 'chatglm', mainLaunchErnieBtn: 'ernie', mainLaunchSparkBtn: 'spark', mainLaunchHunyuanBtn: 'hunyuan',
-          mainLaunchMinimaxBtn: 'minimax', mainLaunchBaichuanBtn: 'baichuan', mainLaunchStepfunBtn: 'stepfun'
+          mainLaunchQwenBtn: 'qwen', mainLaunchKimiBtn: 'kimi'
         };
         Object.entries(mainChineseAiMap).forEach(([id, platform]) => {
           const el = document.getElementById(id);
@@ -3738,9 +3691,7 @@
         });
 
         const chineseAiLaunchMap = {
-          launchQwenBtn: 'qwen', launchKimiBtn: 'kimi', launchDoubaoBtn: 'doubao', launchYiBtn: 'yi',
-          launchChatglmBtn: 'chatglm', launchErnieBtn: 'ernie', launchSparkBtn: 'spark', launchHunyuanBtn: 'hunyuan',
-          launchMinimaxBtn: 'minimax', launchBaichuanBtn: 'baichuan', launchStepfunBtn: 'stepfun'
+          launchQwenBtn: 'qwen', launchKimiBtn: 'kimi'
         };
         Object.entries(chineseAiLaunchMap).forEach(([id, platform]) => {
           const el = document.getElementById(id);
