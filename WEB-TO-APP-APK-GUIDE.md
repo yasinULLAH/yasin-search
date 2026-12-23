@@ -96,33 +96,45 @@ What it adds on **76 Sunni fatwa & ifta sites** *(Urdu, Arabic, English & Hindi 
 ```text
 السلام علیکم ورحمۃ اللہ وبرکاتہ 🌙
 
-طلبہ، علماء کرام اور عوام الناس کے لیے ایک مفید اور بالکل مفت اسلامی تحقيقی ایپ:
+عام طور پر کسی ایک شرعی مسئلے کا مستند حوالہ تلاش کرنے کے لیے درجنوں ویب سائٹس الگ الگ کھولنی پڑتی ہیں، اور عام گوگل سرچ میں غیر مستند یا غیر سنی جوابات بھی آ جاتے ہیں۔ پھر موبائل پر فتویٰ کاپی کر کے واٹس ایپ پر صاف ستھرا بھیجنا بھی الگ محنت ہوتا ہے — اس میں ویب سائٹ کے مینو، اشتہارات اور غیر ضروری تحریر ساتھ کاپی ہو جاتی ہے۔
+
+اسی ضرورت کو حل کرنے کے لیے طلبہ، علماء کرام اور عوام الناس کے لیے پیش ہے ایک بالکل مفت، تیز اور ہلکی اسلامی تحقیقی ایپ:
 
 📜 *Yasin Islamic Search — یاسین اسلامک سرچ*
 *مستند اہلِ سنت فتاویٰ، سوال و جواب اور AI خلاصہ انجن*
 
 ━━━━━━━━━━━━━━
-✨ *اہم خصوصیات:*
-• 70+ مستند سنی دارالافتاء اور علمی ویب سائٹس میں ایک ساتھ تلاش
+🎯 *اس ایپ کا فائدہ اور ضرورت:*
+• *وقت کی بڑی بچت:* 70+ مستند سنی دارالافتاء اور علمی ویب سائٹس میں ایک ہی کلک میں تلاش
   *(دارالعلوم دیوبند، جامعہ بنوری ٹاؤن، دارالعلوم کراچی، المفتی آن لائن، فتاویٰ اہلِ سنت، IslamQA، IslamWeb وغیرہ)*
-• مسلک اور فقہی مذہب کے مطابق فلٹر *(دیوبندی، بریلوی، سلفی/اہلِ حدیث، حنفی، شافعی، مالکی، حنبلی)*
-• AI Research Prompt *(Google AI Mode / Gemini، Perplexity اور ChatGPT کے لیے مستند حوالوں کے ساتھ)*
-• اردو، عربی اور انگلش میں تلاش + وائس ان پٹ اور فقہی کی پیڈ
-• *100% مفت، کوئی اکاؤنٹ نہیں، کوئی اشتہار نہیں — انسٹال ایبل PWA*
+• *صحیح اور محفوظ نتائج:* صرف منتخب مسلک اور فقہی مذہب سے تلاش *(دیوبندی، بریلوی، سلفی/اہلِ حدیث، حنفی، شافعی، مالکی، حنبلی)* — غیر سنی ذرائع خود بخود خارج
+• *علماء و طلبہ کے لیے تحقیقی آسانی:* Google AI Mode / Gemini، Perplexity اور ChatGPT کے لیے مستند حوالوں والا AI Research Prompt ایک ٹیپ میں تیار
+• *آسان استعمال:* اردو، عربی اور انگلش میں تلاش + وائس سرچ اور فقہی کی پیڈ
+• *مکمل مفت اور محفوظ:* صرف *211 KB* فل اسکرین اینڈرائیڈ ایپ — کوئی اکاؤنٹ نہیں، کوئی اشتہار نہیں، کوئی ٹریکنگ نہیں
 
-📲 *اینڈرائیڈ APK ڈاؤن لوڈ کریں (فل اسکرین، صرف 211 KB — WhatsApp کاپی فیچر پہلے سے شامل!):*
+━━━━━━━━━━━━━━
+📋 *فتویٰ کاپی کرنے والے 4 چھوٹے آئیکنز کا فائدہ (76 ویب سائٹس پر خودکار):*
+اب کسی بھی فتویٰ پیج پر ہاتھ سے ٹیکسٹ سلیکٹ کرنے یا ایڈیٹنگ کی ضرورت نہیں! اسکرین کے کونے میں ایک چھوٹا ڈریگ ایبل پِل (4 آئیکن) آتا ہے جو فتویٰ نمبر اور دارالافتاء کے نام کے ساتھ صاف ستھرا *واٹس ایپ فارمیٹ* میں کاپی کر دیتا ہے:
+• *❓ سوال والا آئیکن (Speech Bubble):* صرف *سوال* کاپی کریں
+• *📄 لائنوں والا آئیکن (Document):* صرف *جواب* کاپی کریں
+• *🟩 سبز ڈبل کاپی آئیکن (Stacked Copy):* *سوال اور جواب دونوں* ایک ساتھ کاپی کریں
+• *🔗 لنک آئیکن (Link Toggle):* اصل ویب سائٹ کا لنک ساتھ شامل کریں یا ہٹائیں *(بطورِ ڈیفالٹ لنک بند ہوتا ہے اور آپ کی پسند محفوظ رہتی ہے)*
+
+فائدہ: گروپس، شاگردوں یا سائلین کو چند سیکنڈ میں صاف، مکمل اور پیشہ ورانہ انداز میں فتویٰ بھیجیں!
+
+━━━━━━━━━━━━━━
+📲 *اینڈرائیڈ APK ڈاؤن لوڈ کریں (فل اسکرین، صرف 211 KB — کاپی آئیکنز پہلے سے شامل!):*
 https://github.com/yasinULLAH/yasin-search/releases/latest
 
-🌐 *یا براؤزر میں ابھی استعمال کریں / PWA انسٹال کریں:*
+🌐 *یا براؤزر میں ابھی استعمال کریں / ویب ایپ (PWA) انسٹال کریں:*
 https://yasinullah.github.io/yasin-search/
 
-📋 *ڈیسک ٹاپ / براؤزر کے لیے الگ UserScript (Tampermonkey):*
-76 فتاویٰ ویب سائٹس سے *سوال، جواب یا دونوں* ایک کلک میں واٹس ایپ فارمیٹ میں کاپی کریں *(ربط کے ساتھ یا بغیر ربط — بطورِ ڈیفالٹ بغیر ربط)*:
+🖥️ *ڈیسک ٹاپ / براؤزر کے لیے الگ UserScript (Tampermonkey):*
 https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
 
-💡 *انسٹالیشن نوٹ:* اگر فون پر `"Installing..."` پر رک جائے تو انسٹال کے دوران عارضی طور پر **Play Protect** بند کر دیں اور انسٹال ہونے کے بعد واپس آن کر دیں۔
+💡 *انسٹالیشن نوٹ:* اگر فون پر "Installing..." پر رک جائے تو انسٹال کے دوران عارضی طور پر *Google Play Protect* بند کر کے انسٹال کریں اور بعد میں واپس آن کر دیں۔
 
-جزاکم اللہ خیراً — صدقہ جاریہ سمجھ کر علماء و طلبہ کے ساتھ شیئر کریں۔ 🤲
+جزاکم اللہ خیراً — صدقہ جاریہ سمجھ کر علماء، طلبہ اور دینی گروپس کے ساتھ ضرور شیئر کریں۔ 🤲
 ```
 
 ---
@@ -132,30 +144,42 @@ https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.
 ```text
 Assalamu Alaikum wa Rahmatullahi wa Barakatuh 🌙
 
-A free, ad-free Islamic research app built for *Ulama, Tulaba (students of knowledge), and the general public*:
+Searching for an authentic fatwa usually means opening dozens of websites one by one — while normal Google searches mix in unreliable or non-Sunni sources. And copying a fatwa on mobile to share on WhatsApp often grabs menus, ads, and broken formatting along with it.
+
+Built to solve both problems for *Ulama, Tulaba (students of knowledge), and the general public*:
 
 📜 *Yasin Islamic Search*
 _Multi-Site Sunni Fatawa Search & AI Summary Engine_
 
 ━━━━━━━━━━━━━━
-✨ *What it does:*
-• Search *70+ verified Sunni fatwa & Q&A websites* at once (887,874+ indexed records across 41 datasets)
-• Scope by *Sect & Madhab* — Deobandi, Barelvi (Ahle Sunnat), Salafi / Ahl-e-Hadees, Hanafi, Shafi'i, Maliki, Hanbali, or custom Darul Iftas
-• One-tap *sect-locked AI research prompts* for Google AI Mode (Gemini), Perplexity, and ChatGPT
-• Urdu, Arabic & English support with auto RTL/LTR, voice search & quick Fiqh keypad
-• *Installable offline-capable PWA* — zero ads, zero login, zero tracking
+🎯 *Why it matters & what you gain:*
+• *Saves huge research time:* Search *70+ verified Sunni fatwa & Q&A sites* at once (887,874+ indexed records across 41 datasets)
+• *Trusted, scoped results:* Filter by *Sect & Madhab* — Deobandi, Barelvi (Ahle Sunnat), Salafi / Ahl-e-Hadees, Hanafi, Shafi'i, Maliki, Hanbali, or specific Darul Iftas
+• *Faster scholarly research:* One-tap *sect-locked AI prompts* for Google AI Mode (Gemini), Perplexity & ChatGPT with exact source links
+• *Easy on every device:* Urdu, Arabic & English with auto RTL/LTR, voice search & quick Fiqh keypad
+• *Lightweight & private:* Tiny *~211 KB fullscreen Android APK* (plus offline-capable PWA) — *free, zero ads, zero login, zero tracking*
 
-📲 *Download Android APK (Fullscreen, ~211 KB, Built-in WhatsApp Copy Pill!):*
+━━━━━━━━━━━━━━
+📋 *Why the 4 Built-in Copy Icons Are a Game-Changer (76 Fatwa Sites):*
+No more manually selecting text or cleaning up messy copies on your phone! On supported fatwa pages, a tiny draggable pill with 4 icons extracts the exact content with clean WhatsApp formatting, Fatwa No., and source name:
+• *❓ Question Bubble Icon:* Copy *only the Question*
+• *📄 Document Lines Icon:* Copy *only the Answer*
+• *🟩 Green Stacked Copy Icon:* Copy *Question & Answer together*
+• *🔗 Link Toggle Icon:* Turn the original URL *ON or OFF* *(default is OFF, and your choice is saved automatically)*
+
+Result: Forward clean, verified fatwas to family, students, or WhatsApp groups in seconds!
+
+━━━━━━━━━━━━━━
+📲 *Download Android APK (Fullscreen, ~211 KB, Copy Icons Built In!):*
 https://github.com/yasinULLAH/yasin-search/releases/latest
 
 🌐 *Or Open / Install Web App (PWA):*
 https://yasinullah.github.io/yasin-search/
 
-📋 *Standalone UserScript (Desktop / Browser Tampermonkey):*
-Adds a compact icon-only pill on *76 fatwa & ifta sites* to copy the Question, Answer, or Both in clean WhatsApp format (with or without link — default is *without link*):
+🖥️ *Standalone UserScript (Desktop / Browser Tampermonkey):*
 https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
 
-💡 *Android install tip:* If installation stalls on `"Installing..."`, temporarily turn off Play Protect during install, then turn it back on.
+💡 *Android install tip:* If installation stalls on "Installing...", temporarily turn off *Google Play Protect* during install, then turn it back on.
 
 Please share with scholars, students, and anyone seeking authentic Islamic guidance. JazakAllahu Khairan! 🤲
 ```
@@ -165,19 +189,21 @@ Please share with scholars, students, and anyone seeking authentic Islamic guida
 ### 3. Short Facebook Post (Bilingual — Urdu + English)
 
 ```text
-🌙 Yasin Islamic Search — Free Sunni Fatawa Search & AI Research Tool
+🌙 Yasin Islamic Search — Free Sunni Fatawa Search & AI Research App
 
-Search 70+ authentic Sunni fatwa websites in one click — scoped by sect, madhab & specific Darul Iftas — with Urdu, Arabic & English support, voice search, and sect-locked AI prompts (Gemini, Perplexity, ChatGPT).
+Tired of opening 20 sites for one fatwa or manually copying messy text to WhatsApp? Search 70+ authentic Sunni Darul Iftas in one click (scoped by sect & madhab), generate sect-locked AI prompts (Gemini, Perplexity, ChatGPT), and copy clean WhatsApp-ready fatwas using 4 tiny icons on 76 sites:
+• ❓ Question only  • 📄 Answer only  • 🟩 Both Q&A  • 🔗 Link ON/OFF (OFF by default)
 
-70 سے زائد مستند اہلِ سنت دارالافتاء اور علمی ویب سائٹس میں ایک ساتھ تلاش — دیوبندی، بریلوی، سلفی، حنفی، شافعی، مالکی، حنبلی فلٹرز کے ساتھ۔ مکمل طور پر مفت اور بغیر اشتہارات!
+ایک ہی مسئلے کے لیے درجنوں ویب سائٹس کھولنے کی ضرورت ختم! 70+ مستند سنی دارالافتاء میں ایک ساتھ تلاش (دیوبندی، بریلوی، سلفی، حنفی، شافعی، مالکی، حنبلی فلٹرز)، AI خلاصہ، اور 76 فتاویٰ سائٹس پر 4 چھوٹے آئیکنز سے ایک کلک میں صاف واٹس ایپ کاپی (سوال، جواب، دونوں، یا لنک آن/آف)!
+مکمل طور پر مفت، بغیر اشتہارات، اور صرف ~211 KB فل اسکرین اینڈرائیڈ ایپ!
 
-📲 Download Android APK (Fullscreen, Built-in WhatsApp Copy Tool):
+📲 Download Android APK (Fullscreen, Built-in Copy Icons):
 https://github.com/yasinULLAH/yasin-search/releases/latest
 
 ✅ Open / Install Web App (PWA):
 https://yasinullah.github.io/yasin-search/
 
-📋 Standalone UserScript (Tampermonkey, 76 fatwa sites):
+🖥️ Standalone UserScript (Tampermonkey, 76 fatwa sites):
 https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
 
 Built for Ulama, Tulaba & the general public. Share as Sadaqah Jariyah! 🤲
