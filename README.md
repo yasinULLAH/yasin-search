@@ -1,18 +1,41 @@
 # Yasin Islamic Search
 
-Single-file HTML app for searching Islamic Q&A and Fatawa websites through Google, using `site:` filters joined with `|` (OR), plus an AI Summary research prompt launcher for Google AI Mode (Gemini), Perplexity, and ChatGPT. It is also an installable offline-capable PWA.
+[![Live App](https://img.shields.io/badge/Live_App-yasinullah.github.io-047857?style=flat-square&logo=githubpages&logoColor=white)](https://yasinullah.github.io/yasin-search/)
+[![PWA](https://img.shields.io/badge/PWA-Installable_&_Offline-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://yasinullah.github.io/yasin-search/)
+[![HTML](https://img.shields.io/badge/Single--File-HTML_App-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
+
+A single-file, mobile-first Islamic fatwa search PWA. Search **70+ authentic Sunni Islamic sources** through Google with `site:` filters joined by `|` (OR), scope results by **sect, madhab, and Darul Ifta**, and generate a **sect-locked AI research prompt** for Google AI Mode (Gemini), Perplexity, and ChatGPT.
+
+## Live App
+
+**https://yasinullah.github.io/yasin-search/**
+
+Open the link in Chrome/Edge (HTTPS) and tap **Install App** to install it as a standalone offline-capable app.
+
+## Features
+
+- **Multi-site Google Search** — search up to 70 verified Sunni sources in batched `site:` queries (32-word Google limit guard with configurable batch size).
+- **Sect / Madhab / Source Scoping** — quick packs (Classic 17, All Sunni, Deobandi, Barelvi, Salafi, etc.) plus a searchable Sources Directory and custom sites/presets.
+- **AI Summary Launcher** — builds a strict, sect-scoped research prompt with selected source URLs, then launches **Google AI Mode**, **Perplexity**, or **ChatGPT**, or copies the prompt for Gemini paste mode.
+- **Normal Google Search** — unrestricted Google search in one click.
+- **Hubs & Guide** — IslamQA.org and Darulifta.info sub-hub browsers plus corpus statistics.
+- **History & Bookmarks** — grouped, deduplicated recent searches with per-action re-run, saved queries, presets, and JSON backup/restore.
+- **Urdu / Arabic / English input** — auto RTL/LTR detection, voice input, and an on-screen Fiqh keypad.
+- **Installable PWA** — offline caching via service worker, install prompts, and iOS/Android/desktop install guidance.
+- **Zero backend** — all data stays locally in `localStorage`; no account, no tracking, no API keys.
 
 ## Files
 
 - `index.html` — main application (search, sources directory, hubs, history/saved, settings, AI launcher, PWA install UI)
 - `fatwa_websites_directory.json` — reference directory of Islamic fatwa websites
 - `build pwa make html app offline and installable yasin best working re-run this for updates best for html only Yasin best.pyw` — PWA builder (icons, manifest, service worker, offline page, version bump)
+- `CLIENT-README.md`, `FEATURES-REPORT.md` — detailed client documentation and feature report
 
 Generated PWA files (do not edit by hand): `manifest.json`, `sw.js`, `pwa-register.js`, `offline.html`, `version.json`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`.
 
 ## Usage
 
-Open `index.html` in a browser, enter a query, then use one of:
+Open the [live app](https://yasinullah.github.io/yasin-search/) (or `index.html` locally), enter a query, then use one of:
 
 - **Search N Sites on Google** — restricted `site:` search across selected sources
 - **Google AI Summary + Sources** — builds the sect-scoped fatwa research prompt and offers direct Google AI launch or copy-and-paste Gemini mode
@@ -26,7 +49,15 @@ The PWA is built with the bundled `.pyw` script. After changing `index.html` or 
 
 - bump `version.json` and `sw.js` so installed clients receive the update,
 - refresh the precache file list, icons, manifest, offline page, and `pwa-register.js`,
-- preserve your custom `manifest.json` branding on future rebuilds,
+- preserve the custom `manifest.json` branding on future rebuilds,
 - inject the manifest and service-worker registration tags into `index.html` once.
 
-Note: install prompts and service workers require **HTTPS** or **localhost**. On plain HTTP only the manual install guide is shown.
+> **Note:** Install prompts and service workers require **HTTPS** or **localhost**. On plain HTTP, the app shows the manual install guide instead.
+
+## Tech Stack
+
+Plain HTML + Tailwind CSS (CDN) + vanilla JavaScript. No framework, no build step, no server. Icons via Lucide, fonts via Google Fonts (with local PWA caching).
+
+## Author
+
+**Yasin Ullah** — [GitHub @yasinULLAH](https://github.com/yasinULLAH)
