@@ -677,18 +677,18 @@
             <!-- Quick Launch to Other Free / Generous AI & Search Engines (sect-locked prompt) -->
             <div class="space-y-1.5">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Quick Launch (AI &amp; Search Engines)</div>
-              <div class="text-[11px]" style="color: var(--text-muted);">Free models only. Where a site cannot read a prompt from the link, the prompt is copied for you and the chat opens.</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Free models only. Where a site cannot read a prompt from the link, the prompt is copied first and a paste confirmation is shown before opening the chat.</div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" id="mainLaunchChatGptBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="message-square-text" class="w-3.5 h-3.5"></i><span>ChatGPT</span></button>
                 <button type="button" id="mainLaunchPerplexityBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="compass" class="w-3.5 h-3.5"></i><span>Perplexity</span></button>
-                <button type="button" id="mainLaunchCopilotBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Copilot ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="bot" class="w-3.5 h-3.5"></i><span>Copilot</span></button>
+                <button type="button" id="mainLaunchCopilotBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Copilot ignores URL prompts — copies prompt and shows paste confirmation before opening"><i data-lucide="bot" class="w-3.5 h-3.5"></i><span>Copilot</span></button>
                 <button type="button" id="mainLaunchYoucomBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>You.com</span></button>
                 <button type="button" id="mainLaunchPhindBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="code-2" class="w-3.5 h-3.5"></i><span>Phind</span></button>
                 <button type="button" id="mainLaunchClaudeBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Claude</span></button>
                 <button type="button" id="mainLaunchGrokBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5"></i><span>Grok</span></button>
                 <button type="button" id="mainLaunchMistralBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="wind" class="w-3.5 h-3.5"></i><span>Mistral</span></button>
-                <button type="button" id="mainLaunchDeepseekBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="DeepSeek ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="brain" class="w-3.5 h-3.5"></i><span>DeepSeek</span></button>
-                <button type="button" id="mainLaunchHuggingchatBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="HuggingChat ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span>HuggingChat</span></button>
+                <button type="button" id="mainLaunchDeepseekBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="DeepSeek ignores URL prompts — copies prompt and shows paste confirmation before opening"><i data-lucide="brain" class="w-3.5 h-3.5"></i><span>DeepSeek</span></button>
+                <button type="button" id="mainLaunchHuggingchatBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="HuggingChat ignores URL prompts — copies prompt and shows paste confirmation before opening"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span>HuggingChat</span></button>
               </div>
             </div>
 
@@ -696,8 +696,8 @@
             <div class="space-y-1.5">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Quick Launch (Chinese AI &amp; Search — free)</div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" id="mainLaunchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Qwen ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
-                <button type="button" id="mainLaunchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Kimi ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
+                <button type="button" id="mainLaunchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Qwen ignores URL prompts — copies prompt and shows paste confirmation before opening"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
+                <button type="button" id="mainLaunchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Kimi ignores URL prompts — copies prompt and shows paste confirmation before opening"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
                 <button type="button" id="mainNormalBaiduBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>Baidu</span></button>
                 <button type="button" id="mainNormalSogouBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>Sogou</span></button>
                 <button type="button" id="mainNormalSo360Btn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>360</span></button>
@@ -995,8 +995,8 @@
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Chinese AI &amp; Search Engines (free tiers only)</div>
               <div class="text-[11px]" style="color: var(--text-muted);">Sect-locked prompt launch (prompt is copied, no URL prompt support):</div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" id="launchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Qwen ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
-                <button type="button" id="launchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Kimi ignores URL prompts — the prompt is copied and the chat opens"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
+                <button type="button" id="launchQwenBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Qwen ignores URL prompts — copies prompt and shows paste confirmation before opening"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Qwen</span></button>
+                <button type="button" id="launchKimiBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1" title="Kimi ignores URL prompts — copies prompt and shows paste confirmation before opening"><i data-lucide="moon" class="w-3.5 h-3.5"></i><span>Kimi</span></button>
               </div>
               <div class="text-[11px] mt-1" style="color: var(--text-muted);">Chinese search engines (normal):</div>
               <div class="flex flex-wrap gap-1.5">
@@ -1265,6 +1265,15 @@
                 </div>
 
                 <div class="space-y-1.5">
+                  <label for="copyLaunchPrefSelect" class="text-xs font-bold" style="color: var(--text-muted);">Copy-Only AI Sites (Qwen, Kimi, DeepSeek, Copilot)</label>
+                  <select id="copyLaunchPrefSelect" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                    <option value="ask">Show Copy Confirmation Before Opening (Recommended)</option>
+                    <option value="direct">Copy &amp; Open Immediately (Skip Confirmation)</option>
+                  </select>
+                  <p class="text-[11px]" style="color: var(--text-muted);">Sites that ignore URL prompts copy your prompt first. Keep confirmation on so you see paste instructions before the new tab opens.</p>
+                </div>
+
+                <div class="space-y-1.5">
                   <div class="flex items-center justify-between">
                     <label for="batchSizeSlider" class="text-xs font-bold" style="color: var(--text-muted);">Max Sites per Google Query Batch</label>
                     <span id="batchSizeValue" class="text-xs font-extrabold" style="color: var(--accent);">20 sites</span>
@@ -1513,6 +1522,60 @@
     </div>
   </div>
 
+  <!-- Copy & Open AI Chat Modal (for sites that ignore URL prompts) -->
+  <div id="copyLaunchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
+    <div class="surface-card modal-sheet w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold flex items-center gap-1.5" style="color: var(--accent);">
+          <i data-lucide="copy" class="w-4 h-4 shrink-0"></i>
+          <span id="copyLaunchTitle">Prompt Copied — Open Chat</span>
+        </h3>
+        <button type="button" data-close-modal="copyLaunchModal" class="p-2 -mr-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="copyLaunchStatusBanner" class="rounded-xl p-3.5 text-xs space-y-1.5"></div>
+
+      <div id="copyLaunchTimerRow" class="hidden subtle-box rounded-xl px-3.5 py-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span id="copyLaunchTimerText" class="font-bold" style="color: var(--text-secondary);">Opening automatically in 4s&hellip;</span>
+          <button type="button" id="copyLaunchPauseBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0">Pause</button>
+        </div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-surface); border: 1px solid var(--border-color);">
+          <div id="copyLaunchTimerBar" class="h-full rounded-full" style="width: 100%; background-color: var(--accent); transition: width 60ms linear;"></div>
+        </div>
+      </div>
+
+      <div class="subtle-box rounded-xl p-3 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-muted);">Copied Prompt Preview</span>
+          <button type="button" id="copyLaunchRecopyBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1">
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span>Copy Again</span>
+          </button>
+        </div>
+        <div id="copyLaunchPromptPreview" class="text-[11px] font-mono whitespace-pre-wrap break-words leading-relaxed max-h-32 overflow-y-auto select-all" style="color: var(--text-secondary);"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button type="button" id="copyLaunchOpenBtn" class="btn-primary touch-btn w-full py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+          <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+          <span id="copyLaunchOpenLabel">Open Chat</span>
+        </button>
+
+        <label for="copyLaunchRememberChoice" class="subtle-box rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" id="copyLaunchRememberChoice" class="mt-0.5 w-4 h-4 rounded accent-emerald-700 shrink-0">
+          <span class="flex flex-col">
+            <span class="text-xs font-bold" style="color: var(--text-primary);">Don&apos;t show this again (copy &amp; open directly)</span>
+            <span class="text-[11px]" style="color: var(--text-muted);">You can re-enable this confirmation anytime in Settings.</span>
+          </span>
+        </label>
+      </div>
+    </div>
+  </div>
+
   <!-- Confirm Reset Modal -->
   <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
     <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
@@ -1659,6 +1722,7 @@
         normalEngine: 'google',
         launchMode: 'tab',
         geminiLaunchPref: 'ask',
+        copyLaunchPref: 'ask',
         batchSize: 20,
         theme: 'emerald',
         arabicFont: "'Noto Naskh Arabic', 'IBM Plex Sans Arabic', sans-serif",
@@ -1675,6 +1739,12 @@
       let isListening = false;
       let deferredInstallPrompt = null;
       let pwaInstalledThisSession = false;
+      let pendingCopyLaunch = null;
+      let copyLaunchTimerId = null;
+      let copyLaunchEndAt = 0;
+      let copyLaunchRemainingMs = 0;
+      let copyLaunchPaused = false;
+      const COPY_LAUNCH_AUTO_MS = 4000;
 
       function loadState() {
         try {
@@ -1690,6 +1760,7 @@
           if (!Array.isArray(merged.bookmarks)) merged.bookmarks = [];
           merged.batchSize = Math.min(28, Math.max(10, Number(merged.batchSize) || 20));
           if (!['ask', 'direct', 'paste', 'normal'].includes(merged.geminiLaunchPref)) merged.geminiLaunchPref = 'ask';
+          if (!['ask', 'direct'].includes(merged.copyLaunchPref)) merged.copyLaunchPref = 'ask';
           const validEngines = ['google','brave','ddg','bing','startpage','ecosia','qwant','mojeek','swisscows','yandex','baidu','sogou','so360','shenma','chatgpt','perplexity','copilot','youcom','phind','claude','grok','mistral','deepseek','huggingchat','qwen','kimi'];
           if (!validEngines.includes(merged.normalEngine)) merged.normalEngine = 'google';
           if (!validEngines.includes(merged.engine)) merged.engine = 'google';
@@ -2044,17 +2115,18 @@
           return;
         }
 
-        recordAiLaunch(q, `${target.label} (${getScopeDescription()})`, 'ai_' + platform, platform);
+        const onRecord = () => recordAiLaunch(q, `${target.label} (${getScopeDescription()})`, 'ai_' + platform, platform);
 
         if (target.mode === 'url') {
+          onRecord();
           const prompt = buildAiPrompt(q, true);
           launchUrl(target.url(encodeURIComponent(prompt)));
           showToast(`Opened ${target.label} with sect-locked prompt`);
           return;
         }
 
-        // Site ignores URL prompts: copy the full prompt, then open the chat.
-        copyPromptThenOpenChat(buildAiPrompt(q, false), target.label, target.url());
+        // Site ignores URL prompts: copy the full prompt and show confirmation before opening the chat.
+        copyPromptThenOpenChat(buildAiPrompt(q, false), target.label, target.url(), onRecord);
       }
 
       // Free AI chat sites only. 'url' = the site reads the prompt from the link.
@@ -2074,26 +2146,230 @@
         kimi: { label: 'Kimi (月之暗面)', mode: 'copy', url: () => 'https://kimi.moonshot.cn/' }
       };
 
-      // Copy the prompt without waiting on Chrome's clipboard permission prompt,
-      // then open the chat. A self-dismissing toast tells the user what to do next.
-      function copyPromptThenOpenChat(promptText, label, chatUrl) {
-        let copied = copyTextSync(promptText);
-        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-          // Chrome may ask for clipboard access here. Start the copy and open the
-          // chat in the same click; do not block on the permission answer.
-          navigator.clipboard.writeText(promptText).catch(() => {});
-          copied = true;
+      function setCopyLaunchStatus(status, label, isRecopy) {
+        const banner = document.getElementById('copyLaunchStatusBanner');
+        if (!banner) return;
+        const pasteHint = isCompactOrTouch()
+          ? '<strong>long-press &rarr; Paste</strong>'
+          : '<strong>Ctrl + V</strong> (or <strong>Cmd + V</strong> on Mac)';
+        if (status === 'copied') {
+          banner.style.backgroundColor = 'var(--accent-soft)';
+          banner.style.color = 'var(--accent-text)';
+          banner.style.border = '1.5px solid var(--accent)';
+          banner.innerHTML = `
+            <div class="font-extrabold text-sm flex items-center gap-1.5">
+              <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+              <span>${isRecopy ? 'Prompt copied again!' : 'Prompt copied to clipboard!'}</span>
+            </div>
+            <p class="leading-relaxed">${escapeHtml(label)} does not read prompts from links. Once it opens, click the message box, paste with ${pasteHint}, and press <strong>Send</strong>.</p>
+          `;
+        } else if (status === 'copying') {
+          banner.style.backgroundColor = 'var(--bg-subtle)';
+          banner.style.color = 'var(--text-primary)';
+          banner.style.border = '1.5px solid var(--border-strong)';
+          banner.innerHTML = `
+            <div class="font-extrabold text-sm">Copying prompt to clipboard&hellip;</div>
+            <p class="leading-relaxed">If your browser asks for clipboard access, tap <strong>Allow</strong>, then click <strong>Open ${escapeHtml(label)}</strong> below.</p>
+          `;
+        } else {
+          banner.style.backgroundColor = 'var(--warn-soft)';
+          banner.style.color = 'var(--warn)';
+          banner.style.border = '1.5px solid var(--warn)';
+          banner.innerHTML = `
+            <div class="font-extrabold text-sm flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+              <span>Could not copy automatically</span>
+            </div>
+            <p class="leading-relaxed">Tap <strong>Copy Again</strong> (or select the prompt below), then click <strong>Open ${escapeHtml(label)}</strong>, paste with ${pasteHint}, and send.</p>
+          `;
         }
-        // Show the message first, then open the chat, so the hint is painted
-        // before this tab goes to the background.
-        showToast(
-          copied
-            ? `Prompt copied — in ${label}, click the message box and paste (Ctrl+V, or long-press → Paste), then send. If Chrome asked for clipboard access, tap Allow.`
-            : `Could not copy the prompt. In ${label}, use Copy Prompt, then paste it and send.`,
-          copied ? 'success' : 'warn',
-          8000
-        );
-        launchUrl(chatUrl);
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function stopCopyLaunchCountdown() {
+        if (copyLaunchTimerId) {
+          clearInterval(copyLaunchTimerId);
+          copyLaunchTimerId = null;
+        }
+      }
+
+      function resetCopyLaunchTimerUi() {
+        stopCopyLaunchCountdown();
+        copyLaunchPaused = false;
+        copyLaunchRemainingMs = 0;
+        const timerRow = document.getElementById('copyLaunchTimerRow');
+        const timerText = document.getElementById('copyLaunchTimerText');
+        const timerBar = document.getElementById('copyLaunchTimerBar');
+        const pauseBtn = document.getElementById('copyLaunchPauseBtn');
+        if (timerRow) timerRow.classList.add('hidden');
+        if (timerText) timerText.style.color = 'var(--text-secondary)';
+        if (timerBar) timerBar.style.width = '100%';
+        if (pauseBtn) {
+          pauseBtn.classList.remove('hidden');
+          pauseBtn.textContent = 'Pause';
+        }
+      }
+
+      function updateCopyLaunchCountdownUi() {
+        if (!pendingCopyLaunch) return;
+        const { label } = pendingCopyLaunch;
+        const sec = Math.max(1, Math.ceil(copyLaunchRemainingMs / 1000));
+        const pct = Math.max(0, Math.min(100, (copyLaunchRemainingMs / COPY_LAUNCH_AUTO_MS) * 100));
+        const timerText = document.getElementById('copyLaunchTimerText');
+        const timerBar = document.getElementById('copyLaunchTimerBar');
+        const openLabelEl = document.getElementById('copyLaunchOpenLabel');
+        if (timerBar) timerBar.style.width = `${pct.toFixed(1)}%`;
+        if (timerText) {
+          timerText.style.color = 'var(--text-secondary)';
+          timerText.textContent = copyLaunchPaused
+            ? `Auto-open paused (${sec}s left)`
+            : `Opening ${label} automatically in ${sec}s…`;
+        }
+        if (openLabelEl) {
+          openLabelEl.textContent = copyLaunchPaused
+            ? `Open ${label}`
+            : `Open ${label} Now (${sec}s)`;
+        }
+      }
+
+      function pauseCopyLaunchCountdown() {
+        if (!pendingCopyLaunch || copyLaunchPaused || !copyLaunchTimerId) return;
+        copyLaunchRemainingMs = Math.max(1000, copyLaunchEndAt - Date.now());
+        stopCopyLaunchCountdown();
+        copyLaunchPaused = true;
+        const pauseBtn = document.getElementById('copyLaunchPauseBtn');
+        if (pauseBtn) pauseBtn.textContent = 'Resume';
+        updateCopyLaunchCountdownUi();
+      }
+
+      function startCopyLaunchCountdown(ms) {
+        if (!pendingCopyLaunch) return;
+        stopCopyLaunchCountdown();
+        copyLaunchPaused = false;
+        copyLaunchRemainingMs = typeof ms === 'number' && ms > 0 ? ms : COPY_LAUNCH_AUTO_MS;
+        copyLaunchEndAt = Date.now() + copyLaunchRemainingMs;
+
+        const timerRow = document.getElementById('copyLaunchTimerRow');
+        const pauseBtn = document.getElementById('copyLaunchPauseBtn');
+        if (timerRow) timerRow.classList.remove('hidden');
+        if (pauseBtn) {
+          pauseBtn.classList.remove('hidden');
+          pauseBtn.textContent = 'Pause';
+        }
+        updateCopyLaunchCountdownUi();
+
+        copyLaunchTimerId = setInterval(() => {
+          if (!pendingCopyLaunch) {
+            stopCopyLaunchCountdown();
+            return;
+          }
+          const rem = Math.max(0, copyLaunchEndAt - Date.now());
+          copyLaunchRemainingMs = rem;
+          if (rem <= 0) {
+            performCopyLaunchOpen(true);
+            return;
+          }
+          updateCopyLaunchCountdownUi();
+        }, 50);
+      }
+
+      function performCopyLaunchOpen(isAuto) {
+        if (!pendingCopyLaunch) return;
+        stopCopyLaunchCountdown();
+        const { url, label, onOpen } = pendingCopyLaunch;
+        const rememberEl = document.getElementById('copyLaunchRememberChoice');
+        if (rememberEl && rememberEl.checked) {
+          state.copyLaunchPref = 'direct';
+          saveState();
+          const sel = document.getElementById('copyLaunchPrefSelect');
+          if (sel) sel.value = 'direct';
+          rememberEl.checked = false;
+        }
+
+        const win = tryLaunchUrl(url);
+        if (win) {
+          if (typeof onOpen === 'function') onOpen();
+          closeModal('copyLaunchModal');
+          return;
+        }
+
+        if (isAuto) {
+          const timerRow = document.getElementById('copyLaunchTimerRow');
+          const timerText = document.getElementById('copyLaunchTimerText');
+          const timerBar = document.getElementById('copyLaunchTimerBar');
+          const pauseBtn = document.getElementById('copyLaunchPauseBtn');
+          const openLabelEl = document.getElementById('copyLaunchOpenLabel');
+          if (timerRow) timerRow.classList.remove('hidden');
+          if (timerBar) timerBar.style.width = '0%';
+          if (timerText) {
+            timerText.textContent = `Auto-open was blocked by your browser — tap Open ${label} below.`;
+            timerText.style.color = 'var(--warn)';
+          }
+          if (pauseBtn) pauseBtn.classList.add('hidden');
+          if (openLabelEl) openLabelEl.textContent = `Open ${label}`;
+          return;
+        }
+
+        if (typeof onOpen === 'function') onOpen();
+        closeModal('copyLaunchModal');
+        showFallbackModal(url, `Open ${label}`, `Your browser blocked the automatic window. Tap below to open ${label}, then paste your prompt:`, `Open ${label} in New Tab`);
+      }
+
+      // Copy the prompt first, then show an on-screen confirmation modal with a
+      // smooth countdown before auto-closing and opening the external chat.
+      function copyPromptThenOpenChat(promptText, label, chatUrl, onOpen) {
+        const copiedSync = copyTextSync(promptText);
+
+        if (state.copyLaunchPref === 'direct') {
+          if (!copiedSync && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(promptText).catch(() => {});
+          }
+          if (typeof onOpen === 'function') onOpen();
+          launchUrl(chatUrl);
+          return;
+        }
+
+        resetCopyLaunchTimerUi();
+        const launchToken = { prompt: promptText, label, url: chatUrl, onOpen };
+        pendingCopyLaunch = launchToken;
+        const titleEl = document.getElementById('copyLaunchTitle');
+        const previewEl = document.getElementById('copyLaunchPromptPreview');
+        const openLabelEl = document.getElementById('copyLaunchOpenLabel');
+        const rememberEl = document.getElementById('copyLaunchRememberChoice');
+        if (titleEl) titleEl.textContent = `Open ${label}`;
+        if (previewEl) previewEl.textContent = promptText;
+        if (openLabelEl) openLabelEl.textContent = `Open ${label}`;
+        if (rememberEl) rememberEl.checked = false;
+
+        if (copiedSync) {
+          setCopyLaunchStatus('copied', label, false);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          setCopyLaunchStatus('copying', label, false);
+          navigator.clipboard.writeText(promptText).then(
+            () => {
+              if (pendingCopyLaunch !== launchToken) return;
+              setCopyLaunchStatus('copied', label, false);
+              startCopyLaunchCountdown();
+            },
+            () => {
+              if (pendingCopyLaunch !== launchToken) return;
+              setCopyLaunchStatus('failed', label, false);
+            }
+          );
+        } else {
+          setCopyLaunchStatus('failed', label, false);
+        }
+
+        openModal('copyLaunchModal');
+        if (copiedSync) {
+          startCopyLaunchCountdown();
+        }
+        if (!isCompactOrTouch()) {
+          const openBtn = document.getElementById('copyLaunchOpenBtn');
+          if (openBtn) {
+            try { openBtn.focus({ preventScroll: true }); } catch (e) {}
+          }
+        }
       }
 
       // Option 1: open Google AI Mode with URL prompt (Gemini may show its consent screen)
@@ -2183,7 +2459,7 @@
         const engine = (AI_LAUNCH_TARGETS[requestedEngine] || knownSearchEngines.includes(requestedEngine)) ? requestedEngine : 'google';
         const aiTarget = AI_LAUNCH_TARGETS[engine];
 
-        pushHistoryEntry({
+        const onRecord = () => pushHistoryEntry({
           id: 'h_' + Date.now(),
           query: q,
           siteCount: 0,
@@ -2195,17 +2471,19 @@
         });
 
         // AI chat engines: plain query, no sect lock. URL-prompt sites get the
-        // query in the link; the rest get a copied query and an open chat.
+        // query in the link; the rest copy the query and show confirmation before opening.
         if (aiTarget) {
           if (aiTarget.mode === 'url') {
+            onRecord();
             launchUrl(aiTarget.url(encodeURIComponent(q)));
             showToast(`Opened normal ${aiTarget.label} search (no restrictions)`);
           } else {
-            copyPromptThenOpenChat(q, aiTarget.label, aiTarget.url());
+            copyPromptThenOpenChat(q, aiTarget.label, aiTarget.url(), onRecord);
           }
           return;
         }
 
+        onRecord();
         launchUrl(buildEngineUrlFor(engine, q));
         showToast(`Opened normal ${getEngineName(engine)} search (no restrictions)`);
       }
@@ -2339,35 +2617,11 @@
         el.textContent = message;
         container.appendChild(el);
 
-        const shownFor = duration || 2800;
-        let hideTimer = null;
-        const removeToast = () => {
-          clearTimeout(hideTimer);
-          document.removeEventListener('visibilitychange', onVisibility);
-          window.removeEventListener('focus', onFocus);
+        setTimeout(() => {
           el.style.opacity = '0';
           el.style.transition = 'opacity 0.2s ease';
           setTimeout(() => el.remove(), 220);
-        };
-        const restartTimer = () => {
-          clearTimeout(hideTimer);
-          hideTimer = setTimeout(removeToast, shownFor);
-        };
-        // Hold the timer while this tab is in the background. A launch opens a new
-        // tab, so the message must still be readable when the user comes back.
-        function onVisibility() {
-          if (document.hidden) {
-            clearTimeout(hideTimer);
-          } else {
-            restartTimer();
-          }
-        }
-        function onFocus() {
-          if (!document.hidden) restartTimer();
-        }
-        document.addEventListener('visibilitychange', onVisibility);
-        window.addEventListener('focus', onFocus);
-        restartTimer();
+        }, duration || 2800);
       }
 
       // Synchronous, permission-free copy (works inside a click gesture without
@@ -2445,9 +2699,8 @@
         openModal('launchFallbackModal');
       }
 
-      function launchUrl(url) {
+      function tryLaunchUrl(url) {
         const isTouchOrCompact = isCompactOrTouch();
-        let win = null;
         if (!isTouchOrCompact && state.launchMode === 'popup') {
           const w = Math.min(920, Math.max(520, window.screen.availWidth - 80));
           const h = Math.min(780, Math.max(520, window.screen.availHeight - 100));
@@ -2455,11 +2708,13 @@
           const screenTop = typeof window.screenY === 'number' ? window.screenY : 0;
           const left = Math.max(0, Math.round(screenLeft + (window.outerWidth - w) / 2));
           const top = Math.max(0, Math.round(screenTop + (window.outerHeight - h) / 2));
-          win = openExternal(url, `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
-        } else {
-          win = openExternal(url);
+          return openExternal(url, `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
         }
+        return openExternal(url);
+      }
 
+      function launchUrl(url) {
+        const win = tryLaunchUrl(url);
         if (!win) {
           showFallbackModal(url, 'Search Window Blocked', 'Your browser blocked the automatic pop-up window. Tap the button below to open your search directly:', 'Open Search in New Tab');
         }
@@ -2613,7 +2868,7 @@
         saveState();
       }
 
-      const MODAL_IDS = ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'pwaInstallModal', 'geminiLaunchModal', 'resetConfirmModal'];
+      const MODAL_IDS = ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'pwaInstallModal', 'geminiLaunchModal', 'copyLaunchModal', 'resetConfirmModal'];
 
       function syncModalBodyLock() {
         const anyOpen = MODAL_IDS.some(mid => {
@@ -2633,6 +2888,10 @@
       function closeModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
+        if (id === 'copyLaunchModal') {
+          resetCopyLaunchTimerUi();
+          pendingCopyLaunch = null;
+        }
         syncModalBodyLock();
       }
 
@@ -3750,6 +4009,45 @@
           executeNormalGoogleSearch();
           if (saved) showToast('Saved default — change anytime in Settings');
         });
+        document.getElementById('copyLaunchOpenBtn').addEventListener('click', () => {
+          performCopyLaunchOpen(false);
+        });
+        document.getElementById('copyLaunchPauseBtn').addEventListener('click', () => {
+          if (!pendingCopyLaunch) return;
+          if (copyLaunchPaused) {
+            startCopyLaunchCountdown(Math.max(2000, copyLaunchRemainingMs));
+          } else {
+            pauseCopyLaunchCountdown();
+          }
+        });
+        document.getElementById('copyLaunchPromptPreview').addEventListener('pointerdown', () => {
+          pauseCopyLaunchCountdown();
+        });
+        document.getElementById('copyLaunchRecopyBtn').addEventListener('click', () => {
+          if (!pendingCopyLaunch) return;
+          const { prompt, label } = pendingCopyLaunch;
+          const wasPaused = copyLaunchPaused;
+          if (copyTextSync(prompt)) {
+            setCopyLaunchStatus('copied', label, true);
+            if (!wasPaused) startCopyLaunchCountdown();
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            const token = pendingCopyLaunch;
+            setCopyLaunchStatus('copying', label, true);
+            navigator.clipboard.writeText(prompt).then(
+              () => {
+                if (pendingCopyLaunch !== token) return;
+                setCopyLaunchStatus('copied', label, true);
+                if (!wasPaused) startCopyLaunchCountdown();
+              },
+              () => {
+                if (pendingCopyLaunch !== token) return;
+                setCopyLaunchStatus('failed', label, true);
+              }
+            );
+          } else {
+            setCopyLaunchStatus('failed', label, true);
+          }
+        });
         document.getElementById('changeGeminiLaunchPrefBtn').addEventListener('click', () => {
           switchTab('settings');
           const sel = document.getElementById('geminiLaunchPrefSelect');
@@ -4130,6 +4428,16 @@
           showToast(`Gemini prompt: ${getGeminiPrefLabel(state.geminiLaunchPref)}`);
         });
 
+        const copyPrefSelect = document.getElementById('copyLaunchPrefSelect');
+        if (copyPrefSelect) {
+          copyPrefSelect.value = state.copyLaunchPref || 'ask';
+          copyPrefSelect.addEventListener('change', () => {
+            state.copyLaunchPref = copyPrefSelect.value;
+            saveState();
+            showToast(state.copyLaunchPref === 'direct' ? 'Copy-only AI sites will open immediately' : 'Copy confirmation enabled');
+          });
+        }
+
         const bsSlider = document.getElementById('batchSizeSlider');
         const bsVal = document.getElementById('batchSizeValue');
         bsSlider.value = String(state.batchSize);
@@ -4149,6 +4457,8 @@
           document.getElementById('arabicFontSelect').value = state.arabicFont;
           document.getElementById('launchModeSelect').value = state.launchMode;
           updateGeminiLaunchPrefUI();
+          const copyPrefReset = document.getElementById('copyLaunchPrefSelect');
+          if (copyPrefReset) copyPrefReset.value = state.copyLaunchPref;
           document.getElementById('batchSizeSlider').value = String(state.batchSize);
           document.getElementById('batchSizeValue').textContent = `${state.batchSize} sites`;
           document.getElementById('exactPhraseToggle').checked = false;
@@ -4184,17 +4494,19 @@
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
         });
-        ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'pwaInstallModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(id => {
+        MODAL_IDS.forEach(id => {
           const m = document.getElementById(id);
-          m.addEventListener('click', (e) => {
-            if (e.target === m) closeModal(id);
-          });
+          if (m) {
+            m.addEventListener('click', (e) => {
+              if (e.target === m) closeModal(id);
+            });
+          }
         });
 
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'pwaInstallModal', 'geminiLaunchModal', 'resetConfirmModal'].forEach(closeModal);
+            MODAL_IDS.forEach(closeModal);
             return;
           }
           const tag = (e.target && e.target.tagName) || '';
