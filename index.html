@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#047857">
   <meta name="description" content="Yasin Islamic Search — Mobile-first Sunni Fatawa, Q&A, Quran & Hadith multi-site search & Google AI Summary prompt engine covering 70+ authentic Islamic sources and 887,874+ indexed records.">
   <title>Yasin Islamic Search — Sunni Fatawa &amp; AI Summary Engine</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047857'/%3E%3Cpath d='M32 14l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z' fill='%23ffffff' opacity='0.95'/%3E%3C/svg%3E">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='40%25' cy='35%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%23022C22'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23FDE68A' stroke-width='2.2'%3E%3Crect x='17' y='17' width='30' height='30' rx='3'/%3E%3Crect x='17' y='17' width='30' height='30' rx='3' transform='rotate(45 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='12' fill='%23044E3B' stroke='%23F59E0B' stroke-width='2.5'/%3E%3Cpath d='M25 30c2.5-1.5 5-.8 7 1 2-1.8 4.5-2.5 7-1v7c-2.5-1.2-5-.6-7 1-2-1.6-4.5-2.2-7-1v-7z' fill='none' stroke='%23FEF3C7' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cline x1='41' y1='41' x2='52' y2='52' stroke='%23F59E0B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -198,7 +199,33 @@
     }
     .input-field::placeholder { color: var(--text-muted); opacity: 0.85; }
 
-    /* Mobile fixed bottom tab bar (top header is intentionally NON-sticky) */
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    button, a, input, select, label {
+      touch-action: manipulation;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .app-header {
+      padding-top: max(0.875rem, var(--safe-top));
+    }
+
+    .brand-icon-img {
+      object-fit: cover;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.22);
+    }
+
+    /* Mobile & Tablet fixed bottom tab bar (top header is intentionally NON-sticky) */
     .mobile-bottom-nav {
       position: fixed;
       bottom: 0;
@@ -207,13 +234,30 @@
       z-index: 40;
       background-color: var(--bg-surface);
       border-top: 1.5px solid var(--border-color);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      padding-top: 0.375rem;
+      padding-left: max(0.25rem, var(--safe-left));
+      padding-right: max(0.25rem, var(--safe-right));
+      padding-bottom: calc(0.45rem + var(--safe-bottom));
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.09);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .mobile-bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      max-width: 640px;
+      margin: 0 auto;
+      gap: 2px;
     }
 
     .nav-item {
       color: var(--text-muted);
-      transition: color 0.15s ease;
+      transition: color 0.15s ease, transform 0.1s ease;
+      min-height: 48px;
+    }
+    .nav-item:active {
+      transform: scale(0.95);
     }
     .nav-item.active {
       color: var(--accent);
@@ -248,7 +292,108 @@
 
     .modal-backdrop {
       background-color: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(2px);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .modal-sheet {
+      max-height: 90dvh;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .sheet-handle {
+      width: 2.5rem;
+      height: 0.25rem;
+      border-radius: 9999px;
+      background-color: var(--border-strong);
+      margin: -0.25rem auto 0.5rem;
+      opacity: 0.7;
+    }
+
+    /* Mobile & Tablet refinements (< 1024px) while leaving Desktop (>= 1024px) untouched */
+    @media (max-width: 1023px) {
+      main.app-main {
+        padding-bottom: calc(6rem + var(--safe-bottom)) !important;
+      }
+
+      #toastContainer {
+        bottom: calc(5.25rem + var(--safe-bottom)) !important;
+      }
+
+      /* Prevent iOS Safari auto-zoom on form controls (< 16px triggers zoom) */
+      .input-field,
+      select.input-field,
+      input.input-field {
+        font-size: 16px !important;
+      }
+
+      #searchInput {
+        font-size: 1.125rem !important;
+      }
+
+      /* Comfortable touch targets across mobile & tablet */
+      .touch-btn {
+        min-height: 40px;
+      }
+
+      .chip {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .remove-active-site {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        min-height: 24px;
+        margin-right: -4px;
+        border-radius: 6px;
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .source-card-interactive {
+        cursor: pointer;
+      }
+      .source-card-interactive:active {
+        transform: scale(0.992);
+      }
+    }
+
+    @media (max-width: 639px) {
+      .modal-sheet {
+        padding-bottom: max(1.25rem, calc(1rem + var(--safe-bottom))) !important;
+      }
+
+      /* Horizontal scroll rail on phones so chips don't create a 3-screen vertical wall */
+      .mobile-chip-rail {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        padding-bottom: 0.25rem;
+        margin-left: -0.25rem;
+        margin-right: -0.25rem;
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+      }
+      .mobile-chip-rail > * {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+
+      .app-subtitle-mobile {
+        display: none;
+      }
+
+      .mobile-header-count-word {
+        display: none;
+      }
     }
 
     .toast-enter {
@@ -267,9 +412,7 @@
     <!-- Desktop Adaptive Navigation Rail (>= 1024px) -->
     <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 desktop-rail p-4 gap-5">
       <div class="flex items-center gap-3 px-2 pt-1">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent); color: #fff;">
-          <i data-lucide="book-open-check" class="w-5 h-5"></i>
-        </div>
+        <img src="./icon-192.png" alt="Yasin Islamic Search Logo" class="w-10 h-10 rounded-xl shrink-0 brand-icon-img">
         <div class="min-w-0">
           <div class="font-extrabold text-base leading-tight truncate">Yasin Search</div>
           <div class="text-xs font-medium truncate" style="color: var(--text-muted);">Sunni Fatawa &amp; AI Engine</div>
@@ -321,28 +464,26 @@
     </aside>
 
     <!-- Main Scrollable Viewport -->
-    <main class="flex-1 min-w-0 pb-24 lg:pb-10">
+    <main class="app-main flex-1 min-w-0 pb-24 lg:pb-10">
       <!-- Non-Sticky Top Header (scrolls cleanly out of view on mobile) -->
-      <header class="px-4 pt-4 pb-2 max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <header class="app-header px-3.5 sm:px-4 pt-3.5 pb-2 max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 lg:hidden" style="background-color: var(--accent); color: #fff;">
-            <i data-lucide="book-open-check" class="w-5 h-5"></i>
-          </div>
+          <img src="./icon-192.png" alt="Yasin Islamic Search Logo" class="w-10 h-10 rounded-xl shrink-0 lg:hidden brand-icon-img">
           <div class="min-w-0">
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight truncate">Yasin Islamic Search</h1>
-            <p class="text-xs font-medium truncate" style="color: var(--text-muted);">Sect-Filtered Fatawa Search &amp; Google AI Summary Engine</p>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">Yasin Islamic Search</h1>
+            <p class="app-subtitle-mobile text-xs font-medium truncate" style="color: var(--text-muted);">Sect-Filtered Fatawa Search &amp; Google AI Summary Engine</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button type="button" id="headerInstallPwaBtn" class="btn-primary px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5" title="Install Yasin Islamic Search as an app" aria-label="Install App">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <button type="button" id="headerInstallPwaBtn" class="btn-primary touch-btn px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 min-w-[40px]" title="Install Yasin Islamic Search as an app" aria-label="Install App">
+            <i data-lucide="download" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
             <span class="hidden sm:inline">Install App</span>
           </button>
-          <button type="button" id="headerSourcesPill" class="chip px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5" title="Manage active websites">
-            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <button type="button" id="headerSourcesPill" class="chip touch-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5" title="Manage active websites">
+            <i data-lucide="globe" class="w-3.5 h-3.5 shrink-0"></i>
             <span id="headerSourceCount">17 sites</span>
           </button>
-          <button type="button" id="headerThemeBtn" class="btn-secondary w-9 h-9 rounded-xl flex items-center justify-center" title="Switch Theme" aria-label="Switch Theme">
+          <button type="button" id="headerThemeBtn" class="btn-secondary touch-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center" title="Switch Theme" aria-label="Switch Theme">
             <i data-lucide="palette" class="w-4 h-4"></i>
           </button>
         </div>
@@ -358,16 +499,16 @@
                 Ask a Mas'alah or Search Fatawa
               </label>
               <div class="flex items-center gap-1.5">
-                <span id="dirIndicator" class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-soft); color: var(--accent-text);">RTL</span>
-                <button type="button" id="toggleKeyboardBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1" title="Toggle Urdu/Arabic Quick Keypad">
-                  <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+                <span id="dirIndicator" class="text-[11px] font-bold px-2 py-1 rounded-md" style="background-color: var(--accent-soft); color: var(--accent-text);">RTL</span>
+                <button type="button" id="toggleKeyboardBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" title="Toggle Urdu/Arabic Quick Keypad">
+                  <i data-lucide="keyboard" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
                   <span class="hidden sm:inline">Keypad</span>
                 </button>
-                <button type="button" id="voiceLangCycleBtn" class="btn-secondary px-2 py-1 rounded-lg text-xs font-bold" title="Tap to switch voice language (UR / AR / EN)">
+                <button type="button" id="voiceLangCycleBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold" title="Tap to switch voice language (UR / AR / EN)">
                   <span id="voiceLangLabel">UR</span>
                 </button>
-                <button type="button" id="voiceSearchBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1" title="Start Voice Input" aria-label="Start Voice Input">
-                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <button type="button" id="voiceSearchBtn" class="btn-secondary touch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" title="Start Voice Input" aria-label="Start Voice Input">
+                  <i data-lucide="mic" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
                 </button>
               </div>
             </div>
@@ -379,13 +520,14 @@
                 id="searchInput"
                 value="مسبوق"
                 autocomplete="off"
+                enterkeyhint="search"
                 placeholder="Type mas'alah in Urdu, Arabic, or English (e.g. مسبوق, Zakat on gold)..."
-                class="input-field font-arabic w-full rounded-xl px-4 py-3.5 text-lg sm:text-xl font-medium"
+                class="input-field font-arabic w-full rounded-xl py-3.5 text-lg sm:text-xl font-medium"
               >
               <button
                 type="button"
                 id="clearQueryBtn"
-                class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center hover:opacity-80"
+                class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center hover:opacity-80"
                 style="color: var(--text-muted);"
                 title="Clear search"
                 aria-label="Clear search"
@@ -418,16 +560,16 @@
             </div>
 
             <!-- Primary Action Row: Restricted Search + Google AI Summary + Normal Google -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <button type="button" id="mainSearchBtn" class="btn-primary py-3.5 px-3 rounded-xl font-bold text-sm sm:text-[13px] md:text-sm flex items-center justify-center gap-2 shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-1">
+              <button type="button" id="mainSearchBtn" class="btn-primary touch-btn sm:col-span-2 md:col-span-1 py-3.5 px-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
                 <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
                 <span id="mainSearchBtnLabel" class="truncate">Search 17 Sites on Google</span>
               </button>
-              <button type="button" id="mainAiSummaryBtn" class="btn-ai py-3.5 px-3 rounded-xl font-bold text-sm sm:text-[13px] md:text-sm flex items-center justify-center gap-2 shadow-sm">
+              <button type="button" id="mainAiSummaryBtn" class="btn-ai touch-btn py-3.5 px-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
                 <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
                 <span id="mainAiBtnLabel" class="truncate">Google AI Summary + Sources</span>
               </button>
-              <button type="button" id="mainNormalGoogleBtn" class="btn-secondary py-3.5 px-3 rounded-xl font-bold text-sm sm:text-[13px] md:text-sm flex items-center justify-center gap-2 shadow-sm" title="Unrestricted normal Google search (no site filters)">
+              <button type="button" id="mainNormalGoogleBtn" class="btn-secondary touch-btn py-3.5 px-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm" title="Unrestricted normal Google search (no site filters)">
                 <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
                 <span class="truncate">Normal Google Search</span>
               </button>
@@ -536,28 +678,28 @@
             <!-- Sect Pills -->
             <div class="space-y-1.5">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">1. Sect / Maslak</div>
-              <div id="sectScopeChips" class="flex flex-wrap gap-1.5"></div>
+              <div id="sectScopeChips" class="mobile-chip-rail flex flex-wrap gap-1.5 no-scrollbar"></div>
             </div>
 
             <!-- Madhab Pills -->
             <div class="space-y-1.5">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">2. Fiqh Madhab</div>
-              <div id="madhabScopeChips" class="flex flex-wrap gap-1.5"></div>
+              <div id="madhabScopeChips" class="mobile-chip-rail flex flex-wrap gap-1.5 no-scrollbar"></div>
             </div>
 
             <!-- Smart Presets -->
             <div class="space-y-1.5">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">3. Quick Curated Packs</div>
-              <div id="presetChipsContainer" class="flex flex-wrap gap-1.5"></div>
+              <div id="presetChipsContainer" class="mobile-chip-rail flex flex-wrap gap-1.5 no-scrollbar"></div>
             </div>
 
             <!-- Active Selected Sites / Iftas Removable Strip -->
             <div class="subtle-box rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span id="activeScopeSummary" class="text-xs font-extrabold">Active Scope: Classic 17 (17 sites)</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="quickAddIftaBtn" class="text-xs font-bold underline" style="color: var(--accent);">+ Pick Specific Darul Iftas</button>
-                  <button type="button" id="toggleSelectedListBtn" class="text-xs font-bold underline" style="color: var(--text-muted);">Show/Hide Chips</button>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" id="quickAddIftaBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-bold" style="color: var(--accent);">+ Pick Darul Iftas</button>
+                  <button type="button" id="toggleSelectedListBtn" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-bold" style="color: var(--text-secondary);">Hide Chips</button>
                 </div>
               </div>
               <div id="activeSitesChips" class="flex flex-wrap gap-1.5"></div>
@@ -600,30 +742,30 @@
             </div>
 
             <!-- 1-Tap AI Platform Buttons -->
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="launchGoogleAiBtn" class="btn-ai px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span>Google AI Mode</span>
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+              <button type="button" id="launchGoogleAiBtn" class="btn-ai touch-btn px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center sm:justify-start gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">Google AI Mode</span>
               </button>
-              <button type="button" id="launchPerplexityBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-                <span>Perplexity AI</span>
+              <button type="button" id="launchPerplexityBtn" class="btn-secondary touch-btn px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center sm:justify-start gap-1.5">
+                <i data-lucide="compass" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">Perplexity AI</span>
               </button>
-              <button type="button" id="launchChatGptBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                <i data-lucide="message-square-text" class="w-3.5 h-3.5"></i>
-                <span>ChatGPT Search</span>
+              <button type="button" id="launchChatGptBtn" class="btn-secondary touch-btn px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center sm:justify-start gap-1.5">
+                <i data-lucide="message-square-text" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">ChatGPT Search</span>
               </button>
-              <button type="button" id="launchNormalGoogleBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5" title="Search normal Google without any site restriction">
-                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                <span>Normal Google Search</span>
+              <button type="button" id="launchNormalGoogleBtn" class="btn-secondary touch-btn px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center sm:justify-start gap-1.5" title="Search normal Google without any site restriction">
+                <i data-lucide="globe" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">Normal Google</span>
               </button>
-              <button type="button" id="copyAiPromptBtn" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:opacity-90 disabled:opacity-50" title="Copy the full AI research prompt">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Copy Full Prompt</span>
+              <button type="button" id="copyAiPromptBtn" class="btn-secondary touch-btn px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center sm:justify-start gap-1.5 hover:opacity-90 disabled:opacity-50" title="Copy the full AI research prompt">
+                <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">Copy Prompt</span>
               </button>
-              <button type="button" id="toggleAiPromptPreviewBtn" class="btn-secondary px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1">
-                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                <span>View Prompt</span>
+              <button type="button" id="toggleAiPromptPreviewBtn" class="btn-secondary touch-btn px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center sm:justify-start gap-1.5">
+                <i data-lucide="eye" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">View Prompt</span>
               </button>
             </div>
 
@@ -687,19 +829,20 @@
             </div>
 
             <!-- Search & Filter Controls -->
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-              <input type="text" id="sourceFilterInput" placeholder="Filter by domain or institution..." class="input-field sm:col-span-2 rounded-xl px-3.5 py-2 text-sm">
-              <select id="sectFilterSelect" class="input-field rounded-xl px-3 py-2 text-sm font-medium">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              <input type="text" id="sourceFilterInput" placeholder="Filter by domain or institution..." class="input-field sm:col-span-2 rounded-xl px-3.5 py-2.5 text-sm">
+              <select id="sectFilterSelect" class="input-field rounded-xl px-3 py-2.5 text-sm font-medium">
                 <option value="all">All Sects / Schools</option>
                 <option value="Deobandi">Deobandi</option>
                 <option value="Salafi / Ahl-e-Hadees">Salafi / Ahl-e-Hadees</option>
                 <option value="Barelvi (Ahle Sunnat)">Barelvi (Ahle Sunnat)</option>
                 <option value="Multi-Madhab">Multi-Madhab / Scholar</option>
                 <option value="Traditional Sunni">Traditional Sunni</option>
+                <option value="Hanafi">Hanafi (General)</option>
                 <option value="Quran & Hadith">Quran &amp; Hadith</option>
                 <option value="Custom">Custom Added</option>
               </select>
-              <select id="langSourceFilterSelect" class="input-field rounded-xl px-3 py-2 text-sm font-medium">
+              <select id="langSourceFilterSelect" class="input-field rounded-xl px-3 py-2.5 text-sm font-medium">
                 <option value="all">All Languages</option>
                 <option value="ur">Urdu (ur)</option>
                 <option value="en">English (en)</option>
@@ -711,13 +854,13 @@
             </div>
 
             <!-- Bulk Selection Bar -->
-            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
               <span id="sourcesSummaryLabel" class="text-xs font-bold" style="color: var(--text-secondary);">Showing 70 sites &bull; 17 selected</span>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" id="selectFilteredBtn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold">Select Filtered</button>
-                <button type="button" id="deselectFilteredBtn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold">Deselect Filtered</button>
-                <button type="button" id="resetClassic17Btn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold">Classic 17</button>
-                <button type="button" id="clearAllSitesBtn" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold" style="color: var(--danger);">Clear All</button>
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+                <button type="button" id="selectFilteredBtn" class="btn-secondary touch-btn px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold">Select Filtered</button>
+                <button type="button" id="deselectFilteredBtn" class="btn-secondary touch-btn px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold">Deselect Filtered</button>
+                <button type="button" id="resetClassic17Btn" class="btn-secondary touch-btn px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold">Classic 17</button>
+                <button type="button" id="clearAllSitesBtn" class="btn-secondary touch-btn px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold" style="color: var(--danger);">Clear All</button>
               </div>
             </div>
           </div>
@@ -756,6 +899,9 @@
 
           <!-- Subtab: Darulifta.info 14 -->
           <div id="hub-panel-darulifta" class="hidden space-y-3">
+            <div class="surface-card rounded-2xl p-3.5">
+              <input type="text" id="daruliftaSubSearch" placeholder="Filter 14 Pakistani &amp; Indian Darul Iftas..." class="input-field w-full rounded-xl px-3.5 py-2 text-sm">
+            </div>
             <div id="daruliftaSubsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
           </div>
 
@@ -790,7 +936,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="space-y-4">
               <div class="surface-card rounded-2xl p-4 space-y-3">
                 <div class="flex items-center justify-between">
@@ -902,49 +1048,52 @@
       </div>
     </main>
 
-    <!-- Mobile Fixed Bottom Navigation Bar (< 1024px) -->
-    <nav class="mobile-bottom-nav lg:hidden grid grid-cols-5 px-1 pt-1.5 pb-1.5" aria-label="Mobile Navigation">
-      <button type="button" data-tab="search" class="nav-item active flex flex-col items-center justify-center gap-0.5 py-1">
-        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
-          <i data-lucide="search" class="w-4 h-4"></i>
-        </span>
-        <span class="text-[11px]">Search</span>
-      </button>
-      <button type="button" data-tab="sources" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1 relative">
-        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center relative">
-          <i data-lucide="globe" class="w-4 h-4"></i>
-          <span id="mobileSourceBadge" class="absolute -top-1 -right-1 text-[10px] font-extrabold px-1.5 rounded-full" style="background-color: var(--accent); color: #fff;">17</span>
-        </span>
-        <span class="text-[11px]">Sources</span>
-      </button>
-      <button type="button" data-tab="hubs" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
-        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
-          <i data-lucide="library" class="w-4 h-4"></i>
-        </span>
-        <span class="text-[11px]">Hubs</span>
-      </button>
-      <button type="button" data-tab="saved" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
-        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
-          <i data-lucide="bookmark" class="w-4 h-4"></i>
-        </span>
-        <span class="text-[11px]">Saved</span>
-      </button>
-      <button type="button" data-tab="settings" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
-        <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-        </span>
-        <span class="text-[11px]">Settings</span>
-      </button>
+    <!-- Mobile & Tablet Fixed Bottom Navigation Bar (< 1024px) -->
+    <nav class="mobile-bottom-nav lg:hidden" aria-label="Mobile Navigation">
+      <div class="mobile-bottom-nav-inner">
+        <button type="button" data-tab="search" class="nav-item active flex flex-col items-center justify-center gap-0.5 py-1">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="search" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] leading-tight">Search</span>
+        </button>
+        <button type="button" data-tab="sources" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1 relative">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center relative">
+            <i data-lucide="globe" class="w-[18px] h-[18px]"></i>
+            <span id="mobileSourceBadge" class="absolute -top-1.5 -right-2 min-w-[18px] text-center text-[10px] leading-tight font-extrabold px-1 py-0.5 rounded-full" style="background-color: var(--accent); color: #fff;">17</span>
+          </span>
+          <span class="text-[11px] leading-tight">Sources</span>
+        </button>
+        <button type="button" data-tab="hubs" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="library" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] leading-tight">Hubs</span>
+        </button>
+        <button type="button" data-tab="saved" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="bookmark" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] leading-tight">Saved</span>
+        </button>
+        <button type="button" data-tab="settings" class="nav-item flex flex-col items-center justify-center gap-0.5 py-1">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="sliders-horizontal" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] leading-tight">Settings</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <!-- ==================== MODALS ==================== -->
   <!-- Add Custom Site Modal -->
-  <div id="addSiteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+  <div id="addSiteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold">Add Custom Islamic Website</h3>
-        <button type="button" data-close-modal="addSiteModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+        <button type="button" data-close-modal="addSiteModal" class="p-2 -mr-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -957,10 +1106,10 @@
           <label for="newSiteName" class="text-xs font-bold" style="color: var(--text-muted);">Institution Name</label>
           <input type="text" id="newSiteName" placeholder="e.g. Jamia Darul Ifta" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm">
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div class="space-y-1">
             <label for="newSiteSect" class="text-xs font-bold" style="color: var(--text-muted);">School / Sect</label>
-            <select id="newSiteSect" class="input-field w-full rounded-xl px-3 py-2 text-sm">
+            <select id="newSiteSect" class="input-field w-full rounded-xl px-3 py-2.5 text-sm">
               <option value="Deobandi">Deobandi</option>
               <option value="Barelvi (Ahle Sunnat)">Barelvi (Ahle Sunnat)</option>
               <option value="Salafi / Ahl-e-Hadees">Salafi / Ahl-e-Hadees</option>
@@ -971,7 +1120,7 @@
           </div>
           <div class="space-y-1">
             <label for="newSiteLang" class="text-xs font-bold" style="color: var(--text-muted);">Primary Language</label>
-            <select id="newSiteLang" class="input-field w-full rounded-xl px-3 py-2 text-sm">
+            <select id="newSiteLang" class="input-field w-full rounded-xl px-3 py-2.5 text-sm">
               <option value="ur">Urdu (ur)</option>
               <option value="en">English (en)</option>
               <option value="ar">Arabic (ar)</option>
@@ -980,18 +1129,19 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" data-close-modal="addSiteModal" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
-        <button type="button" id="confirmAddSiteBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold">Add &amp; Select Site</button>
+        <button type="button" data-close-modal="addSiteModal" class="btn-secondary touch-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" id="confirmAddSiteBtn" class="btn-primary touch-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold">Add &amp; Select Site</button>
       </div>
     </div>
   </div>
 
   <!-- Save Custom Preset Modal -->
-  <div id="savePresetModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+  <div id="savePresetModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold">Save Current Selection as Preset</h3>
-        <button type="button" data-close-modal="savePresetModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+        <button type="button" data-close-modal="savePresetModal" class="p-2 -mr-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1001,23 +1151,24 @@
         <p id="savePresetMeta" class="text-xs" style="color: var(--text-muted);"></p>
       </div>
       <div class="flex justify-end gap-2">
-        <button type="button" data-close-modal="savePresetModal" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
-        <button type="button" id="confirmSavePresetBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold">Save Preset</button>
+        <button type="button" data-close-modal="savePresetModal" class="btn-secondary touch-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" id="confirmSavePresetBtn" class="btn-primary touch-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold">Save Preset</button>
       </div>
     </div>
   </div>
 
   <!-- Popup Blocked / Direct Launch Fallback Modal -->
-  <div id="launchFallbackModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+  <div id="launchFallbackModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
         <h3 id="fallbackModalTitle" class="text-base font-extrabold">Open in New Tab</h3>
-        <button type="button" data-close-modal="launchFallbackModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+        <button type="button" data-close-modal="launchFallbackModal" class="p-2 -mr-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <p id="fallbackModalDesc" class="text-xs" style="color: var(--text-secondary);">Your browser blocked the automatic window. Tap the button below to open it directly:</p>
-      <a id="fallbackDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+      <a id="fallbackDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary touch-btn w-full py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
         <i data-lucide="external-link" class="w-4 h-4"></i>
         <span id="fallbackDirectLinkLabel">Open in New Tab</span>
       </a>
@@ -1025,73 +1176,73 @@
   </div>
 
   <!-- PWA Install Guide Modal -->
-  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between gap-2">
         <h3 class="text-base font-extrabold flex items-center gap-1.5">
           <i data-lucide="download" class="w-4 h-4" style="color: var(--accent);"></i>
           <span>Install Yasin Islamic Search</span>
         </h3>
-        <button type="button" data-close-modal="pwaInstallModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+        <button type="button" data-close-modal="pwaInstallModal" class="p-2 -mr-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div id="pwaInstallSteps"></div>
       <div class="flex justify-end">
-        <button type="button" data-close-modal="pwaInstallModal" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold">Got it</button>
+        <button type="button" data-close-modal="pwaInstallModal" class="btn-primary touch-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold">Got it</button>
       </div>
     </div>
   </div>
 
   <!-- Gemini / Google AI Launch Choice Modal -->
-  <div id="geminiLaunchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+  <div id="geminiLaunchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="surface-card modal-sheet w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between gap-2">
         <h3 class="text-base font-extrabold flex items-center gap-1.5" style="color: var(--ai-accent);">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span>Open Google AI Mode (Gemini)</span>
         </h3>
-        <button type="button" data-close-modal="geminiLaunchModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+        <button type="button" data-close-modal="geminiLaunchModal" class="p-2 -mr-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="subtle-box rounded-xl p-3 space-y-1.5">
         <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--text-muted);">Prompt Preview</div>
-        <div id="geminiPromptPreview" class="text-[11px] font-mono whitespace-pre-wrap break-words leading-relaxed max-h-32 overflow-y-auto" style="color: var(--text-secondary);"></div>
+        <div id="geminiPromptPreview" class="text-[11px] font-mono whitespace-pre-wrap break-words leading-relaxed max-h-28 overflow-y-auto" style="color: var(--text-secondary);"></div>
       </div>
 
       <div class="space-y-2.5">
         <div class="surface-card rounded-xl p-3.5 space-y-2" style="border-color: var(--ai-accent);">
           <div class="text-sm font-extrabold">Option 1 — Open with Google consent screen</div>
-          <p class="text-xs" style="color: var(--text-secondary);">Opens Google AI Mode with the prompt in the URL. Google's own safety gate may show <strong>"Continue with this search?"</strong> ("Malicious queries could result in unsafe or harmful actions") on every new query.</p>
+          <p class="text-xs" style="color: var(--text-secondary);">Opens Google AI Mode with the prompt in the URL. Google's own safety gate may show <strong>"Continue with this search?"</strong> on every new query.</p>
           <ul class="text-xs list-disc pl-4 space-y-0.5" style="color: var(--text-muted);">
             <li><strong>How to pass it:</strong> scroll inside the warning all the way to the bottom, then tap <strong>Yes, continue</strong>.</li>
-            <li><strong>Why it repeats:</strong> Google scans every new search URL separately. The app cannot store or bypass that consent.</li>
             <li><strong>To avoid it:</strong> use Option 2 (copy &amp; paste into Gemini chat).</li>
           </ul>
-          <button type="button" id="geminiDirectBtn" class="btn-ai w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+          <button type="button" id="geminiDirectBtn" class="btn-ai touch-btn w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             <span>Open Google AI Mode (Consent Screen)</span>
           </button>
         </div>
 
         <div class="surface-card rounded-xl p-3.5 space-y-2">
-          <div class="text-sm font-extrabold">Option 2 — Copy prompt &amp; open Gemini full-screen</div>
-          <p class="text-xs" style="color: var(--text-secondary);">Automatically copies the full research prompt and opens Gemini in a full-screen window. Paste the prompt into Gemini's input box and send it — no consent warning.</p>
+          <div class="text-sm font-extrabold">Option 2 — Copy prompt &amp; open Gemini</div>
+          <p id="geminiOption2Desc" class="text-xs" style="color: var(--text-secondary);">Automatically copies the full research prompt and opens Gemini in a new tab/window. Paste the prompt into Gemini's input box and send it — no consent warning.</p>
           <ol class="text-xs list-decimal pl-4 space-y-0.5" style="color: var(--text-muted);">
-            <li>Click the button below — the prompt is copied and Gemini opens full-screen.</li>
-            <li>Click Gemini's text box and press <strong>Ctrl + V</strong> (or long-press &rarr; Paste on mobile).</li>
-            <li>Press <strong>Enter / Send</strong> to run the prompt.</li>
+            <li>Tap the button below — the prompt is copied and Gemini opens.</li>
+            <li>Tap Gemini's text box and <strong>long-press &rarr; Paste</strong> (or <strong>Ctrl + V</strong> on desktop).</li>
+            <li>Tap <strong>Send</strong> to run the prompt.</li>
           </ol>
-          <button type="button" id="geminiPasteModeBtn" class="btn-primary w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+          <button type="button" id="geminiPasteModeBtn" class="btn-primary touch-btn w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copy Prompt &amp; Open Gemini Full-Screen</span>
+            <span>Copy Prompt &amp; Open Gemini</span>
           </button>
-          <p class="text-[11px]" style="color: var(--text-muted);">Note: Gemini blocks embedding in iframes, so a full-screen popup window is used. Allow popups for this page if the window does not open.</p>
         </div>
 
-        <button type="button" id="geminiNormalGoogleBtn" class="btn-secondary w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" title="Search normal Google without any site restriction">
+        <button type="button" id="geminiNormalGoogleBtn" class="btn-secondary touch-btn w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" title="Search normal Google without any site restriction">
           <i data-lucide="globe" class="w-3.5 h-3.5"></i>
           <span>Just Search Normal Google (No Restrictions)</span>
         </button>
@@ -1100,18 +1251,19 @@
   </div>
 
   <!-- Confirm Reset Modal -->
-  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="surface-card modal-sheet w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="sheet-handle sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold" style="color: var(--danger);">Confirm Factory Reset</h3>
-        <button type="button" data-close-modal="resetConfirmModal" class="p-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
+        <button type="button" data-close-modal="resetConfirmModal" class="p-2 -mr-1 rounded-lg" style="color: var(--text-muted);" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <p class="text-xs" style="color: var(--text-secondary);">This will reset your selected sources to the Classic 17, clear search history, saved queries, custom sites, and custom presets.</p>
       <div class="flex justify-end gap-2">
-        <button type="button" data-close-modal="resetConfirmModal" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
-        <button type="button" id="confirmResetAppBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--danger);">Yes, Reset Everything</button>
+        <button type="button" data-close-modal="resetConfirmModal" class="btn-secondary touch-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" id="confirmResetAppBtn" class="touch-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--danger);">Yes, Reset Everything</button>
       </div>
     </div>
   </div>
@@ -1234,7 +1386,7 @@
         activeMadhabScope: 'all',
         aiPromptStyle: 'summary',
         aiAnswerLang: 'auto',
-        showSelectedChips: true,
+        showSelectedChips: (typeof window !== 'undefined' ? window.innerWidth >= 640 : true),
         exactPhrase: false,
         excludeTerms: '',
         filetype: '',
@@ -1590,42 +1742,60 @@
         showToast('Opened Google AI Mode with sect-locked prompt');
       }
 
-      // Option 2: auto-copy the prompt and open Gemini chat in a full-screen window
+      function isCompactOrTouch() {
+        return window.innerWidth < 1024 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      }
+
+      // Option 2: auto-copy the prompt and open Gemini chat (clean tab on mobile/tablet, full-screen window on desktop)
       function launchGeminiPasteMode() {
         const q = getCurrentQuery();
         if (!q) return;
         const prompt = buildAiPrompt(q, false);
         closeModal('geminiLaunchModal');
 
-        // Copy BEFORE opening the popup: clipboard must be written while the
-        // app still has focus, otherwise Chrome blocks/prompts for permission.
-        const copied = copyTextSync(prompt);
+        // Copy BEFORE opening external tab/window while document has focus
+        let copied = copyTextSync(prompt);
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(prompt).catch(() => {});
+          copied = true;
+        }
 
-        // Open Gemini synchronously inside the click gesture so popup blockers don't stop it.
-        const w = screen.availWidth || 1280;
-        const h = screen.availHeight || 800;
-        const left = screen.availLeft || 0;
-        const top = screen.availTop || 0;
-        let win = openExternal(
-          'https://gemini.google.com/app',
-          `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
-        );
+        const touch = isCompactOrTouch();
+        let win = null;
+        if (touch) {
+          win = openExternal('https://gemini.google.com/app');
+        } else {
+          const w = screen.availWidth || 1280;
+          const h = screen.availHeight || 800;
+          const left = screen.availLeft || 0;
+          const top = screen.availTop || 0;
+          win = openExternal(
+            'https://gemini.google.com/app',
+            `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
+          );
+        }
         if (win) {
           try { win.focus(); } catch (e) {}
         } else {
           showFallbackModal(
             'https://gemini.google.com/app',
-            'Gemini Window Blocked',
-            'Your browser blocked the automatic Gemini window. Tap the button below to open Gemini, then paste the copied prompt (Ctrl+V) and press Enter:',
+            'Open Gemini',
+            touch
+              ? 'Tap the button below to open Gemini, then long-press the input box and tap Paste:'
+              : 'Your browser blocked the automatic Gemini window. Click below to open Gemini, then paste (Ctrl+V) and press Enter:',
             'Open Gemini in New Tab'
           );
         }
 
         recordAiLaunch(q, `Gemini Paste Mode (${getScopeDescription()})`, 'ai_gemini_paste');
         if (copied) {
-          showToast('Prompt copied — paste in Gemini with Ctrl+V and send', 'success', 7000);
+          showToast(
+            touch ? 'Prompt copied — long-press & Paste in Gemini' : 'Prompt copied — paste in Gemini with Ctrl+V and send',
+            'success',
+            6500
+          );
         } else {
-          showToast('Could not copy automatically — click Copy Full Prompt, then paste in Gemini', 'error', 6000);
+          showToast('Could not copy automatically — tap Copy Prompt, then paste in Gemini', 'error', 6000);
         }
       }
 
@@ -1663,7 +1833,9 @@
         const input = document.getElementById('searchInput');
         input.value = h.query;
         state.query = h.query;
-        if (Array.isArray(h.domains)) state.selectedDomains = h.domains.slice();
+        if (kind !== 'normal_google' && Array.isArray(h.domains) && h.domains.length > 0) {
+          state.selectedDomains = h.domains.slice();
+        }
         if (h.engine) {
           state.engine = h.engine;
           const engSel = document.getElementById('engineSelect');
@@ -1687,23 +1859,14 @@
       }
 
       // ==================== SECT & MADHAB AUTO-SCOPING ====================
-      function applySectAndMadhabScope(sectId, madhabId) {
-        state.activeSectScope = sectId;
-        state.activeMadhabScope = madhabId;
-
-        if (sectId === 'custom' && madhabId === 'all') {
-          saveState();
-          renderScopeControls();
-          updateSearchPreview();
-          return;
-        }
-
-        const all = getAllSources();
-        const matched = all.filter(s => {
+      function matchSourcesForScope(all, sectId, madhabId) {
+        return all.filter(s => {
           let sectOk = true;
           if (sectId !== 'all' && sectId !== 'custom') {
             if (sectId === 'Multi-Madhab') {
               sectOk = /multi/i.test(s.sect);
+            } else if (sectId === 'Traditional Sunni') {
+              sectOk = s.sect === 'Traditional Sunni' || s.sect === 'Hanafi';
             } else {
               sectOk = s.sect === sectId;
             }
@@ -1719,14 +1882,47 @@
           }
           return sectOk && madhabOk;
         });
+      }
+
+      function applySectAndMadhabScope(sectId, madhabId, changedAxis) {
+        let finalSect = sectId;
+        let finalMadhab = madhabId;
+
+        if (finalSect === 'custom' && finalMadhab === 'all') {
+          state.activeSectScope = finalSect;
+          state.activeMadhabScope = finalMadhab;
+          saveState();
+          renderScopeControls();
+          updateSearchPreview();
+          return;
+        }
+
+        const all = getAllSources();
+        let matched = matchSourcesForScope(all, finalSect, finalMadhab);
+        let fallbackNote = '';
+
+        // Prevent silent stale-domain bug when Sect + Madhab combination has 0 sources
+        if (matched.length === 0 && finalSect !== 'all' && finalMadhab !== 'all') {
+          if (changedAxis === 'madhab') {
+            finalSect = 'all';
+            matched = matchSourcesForScope(all, finalSect, finalMadhab);
+            fallbackNote = 'Reset Sect to All Sunni to match selected Madhab';
+          } else {
+            finalMadhab = 'all';
+            matched = matchSourcesForScope(all, finalSect, finalMadhab);
+            fallbackNote = 'Reset Madhab to All to match selected Sect';
+          }
+        }
 
         const domains = matched.map(s => s.domain);
-        if (madhabId === "Shafi'i" || madhabId === 'Maliki' || madhabId === 'Hanbali') {
-          const slugPrefix = madhabId.toLowerCase().replace("'", "");
+        if (finalMadhab === "Shafi'i" || finalMadhab === 'Maliki' || finalMadhab === 'Hanbali') {
+          const slugPrefix = finalMadhab.toLowerCase().replace("'", "");
           const hubPath = `islamqa.org/${slugPrefix}`;
           if (!domains.includes(hubPath)) domains.unshift(hubPath);
         }
 
+        state.activeSectScope = finalSect;
+        state.activeMadhabScope = finalMadhab;
         if (domains.length > 0) {
           state.selectedDomains = Array.from(new Set(domains));
         }
@@ -1736,7 +1932,11 @@
         renderPresetChips();
         renderSourcesGrid();
         updateSearchPreview();
-        showToast(`Scope: ${getScopeDescription()} (${state.selectedDomains.length} sites)`);
+        if (fallbackNote) {
+          showToast(`${fallbackNote} (${state.selectedDomains.length} sites)`, 'warn', 3600);
+        } else {
+          showToast(`Scope: ${getScopeDescription()} (${state.selectedDomains.length} sites)`);
+        }
       }
 
       // ==================== TOAST & CLIPBOARD ====================
@@ -1767,6 +1967,8 @@
       // triggering Chrome's clipboard permission prompt).
       function copyTextSync(text) {
         try {
+          const scrollX = window.scrollX || 0;
+          const scrollY = window.scrollY || 0;
           const prevFocus = document.activeElement;
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -1775,16 +1977,18 @@
           ta.style.top = '0';
           ta.style.left = '-9999px';
           ta.style.opacity = '0';
+          ta.style.fontSize = '16px';
           document.body.appendChild(ta);
-          ta.focus();
+          try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
           ta.select();
           ta.setSelectionRange(0, text.length);
           let ok = false;
           try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
           document.body.removeChild(ta);
-          if (prevFocus && typeof prevFocus.focus === 'function') {
-            try { prevFocus.focus(); } catch (e) {}
+          if (prevFocus && typeof prevFocus.focus === 'function' && prevFocus !== document.body) {
+            try { prevFocus.focus({ preventScroll: true }); } catch (e) {}
           }
+          window.scrollTo(scrollX, scrollY);
           return ok;
         } catch (e) {
           return false;
@@ -1835,9 +2039,9 @@
       }
 
       function launchUrl(url) {
-        const isMobile = window.innerWidth < 768;
+        const isTouchOrCompact = isCompactOrTouch();
         let win = null;
-        if (!isMobile && state.launchMode === 'popup') {
+        if (!isTouchOrCompact && state.launchMode === 'popup') {
           const w = Math.min(920, Math.max(520, window.screen.availWidth - 80));
           const h = Math.min(780, Math.max(520, window.screen.availHeight - 100));
           const screenLeft = typeof window.screenX === 'number' ? window.screenX : 0;
@@ -1966,13 +2170,11 @@
         inputEl.style.direction = rtl ? 'rtl' : 'ltr';
         inputEl.style.textAlign = rtl ? 'right' : 'left';
         if (clearBtn) {
-          clearBtn.classList.toggle('left-2.5', rtl);
-          clearBtn.classList.toggle('right-2.5', !rtl);
+          clearBtn.classList.toggle('left-2', rtl);
+          clearBtn.classList.toggle('right-2', !rtl);
           clearBtn.style.display = inputEl.value ? 'flex' : 'none';
-          inputEl.classList.toggle('pl-11', rtl);
-          inputEl.classList.toggle('pr-4', rtl);
-          inputEl.classList.toggle('pr-11', !rtl);
-          inputEl.classList.toggle('pl-4', !rtl);
+          inputEl.style.paddingLeft = rtl ? '2.85rem' : '1rem';
+          inputEl.style.paddingRight = rtl ? '1rem' : '2.85rem';
         }
         indicator.textContent = rtl ? 'RTL' : 'LTR';
       }
@@ -1988,7 +2190,7 @@
           btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
         });
         saveState();
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo(0, 0);
         if (window.lucide) window.lucide.createIcons();
       }
 
@@ -2004,21 +2206,33 @@
         saveState();
       }
 
+      const MODAL_IDS = ['addSiteModal', 'savePresetModal', 'launchFallbackModal', 'pwaInstallModal', 'geminiLaunchModal', 'resetConfirmModal'];
+
+      function syncModalBodyLock() {
+        const anyOpen = MODAL_IDS.some(mid => {
+          const m = document.getElementById(mid);
+          return m && !m.classList.contains('hidden');
+        });
+        document.body.classList.toggle('modal-open', anyOpen);
+      }
+
       function openModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.remove('hidden');
+        syncModalBodyLock();
         if (window.lucide) window.lucide.createIcons();
       }
 
       function closeModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
+        syncModalBodyLock();
       }
 
       // ==================== RENDERERS ====================
       function updateBadges() {
         const count = getSelectedDomainsClean().length;
-        document.getElementById('headerSourceCount').textContent = `${count} site${count === 1 ? '' : 's'}`;
+        document.getElementById('headerSourceCount').innerHTML = `${count}<span class="mobile-header-count-word"> site${count === 1 ? '' : 's'}</span>`;
         document.getElementById('desktopSourceBadge').textContent = String(count);
         document.getElementById('mobileSourceBadge').textContent = String(count);
 
@@ -2048,7 +2262,7 @@
               switchTab('sources');
               return;
             }
-            applySectAndMadhabScope(id, state.activeMadhabScope);
+            applySectAndMadhabScope(id, state.activeMadhabScope, 'sect');
           });
         });
 
@@ -2060,7 +2274,7 @@
           btn.addEventListener('click', () => {
             const mId = btn.getAttribute('data-madhab-scope');
             const sId = state.activeSectScope === 'custom' ? 'all' : state.activeSectScope;
-            applySectAndMadhabScope(sId, mId);
+            applySectAndMadhabScope(sId, mId, 'madhab');
           });
         });
 
@@ -2074,6 +2288,10 @@
 
         const chipsEl = document.getElementById('activeSitesChips');
         chipsEl.classList.toggle('hidden', !state.showSelectedChips);
+        const toggleChipsBtn = document.getElementById('toggleSelectedListBtn');
+        if (toggleChipsBtn) {
+          toggleChipsBtn.textContent = state.showSelectedChips ? 'Hide Chips' : `Show Chips (${domains.length})`;
+        }
 
         if (domains.length === 0) {
           chipsEl.innerHTML = `<span class="text-xs" style="color: var(--text-muted);">No specific websites selected — searching the open web. Pick a Sect, Preset, or Site above.</span>`;
@@ -2287,7 +2505,7 @@
           const recs = formatNumber(s.records);
           const langsStr = (s.langs || []).map(l => l.toUpperCase()).join(', ');
           return `
-            <div class="surface-card rounded-2xl p-3.5 flex items-start gap-3 transition-colors" style="${checked ? 'border-color: var(--accent);' : ''}">
+            <div class="source-card-interactive surface-card rounded-2xl p-3.5 flex items-start gap-3 transition-colors" data-card-domain="${escapeHtml(s.domain)}" style="${checked ? 'border-color: var(--accent);' : ''}">
               <input type="checkbox" data-domain="${escapeHtml(s.domain)}" class="source-checkbox mt-1 w-5 h-5 rounded accent-emerald-700 cursor-pointer shrink-0" ${checked ? 'checked' : ''}>
               <div class="flex-1 min-w-0">
                 <div class="flex items-start justify-between gap-2">
@@ -2295,11 +2513,11 @@
                     <div class="font-bold text-sm leading-snug truncate">${escapeHtml(s.name)}</div>
                     <div class="font-mono text-xs truncate" style="color: var(--accent);">${escapeHtml(s.domain)}</div>
                   </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" data-quick-domain="${escapeHtml(s.domain)}" data-quick-name="${escapeHtml(s.name)}" class="quick-single-search btn-secondary p-1.5 rounded-lg" title="Search only this site">
-                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-quick-domain="${escapeHtml(s.domain)}" data-quick-name="${escapeHtml(s.name)}" class="quick-single-search btn-secondary p-2 sm:p-1.5 rounded-lg" title="Search only this site">
+                      <i data-lucide="external-link" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
                     </button>
-                    ${s.isCustom ? `<button type="button" data-del-custom="${escapeHtml(s.domain)}" class="del-custom-site btn-secondary p-1.5 rounded-lg" style="color: var(--danger);" title="Remove custom site"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                    ${s.isCustom ? `<button type="button" data-del-custom="${escapeHtml(s.domain)}" class="del-custom-site btn-secondary p-2 sm:p-1.5 rounded-lg" style="color: var(--danger);" title="Remove custom site"><i data-lucide="trash-2" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i></button>` : ''}
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 mt-2">
@@ -2314,19 +2532,37 @@
           `;
         }).join('');
 
+        const applySingleSourceToggle = (cb, card) => {
+          const d = cb.getAttribute('data-domain');
+          const set = new Set(getSelectedDomainsClean());
+          if (cb.checked) set.add(d);
+          else set.delete(d);
+          state.selectedDomains = Array.from(set);
+          state.activeSectScope = 'custom';
+          if (card) card.style.borderColor = cb.checked ? 'var(--accent)' : '';
+          const summaryEl = document.getElementById('sourcesSummaryLabel');
+          if (summaryEl) {
+            summaryEl.textContent = `Showing ${filtered.length} of ${getAllSources().length} sites • ${set.size} selected`;
+          }
+          saveState();
+          renderScopeControls();
+          renderPresetChips();
+          updateSearchPreview();
+        };
+
         grid.querySelectorAll('.source-checkbox').forEach(cb => {
           cb.addEventListener('change', () => {
-            const d = cb.getAttribute('data-domain');
-            const set = new Set(getSelectedDomainsClean());
-            if (cb.checked) set.add(d);
-            else set.delete(d);
-            state.selectedDomains = Array.from(set);
-            state.activeSectScope = 'custom';
-            saveState();
-            renderScopeControls();
-            renderPresetChips();
-            renderSourcesGrid();
-            updateSearchPreview();
+            applySingleSourceToggle(cb, cb.closest('[data-card-domain]'));
+          });
+        });
+
+        grid.querySelectorAll('[data-card-domain]').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('input') || e.target.closest('a')) return;
+            const cb = card.querySelector('.source-checkbox');
+            if (!cb) return;
+            cb.checked = !cb.checked;
+            applySingleSourceToggle(cb, card);
           });
         });
 
@@ -2383,13 +2619,13 @@
                   <div class="text-xs mt-1" style="color: var(--text-secondary);">${escapeHtml(s.scholar)}</div>
                   <div class="text-xs mt-1 font-medium" style="color: var(--text-muted);">${escapeHtml(s.region)} &bull; ${s.records > 0 ? `${formatNumber(s.records)} fatwas` : 'See hub for fatwas'}</div>
                 </div>
-                <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
-                  <code class="text-[11px] truncate max-w-[180px]" style="color: var(--text-muted);">${escapeHtml(s.path)}</code>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <code class="text-[11px] truncate min-w-0 flex-1" style="color: var(--text-muted);">${escapeHtml(s.path)}</code>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" data-hub-toggle="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-toggle-btn ${added ? 'chip active' : 'btn-secondary'} px-2.5 py-1.5 rounded-lg text-xs font-bold">
+                    <button type="button" data-hub-toggle="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-toggle-btn touch-btn ${added ? 'chip active' : 'btn-secondary'} px-3 py-1.5 rounded-lg text-xs font-bold">
                       ${added ? 'Added' : '+ Add'}
                     </button>
-                    <button type="button" data-hub-path="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-search-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">
+                    <button type="button" data-hub-path="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-search-btn touch-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">
                       Search
                     </button>
                   </div>
@@ -2399,30 +2635,41 @@
           }).join('');
         }
 
+        const diInput = document.getElementById('daruliftaSubSearch');
+        const diQ = (diInput ? diInput.value : '').trim().toLowerCase();
+        const filteredDi = DIRECTORY.daruliftaSubs.filter(s => {
+          if (!diQ) return true;
+          const hay = `${s.name} ${s.urdu || ''} ${s.location || ''} ${s.path}`.toLowerCase();
+          return hay.includes(diQ);
+        });
         const diGrid = document.getElementById('daruliftaSubsGrid');
-        diGrid.innerHTML = DIRECTORY.daruliftaSubs.map(s => {
-          const added = selectedSet.has(s.path.toLowerCase());
-          return `
-            <div class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2" style="${added ? 'border-color: var(--accent);' : ''}">
-              <div>
-                <div class="font-extrabold text-sm">${escapeHtml(s.name)}</div>
-                ${s.urdu ? `<div class="font-arabic text-base font-semibold mt-0.5" dir="rtl" style="color: var(--accent);">${escapeHtml(s.urdu)}</div>` : ''}
-                <div class="text-xs mt-1" style="color: var(--text-muted);">${escapeHtml(s.location)} ${s.records > 0 ? `&bull; ${formatNumber(s.records)} records on hub` : '&bull; Direct origin active'}</div>
-              </div>
-              <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
-                <code class="text-[11px] truncate max-w-[180px]" style="color: var(--text-muted);">${escapeHtml(s.path)}</code>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-hub-toggle="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-toggle-btn ${added ? 'chip active' : 'btn-secondary'} px-2.5 py-1.5 rounded-lg text-xs font-bold">
-                    ${added ? 'Added' : '+ Add'}
-                  </button>
-                  <button type="button" data-hub-path="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-search-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">
-                    Search
-                  </button>
+        if (filteredDi.length === 0) {
+          diGrid.innerHTML = `<div class="surface-card md:col-span-2 rounded-2xl p-6 text-center text-sm" style="color: var(--text-muted);">No matching Darulifta.info institutions found.</div>`;
+        } else {
+          diGrid.innerHTML = filteredDi.map(s => {
+            const added = selectedSet.has(s.path.toLowerCase());
+            return `
+              <div class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2" style="${added ? 'border-color: var(--accent);' : ''}">
+                <div>
+                  <div class="font-extrabold text-sm">${escapeHtml(s.name)}</div>
+                  ${s.urdu ? `<div class="font-arabic text-base font-semibold mt-0.5" dir="rtl" style="color: var(--accent);">${escapeHtml(s.urdu)}</div>` : ''}
+                  <div class="text-xs mt-1" style="color: var(--text-muted);">${escapeHtml(s.location)} ${s.records > 0 ? `&bull; ${formatNumber(s.records)} records on hub` : '&bull; Direct origin active'}</div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <code class="text-[11px] truncate min-w-0 flex-1" style="color: var(--text-muted);">${escapeHtml(s.path)}</code>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-hub-toggle="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-toggle-btn touch-btn ${added ? 'chip active' : 'btn-secondary'} px-3 py-1.5 rounded-lg text-xs font-bold">
+                      ${added ? 'Added' : '+ Add'}
+                    </button>
+                    <button type="button" data-hub-path="${escapeHtml(s.path)}" data-hub-name="${escapeHtml(s.name)}" class="hub-search-btn touch-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">
+                      Search
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+        }
 
         document.querySelectorAll('.hub-search-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2472,7 +2719,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="surface-card rounded-2xl p-4 space-y-3">
               <h3 class="text-sm font-extrabold">Records by Language</h3>
               <div class="space-y-2.5">
@@ -2692,11 +2939,22 @@
           btn.addEventListener('click', () => {
             const h = state.history.find(x => x.id === btn.getAttribute('data-pin-h'));
             if (!h) return;
+            const doms = Array.isArray(h.domains) ? h.domains.slice() : [];
+            const domKey = doms.join('|');
+            const dup = state.bookmarks.some(b =>
+              normalizeHistoryQuery(b.query) === normalizeHistoryQuery(h.query) &&
+              (Array.isArray(b.domains) ? b.domains.join('|') : '') === domKey &&
+              (b.engine || 'google') === (h.engine || 'google')
+            );
+            if (dup) {
+              showToast('Already saved in Bookmarks', 'warn');
+              return;
+            }
             state.bookmarks.unshift({
-              id: 'b_' + Date.now(),
+              id: 'b_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               query: h.query,
-              domains: Array.isArray(h.domains) ? h.domains.slice() : [],
-              engine: h.engine,
+              domains: doms,
+              engine: h.engine || 'google',
               createdAt: new Date().toISOString()
             });
             saveState();
@@ -3099,10 +3357,21 @@
         document.getElementById('bookmarkQueryBtn').addEventListener('click', () => {
           const q = searchInput.value.trim();
           if (!q) { showToast('Enter a search term to save', 'error'); return; }
+          const doms = getSelectedDomainsClean();
+          const domKey = doms.join('|');
+          const dup = state.bookmarks.some(b =>
+            normalizeHistoryQuery(b.query) === normalizeHistoryQuery(q) &&
+            (Array.isArray(b.domains) ? b.domains.join('|') : '') === domKey &&
+            (b.engine || 'google') === (state.engine || 'google')
+          );
+          if (dup) {
+            showToast('Already saved in Bookmarks', 'warn');
+            return;
+          }
           state.bookmarks.unshift({
-            id: 'b_' + Date.now(),
+            id: 'b_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
             query: q,
-            domains: getSelectedDomainsClean(),
+            domains: doms,
             engine: state.engine,
             createdAt: new Date().toISOString()
           });
@@ -3241,6 +3510,8 @@
         // Hubs filters
         document.getElementById('islamqaSubSearch').addEventListener('input', renderHubsTab);
         document.getElementById('islamqaMadhabFilter').addEventListener('change', renderHubsTab);
+        const diSearchEl = document.getElementById('daruliftaSubSearch');
+        if (diSearchEl) diSearchEl.addEventListener('input', renderHubsTab);
 
         // History clear & Backup Export/Import
         document.getElementById('clearHistoryBtn').addEventListener('click', () => {
@@ -3281,11 +3552,21 @@
           reader.onload = () => {
             try {
               const parsed = JSON.parse(String(reader.result || '{}'));
-              if (Array.isArray(parsed.selectedDomains)) state.selectedDomains = parsed.selectedDomains;
-              if (Array.isArray(parsed.customSources)) state.customSources = parsed.customSources;
-              if (Array.isArray(parsed.savedPresets)) state.savedPresets = parsed.savedPresets;
-              if (Array.isArray(parsed.bookmarks)) state.bookmarks = parsed.bookmarks;
-              if (Array.isArray(parsed.history)) state.history = parsed.history;
+              if (Array.isArray(parsed.selectedDomains)) {
+                state.selectedDomains = Array.from(new Set(parsed.selectedDomains.map(sanitizeSiteTarget).filter(Boolean)));
+              }
+              if (Array.isArray(parsed.customSources)) {
+                state.customSources = parsed.customSources.filter(s => s && typeof s === 'object' && sanitizeSiteTarget(s.domain));
+              }
+              if (Array.isArray(parsed.savedPresets)) {
+                state.savedPresets = parsed.savedPresets.filter(p => p && typeof p === 'object' && p.name && Array.isArray(p.domains));
+              }
+              if (Array.isArray(parsed.bookmarks)) {
+                state.bookmarks = parsed.bookmarks.filter(b => b && typeof b === 'object' && b.query);
+              }
+              if (Array.isArray(parsed.history)) {
+                state.history = dedupeHistoryEntries(parsed.history);
+              }
               saveState();
               renderScopeControls();
               renderPresetChips();
@@ -3339,9 +3620,22 @@
           document.getElementById('launchModeSelect').value = state.launchMode;
           document.getElementById('batchSizeSlider').value = String(state.batchSize);
           document.getElementById('batchSizeValue').textContent = `${state.batchSize} sites`;
+          document.getElementById('exactPhraseToggle').checked = false;
+          document.getElementById('excludeInput').value = '';
+          document.getElementById('filetypeSelect').value = '';
+          document.getElementById('dateRangeSelect').value = '';
+          document.getElementById('langFilterSelect').value = '';
           document.getElementById('engineSelect').value = state.engine;
           document.getElementById('aiPromptStyleSelect').value = state.aiPromptStyle;
           document.getElementById('aiAnswerLangSelect').value = state.aiAnswerLang;
+          document.getElementById('sourceFilterInput').value = '';
+          document.getElementById('sectFilterSelect').value = 'all';
+          document.getElementById('langSourceFilterSelect').value = 'all';
+          document.getElementById('islamqaSubSearch').value = '';
+          document.getElementById('islamqaMadhabFilter').value = 'all';
+          const diSearchReset = document.getElementById('daruliftaSubSearch');
+          if (diSearchReset) diSearchReset.value = '';
+          document.getElementById('voiceLangLabel').textContent = VOICE_LANGS[0].label;
           applyTheme(state.theme);
           applyArabicFont(state.arabicFont);
           updateInputDirection();
