@@ -1,0 +1,112 @@
+ANDROID WEBVIEW APK VIA GITHUB ACTIONS - LESSONS & CHECKLIST
+Project: yasin-search (pure Android SDK WebView APK, ~211 KB, ~1 min CI build)
+Updated: 2026-12-23
+
+1. BUILD & GITHUB ACTIONS ERRORS
+- Groovy "Value is null" on versionCode / versionName:
+  Assign env vars to local variables first in android/app/build.gradle:
+    def vc = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+    def vn = System.getenv("APP_VERSION_NAME") ?: "1.0.0"
+    versionCode vc
+    versionName vn
+- Maven Central HTTP 429 during lintVitalAnalyzeRelease:
+  Disable release lint in android/app/build.gradle:
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+- Reliable, fast, zero-bloat build config:
+  - compileSdk 34, targetSdk 34, minSdk 24
+  - JDK 17 (actions/setup-java@v5), Gradle 8.7
+  - Empty dependencies {} (pure Android SDK, no local Android SDK required)
+  - Explicitly install platforms;android-34 and build-tools;34.0.0 in CI
+- Always verify APK alignment and signature in CI:
+  - zipalign -c 4 "$OUT"
+  - apksigner verify --verbose --print-certs "$OUT"
+- Keep signing schemes explicitly enabled in signingConfigs.release:
+  - enableV1Signing true
+  - enableV2Signing true
+  - enableV3Signing true
+- Non-blocking CI warning:
+  Node.js 20 deprecation warnings on actions/checkout@v4,
+  actions/upload-artifact@v4, gradle/actions/setup-gradle@v4,
+  and softprops/action-gh-release@v2. Upgrade to newer major versions when ready.
+
+2. SIGNING & UPDATE CONFLICTS
+- Problem: "App conflicts with existing package" when installing a new APK over old.
+  Cause: Without KEYSTORE_BASE64 secret, CI runs keytool -genkeypair every build,
+  producing a brand-new signing key that Android rejects for in-place updates.
+- Permanent fix (once per repository):
+  1) Generate one RSA 2048 keystore OUTSIDE the git repo (validity 10000 days):
+     keytool -genkeypair -keystore release.keystore -alias yasin \
+       -keyalg RSA -keysize 2048 -validity 10000
+  2) Upload 4 GitHub Secrets via gh secret set:
+     - KEYSTORE_BASE64 (single-line base64 of release.keystore)
+     - KEYSTORE_PASSWORD
+     - KEY_ALIAS
+     - KEY_PASSWORD
+  3) Back up release.keystore + password info safely outside git (never commit).
+  4) Verify CI apksigner SHA-256 digest matches keytool -list -v SHA-256 digest.
+  5) Uninstall the old temp-signed APK once; all future builds update in place.
+
+3. INSTALLATION & STARTUP CRASHES (ANDROID 13 / INFINIX XOS)
+- Instant crash on launch:
+  - Only call setDecorFitsSystemWindows(false), getInsetsController(),
+    setAttributes(lp), and system-bar methods AFTER setContentView(...),
+    inside rootLayout.post(...) wrapped in try/catch (Throwable ignored).
+  - Never call webView.evaluateJavascript(...) inside OnApplyWindowInsetsListener.
+  - Wrap CookieManager calls in try/catch.
+  - Add <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    if requesting RECORD_AUDIO.
+  - Wrap initApp() in try/catch (Throwable t) and show a selectable
+    "Startup Error" screen with a Copy Error button for easy OEM debugging.
+- Infinite "Installing..." spinner on sideload:
+  - First verify zip integrity, zipalign -c 4, and apksigner verify.
+  - On some OEM installers (e.g. Infinix XOS), Play Protect stalls sideload installs.
+  - Temporarily turning off Play Protect during installation resolves it.
+
+4. TRUE FULLSCREEN, CUTOUT & KEYBOARD HANDLING
+- Hide both top status bar and bottom navigation bar:
+  - styles.xml:
+      android:windowFullscreen="true"
+      android:statusBarColor="@android:color/transparent"
+      android:navigationBarColor="@android:color/transparent"
+      android:windowBackground="#F3F6F4"
+  - MainActivity.java hideSystemBars():
+    - API 28+: LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+    - API 30+: setDecorFitsSystemWindows(false),
+      BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE,
+      hide(statusBars() | navigationBars())
+    - API 24-29 fallback: SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
+      SYSTEM_UI_FLAG_FULLSCREEN | SYSTEM_UI_FLAG_HIDE_NAVIGATION |
+      SYSTEM_UI_FLAG_LAYOUT_STABLE | SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+      SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+  - Re-apply hideSystemBars() in rootLayout.post(...), onResume(),
+    and onWindowFocusChanged(true).
+- Avoid unwanted empty strip at the top on external sites:
+  - Do NOT pad rootLayout with statusBars(), navigationBars(), or displayCutout().top.
+  - Pad ONLY keyboard bottom inset:
+    - API 30+: insets.getInsets(WindowInsets.Type.ime()).bottom
+    - API 24-29: insets.getSystemWindowInsetBottom() only if > 120dp
+  - Pages render truly edge-to-edge; your own PWA uses viewport-fit=cover
+    and env(safe-area-inset-*), and the soft keyboard still lifts inputs cleanly.
+
+5. WEBVIEW & USERSCRIPT NOTES
+- Enable cookies and third-party cookies:
+    cookieManager.setAcceptCookie(true);
+    cookieManager.setAcceptThirdPartyCookies(webView, true);
+- Userscript injection without external libraries:
+  - Keep the userscript in android/app/src/main/assets/ (auto-synced in CI).
+  - Parse // @match and // @exclude patterns at runtime.
+  - Provide a tiny GM_setClipboard / GM_getValue / GM_setValue shim backed by
+    @JavascriptInterface (ClipboardManager + SharedPreferences).
+  - Inject in both onPageCommitVisible and onPageFinished.
+- Avoid ugly WebToApp white top bar with close button:
+  - Build a clean native Activity + WebView wrapper directly instead of
+    third-party wrapper tools that inject chrome.
+- Search engine CAPTCHA (Google reCAPTCHA):
+  - Long multi-site: queries inside fresh WebViews on shared mobile IPs often
+    trigger Google's "I'm not a robot" check.
+  - Never attempt to bypass or automate CAPTCHAs.
+  - Enabling cookies lets a manual pass persist; alternatively offer an option
+    to open search URLs in the device's default browser.
