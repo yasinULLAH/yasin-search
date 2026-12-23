@@ -23,6 +23,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -81,7 +82,7 @@ public class MainActivity extends Activity {
         loadUserscript();
 
         rootLayout = new FrameLayout(this);
-        rootLayout.setBackgroundColor(Color.parseColor("#047857"));
+        rootLayout.setBackgroundColor(Color.parseColor("#F3F6F4"));
 
         FrameLayout contentFrame = new FrameLayout(this);
         contentFrame.setBackgroundColor(Color.parseColor("#F3F6F4"));
@@ -118,23 +119,26 @@ public class MainActivity extends Activity {
         try {
             Window window = getWindow();
             if (window != null) {
-                window.setStatusBarColor(Color.parseColor("#047857"));
-                window.setNavigationBarColor(Color.parseColor("#F3F6F4"));
+                window.setStatusBarColor(Color.TRANSPARENT);
+                window.setNavigationBarColor(Color.TRANSPARENT);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    window.setNavigationBarContrastEnforced(false);
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    WindowManager.LayoutParams lp = window.getAttributes();
+                    if (lp != null) {
+                        lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                        window.setAttributes(lp);
+                    }
+                }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     window.setDecorFitsSystemWindows(false);
-                    rootLayout.post(() -> {
-                        try {
-                            WindowInsetsController ctrl = window.getInsetsController();
-                            if (ctrl != null) {
-                                ctrl.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
-                            }
-                        } catch (Throwable ignored) {
-                        }
-                    });
                 }
             }
         } catch (Throwable ignored) {
         }
+
+        rootLayout.post(this::hideSystemBars);
 
         applySafeInsets(rootLayout);
         rootLayout.requestApplyInsets();
@@ -315,6 +319,41 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void hideSystemBars() {
+        try {
+            Window window = getWindow();
+            if (window == null) return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                WindowManager.LayoutParams lp = window.getAttributes();
+                if (lp != null && lp.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES) {
+                    lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                    window.setAttributes(lp);
+                }
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                window.setDecorFitsSystemWindows(false);
+                WindowInsetsController ctrl = window.getInsetsController();
+                if (ctrl != null) {
+                    ctrl.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    ctrl.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                }
+            } else {
+                View decor = window.getDecorView();
+                if (decor != null) {
+                    decor.setSystemUiVisibility(
+                            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                                    | View.SYSTEM_UI_FLAG_FULLSCREEN
+                                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    );
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void applySafeInsets(View target) {
         target.setOnApplyWindowInsetsListener((v, insets) -> {
             int top;
@@ -322,20 +361,25 @@ public class MainActivity extends Activity {
             int left;
             int right;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                Insets bars = insets.getInsets(
-                        WindowInsets.Type.systemBars()
-                                | WindowInsets.Type.displayCutout()
-                                | WindowInsets.Type.ime()
-                );
-                top = bars.top;
-                bottom = bars.bottom;
-                left = bars.left;
-                right = bars.right;
+                Insets cutout = insets.getInsets(WindowInsets.Type.displayCutout());
+                Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                top = Math.max(cutout.top, ime.top);
+                bottom = Math.max(cutout.bottom, ime.bottom);
+                left = Math.max(cutout.left, ime.left);
+                right = Math.max(cutout.right, ime.right);
             } else {
-                top = insets.getSystemWindowInsetTop();
-                bottom = insets.getSystemWindowInsetBottom();
-                left = insets.getSystemWindowInsetLeft();
-                right = insets.getSystemWindowInsetRight();
+                int minIme = Math.round(120 * getResources().getDisplayMetrics().density);
+                int rawBottom = insets.getSystemWindowInsetBottom();
+                top = 0;
+                bottom = rawBottom > minIme ? rawBottom : 0;
+                left = 0;
+                right = 0;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && insets.getDisplayCutout() != null) {
+                    top = insets.getDisplayCutout().getSafeInsetTop();
+                    left = insets.getDisplayCutout().getSafeInsetLeft();
+                    right = insets.getDisplayCutout().getSafeInsetRight();
+                    bottom = Math.max(bottom, insets.getDisplayCutout().getSafeInsetBottom());
+                }
             }
             v.setPadding(left, top, right, bottom);
             return insets;
@@ -477,6 +521,22 @@ public class MainActivity extends Activity {
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
             startActivity(intent);
         } catch (Exception ignored) {
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (rootLayout != null) {
+            rootLayout.post(this::hideSystemBars);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            hideSystemBars();
         }
     }
 
