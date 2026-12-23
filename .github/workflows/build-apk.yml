@@ -1,13 +1,6 @@
 name: Build Android APK & Release
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'android/**'
-      - 'userscripts/yasin-fatwa-whatsapp-copy.user.js'
-      - 'offline.html'
-      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
 permissions:
