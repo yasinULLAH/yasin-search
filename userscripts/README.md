@@ -35,7 +35,12 @@ Your userscript manager will automatically detect the `.user.js` header and prom
 2. Open the direct install link above and tap **Install**.
    *(Or open `yasin-fatwa-whatsapp-copy.user.js`, copy all text, open Tampermonkey Dashboard → **+**, paste, and save.)*
 
-### 3. Android APK (`shiaho777/web-to-app`)
+### 3. Native Android APK (Recommended — Pre-installed!)
+This userscript is **already built into the official Yasin Islamic Search Android APK** (~211 KB, fullscreen, permanently signed, zero setup needed):
+- Download from **[GitHub Releases](https://github.com/yasinULLAH/yasin-search/releases/latest)**.
+- Uses a native Android clipboard (`ClipboardManager`) and persistent `SharedPreferences` bridge automatically on all 76 matched domains.
+
+### 4. Alternative: Manual APK with `shiaho777/web-to-app`
 1. Copy `yasin-fatwa-whatsapp-copy.user.js` to your phone.
 2. Open your project in **WebToApp** → **Extensions / Modules / Userscripts**.
 3. Tap **Import / Add UserScript**, select the file, enable it, and allow **Clipboard (`GM_setClipboard`)** permission.

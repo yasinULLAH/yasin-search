@@ -5,16 +5,21 @@
 </p>
 
 [![Live App](https://img.shields.io/badge/Live_App-yasinullah.github.io-047857?style=flat-square&logo=githubpages&logoColor=white)](https://yasinullah.github.io/yasin-search/)
+[![Android APK](https://img.shields.io/badge/Android_APK-Latest_Release-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/yasinULLAH/yasin-search/releases/latest)
 [![PWA](https://img.shields.io/badge/PWA-Installable_&_Offline-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://yasinullah.github.io/yasin-search/)
 [![HTML](https://img.shields.io/badge/Single--File-HTML_App-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
 
 A single-file, mobile-first Islamic fatwa search PWA. Search **70+ authentic Sunni Islamic sources** through Google with `site:` filters joined by `|` (OR), scope results by **sect, madhab, and Darul Ifta**, and generate a **sect-locked AI research prompt** for Google AI Mode (Gemini), Perplexity, and ChatGPT.
 
-## Live App
+## Live App & Android APK
 
-**https://yasinullah.github.io/yasin-search/**
+- **Live Web App (PWA):** https://yasinullah.github.io/yasin-search/
+- **Android APK (Latest Release, ~211 KB):** https://github.com/yasinULLAH/yasin-search/releases/latest
+- **Fatwa WhatsApp Copy UserScript (v3.2.0):** https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
 
-Open the link in Chrome/Edge (HTTPS) and tap **Install App** to install it as a standalone offline-capable app.
+Open the web link in Chrome/Edge (HTTPS) and tap **Install App** for the PWA — **or** download the permanently signed, sticky-fullscreen **Android APK** from GitHub Releases (built automatically by GitHub Actions, with the WhatsApp Copy userscript already pre-installed for 76 fatwa sites).
+
+> **Android install tip:** If your phone stays stuck on `"Installing..."` (seen on some OEM installers such as Infinix XOS), temporarily turn off **Google Play Protect** while installing, then turn it back on. Future APK versions update directly over the old app without uninstalling.
 
 ## Features
 
@@ -25,14 +30,18 @@ Open the link in Chrome/Edge (HTTPS) and tap **Install App** to install it as a 
 - **Hubs & Guide** — IslamQA.org and Darulifta.info sub-hub browsers plus corpus statistics.
 - **History & Bookmarks** — grouped, deduplicated recent searches with per-action re-run, saved queries, presets, and JSON backup/restore.
 - **Urdu / Arabic / English input** — auto RTL/LTR detection, voice input, and an on-screen Fiqh keypad.
-- **Installable PWA** — offline caching via service worker, install prompts, and iOS/Android/desktop install guidance.
+- **Installable PWA & Native Android APK** — offline fallback, permanently signed fullscreen Android APK (~211 KB, zero white top bar, edge-to-edge layout, voice mic support, downloads, swipe-to-reveal system bars), built automatically via GitHub Actions.
+- **Built-in Fatwa WhatsApp Copy Tool (v3.2.0)** — compact draggable icon-only pill on **76 Sunni fatwa & ifta sites** (Urdu, Arabic, English & Hindi) to copy Question, Answer, or Both in WhatsApp format (**without link by default**, toggleable). Pre-installed in the Android APK and also available standalone for Tampermonkey/Violentmonkey.
 - **Zero backend** — all data stays locally in `localStorage`; no account, no tracking, no API keys.
 
 ## Files
 
 - `index.html` — main application (search, sources directory, hubs, history/saved, settings, AI launcher, PWA install UI)
+- `android/` & `.github/workflows/build-apk.yml` — pure Android SDK fullscreen WebView APK & automated GitHub Actions release pipeline
+- `userscripts/yasin-fatwa-whatsapp-copy.user.js` & `userscripts/README.md` — Fatwa WhatsApp Copy userscript v3.2.0 (76 domains) and manual install guide
 - `fatwa_websites_directory.json` — reference directory of Islamic fatwa websites
 - `build pwa make html app offline and installable yasin best working re-run this for updates best for html only Yasin best.pyw` — PWA builder (icons, manifest, service worker, offline page, version bump)
+- `WEB-TO-APP-APK-GUIDE.md` — APK guide & ready-to-share WhatsApp/Facebook messages
 - `CLIENT-README.md`, `FEATURES-REPORT.md` — detailed client documentation and feature report
 
 Generated PWA files (do not edit by hand): `manifest.json`, `sw.js`, `pwa-register.js`, `offline.html`, `version.json`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`.

@@ -1,10 +1,11 @@
 # Build the Yasin Islamic Search APK
 
-> **Recommended — Clean Native APK (GitHub Actions, Zero White Bar!):**
-> This repo now builds a **tiny, signed, full-screen native Android APK** automatically on GitHub Actions — **no PC specs needed, no ugly white top bar / close button, proper Android safe areas, and built-in Fatwa WhatsApp Copy userscript v3.2.0** (with native Android clipboard & persistent link toggle across all 76 fatwa sites).
-> - Download the latest APK from **[GitHub Releases](https://github.com/yasinULLAH/yasin-search/releases/latest)**.
-> - Rebuild anytime via GitHub → **Actions** → **Build Android APK & Release** → **Run workflow**.
-> - *(Optional for seamless future updates over older APKs: add repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.)*
+> **Recommended — Clean Native Android APK (GitHub Actions, Fullscreen & Zero White Bar!):**
+> This repo builds a **tiny (~211 KB), permanently signed, sticky-fullscreen native Android APK** automatically on GitHub Actions — **no PC specs needed, no white top bar / close button, no empty cutout strip, proper keyboard padding, and built-in Fatwa WhatsApp Copy userscript v3.2.0** (native Android clipboard & persistent link toggle across all 76 fatwa sites).
+> - **Latest APK download:** **[Yasin Islamic Search APK (Latest Release)](https://github.com/yasinULLAH/yasin-search/releases/latest)** *(current: `v1.0.8` — future releases update directly over the old app)*
+> - **Rebuild anytime:** GitHub → **Actions** → **Build Android APK & Release** → **Run workflow**.
+> - **Install tip (Infinix / XOS / Android 13):** If the installer stays stuck on `"Installing..."`, temporarily turn off **Google Play Protect** during installation, then turn it back on after.
+> - **Fullscreen tip:** Swipe inward from the top or bottom edge anytime to peek at the status bar or navigation buttons; they auto-hide again.
 
 ---
 
@@ -109,12 +110,17 @@ What it adds on **76 Sunni fatwa & ifta sites** *(Urdu, Arabic, English & Hindi 
 • اردو، عربی اور انگلش میں تلاش + وائس ان پٹ اور فقہی کی پیڈ
 • *100% مفت، کوئی اکاؤنٹ نہیں، کوئی اشتہار نہیں — انسٹال ایبل PWA*
 
-📲 *موبائل پر ابھی استعمال کریں / ایپ انسٹال کریں:*
+📲 *اینڈرائیڈ APK ڈاؤن لوڈ کریں (فل اسکرین، صرف 211 KB — WhatsApp کاپی فیچر پہلے سے شامل!):*
+https://github.com/yasinULLAH/yasin-search/releases/latest
+
+🌐 *یا براؤزر میں ابھی استعمال کریں / PWA انسٹال کریں:*
 https://yasinullah.github.io/yasin-search/
 
-📋 *اضافی سہولت (Tampermonkey / WebToApp):*
+📋 *ڈیسک ٹاپ / براؤزر کے لیے الگ UserScript (Tampermonkey):*
 76 فتاویٰ ویب سائٹس سے *سوال، جواب یا دونوں* ایک کلک میں واٹس ایپ فارمیٹ میں کاپی کریں *(ربط کے ساتھ یا بغیر ربط — بطورِ ڈیفالٹ بغیر ربط)*:
 https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
+
+💡 *انسٹالیشن نوٹ:* اگر فون پر `"Installing..."` پر رک جائے تو انسٹال کے دوران عارضی طور پر **Play Protect** بند کر دیں اور انسٹال ہونے کے بعد واپس آن کر دیں۔
 
 جزاکم اللہ خیراً — صدقہ جاریہ سمجھ کر علماء و طلبہ کے ساتھ شیئر کریں۔ 🤲
 ```
@@ -139,12 +145,17 @@ _Multi-Site Sunni Fatawa Search & AI Summary Engine_
 • Urdu, Arabic & English support with auto RTL/LTR, voice search & quick Fiqh keypad
 • *Installable offline-capable PWA* — zero ads, zero login, zero tracking
 
-🔗 *Open / Install the App:*
+📲 *Download Android APK (Fullscreen, ~211 KB, Built-in WhatsApp Copy Pill!):*
+https://github.com/yasinULLAH/yasin-search/releases/latest
+
+🌐 *Or Open / Install Web App (PWA):*
 https://yasinullah.github.io/yasin-search/
 
-📋 *Optional Fatwa WhatsApp Copy Tool (Tampermonkey / WebToApp):*
-Adds a tiny icon-only pill on *76 fatwa & ifta sites* to copy the Question, Answer, or Both in clean WhatsApp format (with or without link — default is *without link*):
+📋 *Standalone UserScript (Desktop / Browser Tampermonkey):*
+Adds a compact icon-only pill on *76 fatwa & ifta sites* to copy the Question, Answer, or Both in clean WhatsApp format (with or without link — default is *without link*):
 https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
+
+💡 *Android install tip:* If installation stalls on `"Installing..."`, temporarily turn off Play Protect during install, then turn it back on.
 
 Please share with scholars, students, and anyone seeking authentic Islamic guidance. JazakAllahu Khairan! 🤲
 ```
@@ -160,12 +171,15 @@ Search 70+ authentic Sunni fatwa websites in one click — scoped by sect, madha
 
 70 سے زائد مستند اہلِ سنت دارالافتاء اور علمی ویب سائٹس میں ایک ساتھ تلاش — دیوبندی، بریلوی، سلفی، حنفی، شافعی، مالکی، حنبلی فلٹرز کے ساتھ۔ مکمل طور پر مفت اور بغیر اشتہارات!
 
-✅ Install / Open Now (PWA):
+📲 Download Android APK (Fullscreen, Built-in WhatsApp Copy Tool):
+https://github.com/yasinULLAH/yasin-search/releases/latest
+
+✅ Open / Install Web App (PWA):
 https://yasinullah.github.io/yasin-search/
 
-📋 Bonus WhatsApp Copy UserScript (for 76 fatwa sites):
+📋 Standalone UserScript (Tampermonkey, 76 fatwa sites):
 https://yasinullah.github.io/yasin-search/userscripts/yasin-fatwa-whatsapp-copy.user.js
 
 Built for Ulama, Tulaba & the general public. Share as Sadaqah Jariyah! 🤲
-#IslamicSearch #Fatawa #DarulIfta #Ulama #Tulaba #SunniSources #Fiqh #IslamicApp
+#IslamicSearch #Fatawa #DarulIfta #Ulama #Tulaba #SunniSources #Fiqh #IslamicApp #AndroidAPK
 ```
