@@ -2084,7 +2084,8 @@
           navigator.clipboard.writeText(promptText).catch(() => {});
           copied = true;
         }
-        launchUrl(chatUrl);
+        // Show the message first, then open the chat, so the hint is painted
+        // before this tab goes to the background.
         showToast(
           copied
             ? `Prompt copied — in ${label}, click the message box and paste (Ctrl+V, or long-press → Paste), then send. If Chrome asked for clipboard access, tap Allow.`
@@ -2092,6 +2093,7 @@
           copied ? 'success' : 'warn',
           8000
         );
+        launchUrl(chatUrl);
       }
 
       // Option 1: open Google AI Mode with URL prompt (Gemini may show its consent screen)
@@ -2336,11 +2338,36 @@
         }
         el.textContent = message;
         container.appendChild(el);
-        setTimeout(() => {
+
+        const shownFor = duration || 2800;
+        let hideTimer = null;
+        const removeToast = () => {
+          clearTimeout(hideTimer);
+          document.removeEventListener('visibilitychange', onVisibility);
+          window.removeEventListener('focus', onFocus);
           el.style.opacity = '0';
           el.style.transition = 'opacity 0.2s ease';
           setTimeout(() => el.remove(), 220);
-        }, duration || 2800);
+        };
+        const restartTimer = () => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(removeToast, shownFor);
+        };
+        // Hold the timer while this tab is in the background. A launch opens a new
+        // tab, so the message must still be readable when the user comes back.
+        function onVisibility() {
+          if (document.hidden) {
+            clearTimeout(hideTimer);
+          } else {
+            restartTimer();
+          }
+        }
+        function onFocus() {
+          if (!document.hidden) restartTimer();
+        }
+        document.addEventListener('visibilitychange', onVisibility);
+        window.addEventListener('focus', onFocus);
+        restartTimer();
       }
 
       // Synchronous, permission-free copy (works inside a click gesture without
