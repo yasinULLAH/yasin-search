@@ -868,6 +868,12 @@
               </button>
             </div>
 
+            <div id="geminiLaunchPrefHint" class="hidden text-[11px] flex flex-wrap items-center gap-1.5" style="color: var(--text-muted);">
+              <i data-lucide="bookmark-check" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);"></i>
+              <span id="geminiLaunchPrefHintText"></span>
+              <button type="button" id="changeGeminiLaunchPrefBtn" class="font-bold underline" style="color: var(--accent);">Change in Settings</button>
+            </div>
+
             <!-- Collapsible Full AI Prompt Preview -->
             <div id="aiPromptPreviewBox" class="hidden subtle-box rounded-xl p-3 text-xs whitespace-pre-wrap leading-relaxed font-mono" style="color: var(--text-secondary);"></div>
           </div>
@@ -1109,6 +1115,17 @@
                 </div>
 
                 <div class="space-y-1.5">
+                  <label for="geminiLaunchPrefSelect" class="text-xs font-bold" style="color: var(--text-muted);">Google AI / Gemini Launch Prompt</label>
+                  <select id="geminiLaunchPrefSelect" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                    <option value="ask">Always Ask (Show Prompt)</option>
+                    <option value="direct">Option 1 — Google AI Mode (Consent Screen)</option>
+                    <option value="paste">Option 2 — Copy Prompt &amp; Open Gemini</option>
+                    <option value="normal">Normal Google (No Restrictions)</option>
+                  </select>
+                  <p class="text-[11px]" style="color: var(--text-muted);">Choose whether to skip the Gemini choice popup automatically or change a remembered choice.</p>
+                </div>
+
+                <div class="space-y-1.5">
                   <div class="flex items-center justify-between">
                     <label for="batchSizeSlider" class="text-xs font-bold" style="color: var(--text-muted);">Max Sites per Google Query Batch</label>
                     <span id="batchSizeValue" class="text-xs font-extrabold" style="color: var(--accent);">20 sites</span>
@@ -1345,6 +1362,14 @@
           <i data-lucide="globe" class="w-3.5 h-3.5"></i>
           <span>Just Search Normal Google (No Restrictions)</span>
         </button>
+
+        <label for="geminiRememberChoice" class="subtle-box rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" id="geminiRememberChoice" class="mt-0.5 w-4 h-4 rounded accent-emerald-700 shrink-0">
+          <span class="flex flex-col">
+            <span class="text-xs font-bold" style="color: var(--text-primary);">Remember my choice (don&apos;t show this again)</span>
+            <span class="text-[11px]" style="color: var(--text-muted);">You can change this anytime in Settings.</span>
+          </span>
+        </label>
       </div>
     </div>
   </div>
@@ -1493,6 +1518,7 @@
         langFilter: '',
         engine: 'google',
         launchMode: 'tab',
+        geminiLaunchPref: 'ask',
         batchSize: 20,
         theme: 'emerald',
         arabicFont: "'Noto Naskh Arabic', 'IBM Plex Sans Arabic', sans-serif",
@@ -1523,6 +1549,7 @@
           else merged.history = dedupeHistoryEntries(merged.history);
           if (!Array.isArray(merged.bookmarks)) merged.bookmarks = [];
           merged.batchSize = Math.min(28, Math.max(10, Number(merged.batchSize) || 20));
+          if (!['ask', 'direct', 'paste', 'normal'].includes(merged.geminiLaunchPref)) merged.geminiLaunchPref = 'ask';
           return merged;
         } catch (e) {
           return cloneDefaults();
@@ -1805,8 +1832,22 @@
         errEl.classList.add('hidden');
 
         if (platform === 'google_ai') {
+          if (state.geminiLaunchPref === 'direct') {
+            launchGeminiDirect();
+            return;
+          }
+          if (state.geminiLaunchPref === 'paste') {
+            launchGeminiPasteMode();
+            return;
+          }
+          if (state.geminiLaunchPref === 'normal') {
+            executeNormalGoogleSearch();
+            return;
+          }
           const prompt = buildAiPrompt(q, true);
           document.getElementById('geminiPromptPreview').textContent = prompt;
+          const rememberEl = document.getElementById('geminiRememberChoice');
+          if (rememberEl) rememberEl.checked = false;
           openModal('geminiLaunchModal');
           return;
         }
@@ -3329,16 +3370,67 @@
         document.getElementById('mainSearchBtn').addEventListener('click', () => executeSearch());
         document.getElementById('mainAiSummaryBtn').addEventListener('click', () => launchAiPlatform('google_ai'));
         document.getElementById('mainNormalGoogleBtn').addEventListener('click', executeNormalGoogleSearch);
+        function getGeminiPrefLabel(pref) {
+          if (pref === 'direct') return 'Google AI Mode (Consent Screen)';
+          if (pref === 'paste') return 'Copy Prompt & Open Gemini';
+          if (pref === 'normal') return 'Normal Google';
+          return 'Always Ask';
+        }
+
+        function updateGeminiLaunchPrefUI() {
+          const sel = document.getElementById('geminiLaunchPrefSelect');
+          if (sel) sel.value = state.geminiLaunchPref || 'ask';
+          const hint = document.getElementById('geminiLaunchPrefHint');
+          const hintText = document.getElementById('geminiLaunchPrefHintText');
+          if (!hint || !hintText) return;
+          if (state.geminiLaunchPref && state.geminiLaunchPref !== 'ask') {
+            hintText.textContent = `Gemini default: ${getGeminiPrefLabel(state.geminiLaunchPref)}`;
+            hint.classList.remove('hidden');
+          } else {
+            hint.classList.add('hidden');
+          }
+        }
+
+        function saveGeminiPrefIfChecked(pref) {
+          const rememberEl = document.getElementById('geminiRememberChoice');
+          if (rememberEl && rememberEl.checked) {
+            state.geminiLaunchPref = pref;
+            saveState();
+            updateGeminiLaunchPrefUI();
+            rememberEl.checked = false;
+            return true;
+          }
+          return false;
+        }
+
         document.getElementById('launchGoogleAiBtn').addEventListener('click', () => launchAiPlatform('google_ai'));
         document.getElementById('launchPerplexityBtn').addEventListener('click', () => launchAiPlatform('perplexity'));
         document.getElementById('launchChatGptBtn').addEventListener('click', () => launchAiPlatform('chatgpt'));
         document.getElementById('launchNormalGoogleBtn').addEventListener('click', executeNormalGoogleSearch);
 
-        document.getElementById('geminiDirectBtn').addEventListener('click', launchGeminiDirect);
-        document.getElementById('geminiPasteModeBtn').addEventListener('click', launchGeminiPasteMode);
+        document.getElementById('geminiDirectBtn').addEventListener('click', () => {
+          const saved = saveGeminiPrefIfChecked('direct');
+          launchGeminiDirect();
+          if (saved) showToast('Saved default — change anytime in Settings');
+        });
+        document.getElementById('geminiPasteModeBtn').addEventListener('click', () => {
+          const saved = saveGeminiPrefIfChecked('paste');
+          launchGeminiPasteMode();
+          if (saved) showToast('Saved default — change anytime in Settings');
+        });
         document.getElementById('geminiNormalGoogleBtn').addEventListener('click', () => {
+          const saved = saveGeminiPrefIfChecked('normal');
           closeModal('geminiLaunchModal');
           executeNormalGoogleSearch();
+          if (saved) showToast('Saved default — change anytime in Settings');
+        });
+        document.getElementById('changeGeminiLaunchPrefBtn').addEventListener('click', () => {
+          switchTab('settings');
+          const sel = document.getElementById('geminiLaunchPrefSelect');
+          if (sel) {
+            sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            sel.focus();
+          }
         });
 
         document.getElementById('headerInstallPwaBtn').addEventListener('click', handleInstallPwaClick);
@@ -3699,6 +3791,15 @@
           showToast(`Launch mode: ${lmSelect.value === 'popup' ? 'Centered Popup' : 'New Tab'}`);
         });
 
+        const geminiPrefSelect = document.getElementById('geminiLaunchPrefSelect');
+        updateGeminiLaunchPrefUI();
+        geminiPrefSelect.addEventListener('change', () => {
+          state.geminiLaunchPref = geminiPrefSelect.value;
+          saveState();
+          updateGeminiLaunchPrefUI();
+          showToast(`Gemini prompt: ${getGeminiPrefLabel(state.geminiLaunchPref)}`);
+        });
+
         const bsSlider = document.getElementById('batchSizeSlider');
         const bsVal = document.getElementById('batchSizeValue');
         bsSlider.value = String(state.batchSize);
@@ -3717,6 +3818,7 @@
           document.getElementById('searchInput').value = state.query;
           document.getElementById('arabicFontSelect').value = state.arabicFont;
           document.getElementById('launchModeSelect').value = state.launchMode;
+          updateGeminiLaunchPrefUI();
           document.getElementById('batchSizeSlider').value = String(state.batchSize);
           document.getElementById('batchSizeValue').textContent = `${state.batchSize} sites`;
           document.getElementById('exactPhraseToggle').checked = false;
