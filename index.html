@@ -251,6 +251,58 @@
       padding-bottom: 0.5rem;
       padding-left: max(0.875rem, var(--safe-left));
       padding-right: max(0.875rem, var(--safe-right));
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /* ---- App-bar back navigation (Material / Google style) ---- */
+    .nav-back-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .nav-back-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .nav-back-btn:active { transform: scale(0.93); }
+    .nav-back-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .nav-back-btn.hidden { display: none !important; }
+
+    /* When in-app history exists the header becomes a sticky contextual
+       app bar (so the back arrow is always within reach) and the back
+       arrow takes the place of the app logo. */
+    body.has-back-history .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    body.has-back-history .app-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background-color: var(--bg-canvas);
+      border-bottom: 1.5px solid var(--border-color);
+      box-shadow: 0 6px 18px rgba(13, 27, 20, 0.07);
+      z-index: -1;
+    }
+    body.has-back-history .app-header .brand-icon-img {
+      display: none;
     }
 
     .app-content {
@@ -564,9 +616,13 @@
 
     <!-- Main Scrollable Viewport -->
     <main class="app-main flex-1 min-w-0">
-      <!-- Non-Sticky Top Header (scrolls cleanly out of view on mobile) -->
+      <!-- Top Header: non-sticky at the root, sticky contextual app bar with
+           a back arrow whenever the user has navigated inside the app -->
       <header class="app-header max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" id="navBackBtn" class="nav-back-btn hidden" aria-label="Go back" title="Go back">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
           <img src="./icon-192.png" alt="Yasin Islamic Search Logo" class="w-10 h-10 rounded-xl shrink-0 lg:hidden brand-icon-img">
           <div class="min-w-0">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">Yasin Islamic Search</h1>
@@ -2392,7 +2448,7 @@
         const win = tryLaunchUrl(url);
         if (win) {
           if (typeof onOpen === 'function') onOpen();
-          closeModal('copyLaunchModal');
+          dismissModalForLaunch('copyLaunchModal');
           return;
         }
 
@@ -2414,7 +2470,7 @@
         }
 
         if (typeof onOpen === 'function') onOpen();
-        closeModal('copyLaunchModal');
+        dismissModalForLaunch('copyLaunchModal');
         showFallbackModal(url, `Open ${label}`, `Your browser blocked the automatic window. Tap below to open ${label}, then paste your prompt:`, `Open ${label} in New Tab`);
       }
 
@@ -2481,7 +2537,7 @@
         if (!q) return;
         const prompt = buildAiPrompt(q, true);
         const url = `https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`;
-        closeModal('geminiLaunchModal');
+        dismissModalForLaunch('geminiLaunchModal');
         recordAiLaunch(q, `Google AI Mode (${getScopeDescription()})`, 'ai_google');
         launchUrl(url);
         showToast('Opened Google AI Mode with sect-locked prompt');
@@ -2496,7 +2552,7 @@
         const q = getCurrentQuery();
         if (!q) return;
         const prompt = buildAiPrompt(q, false);
-        closeModal('geminiLaunchModal');
+        dismissModalForLaunch('geminiLaunchModal');
 
         // Copy BEFORE opening external tab/window while document has focus
         let copied = copyTextSync(prompt);
@@ -2945,7 +3001,139 @@
       }
 
       // ==================== NAVIGATION ====================
-      function switchTab(tabName) {
+      // History-backed navigation so the on-screen back arrow, the browser
+      // back button, the Android hardware back key and full-screen APK/PWA
+      // back gestures all behave like a real app: overlay -> previous screen
+      // -> exit. Every in-app screen change is stored in the session history.
+      let navRoute = { idx: 0, view: 'search', modal: null };
+      let navApplying = false;
+      const NAV_VIEW_FALLBACK = 'search';
+
+      function visibleModalId() {
+        for (let i = 0; i < MODAL_IDS.length; i++) {
+          const el = document.getElementById(MODAL_IDS[i]);
+          if (el && !el.classList.contains('hidden')) return MODAL_IDS[i];
+        }
+        return null;
+      }
+
+      function syncBackAffordance() {
+        const hasHistory = !!(navRoute && navRoute.idx > 0);
+        document.body.classList.toggle('has-back-history', hasHistory);
+        const btn = document.getElementById('navBackBtn');
+        if (btn) {
+          btn.classList.toggle('hidden', !hasHistory);
+          btn.setAttribute('aria-hidden', hasHistory ? 'false' : 'true');
+        }
+      }
+
+      function writeNavHistory(route) {
+        const next = {
+          idx: (navRoute.idx || 0) + 1,
+          view: route.view || NAV_VIEW_FALLBACK,
+          modal: route.modal || null
+        };
+        try {
+          history.pushState({
+            yasinNav: true,
+            idx: next.idx,
+            view: next.view,
+            modal: next.modal
+          }, '', location.href);
+          navRoute = next;
+        } catch (e) {
+          // Some browsers throttle pushState. Never increment the depth when no
+          // entry was created, otherwise the back arrow could leave the app.
+          navRoute = {
+            idx: navRoute.idx || 0,
+            view: next.view,
+            modal: next.modal
+          };
+          try {
+            history.replaceState({
+              yasinNav: true,
+              idx: navRoute.idx,
+              view: navRoute.view,
+              modal: navRoute.modal
+            }, '', location.href);
+          } catch (e2) {}
+        }
+        syncBackAffordance();
+      }
+
+      function resetNavHistory() {
+        navRoute = { idx: 0, view: state.activeTab || NAV_VIEW_FALLBACK, modal: null };
+        try {
+          history.replaceState({
+            yasinNav: true,
+            idx: 0,
+            view: navRoute.view,
+            modal: null
+          }, '', location.href);
+        } catch (e) {}
+        syncBackAffordance();
+      }
+
+      function applyNavRoute(route) {
+        const target = route && typeof route === 'object' ? route : {};
+        const view = target.view || NAV_VIEW_FALLBACK;
+        const modal = target.modal || null;
+        navApplying = true;
+        try {
+          if (view !== state.activeTab) {
+            switchTab(view, { history: false });
+          }
+          const openId = visibleModalId();
+          if (openId && openId !== modal) {
+            closeModal(openId, { history: false });
+          }
+          if (modal && modal !== openId && document.getElementById(modal)) {
+            openModal(modal, { history: false });
+          }
+        } finally {
+          navApplying = false;
+        }
+        navRoute = {
+          idx: typeof target.idx === 'number' ? target.idx : 0,
+          view: view,
+          modal: modal
+        };
+        saveState();
+        syncBackAffordance();
+      }
+
+      function navHistoryMatches() {
+        if (!navRoute || !(navRoute.idx > 0)) return false;
+        try {
+          const st = history.state;
+          return !!(st && st.yasinNav && (st.idx || 0) === navRoute.idx);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function goBackInApp() {
+        if (navHistoryMatches()) {
+          try { history.back(); return; } catch (e) {}
+        }
+        syncBackAffordance();
+      }
+
+      function initAppHistory() {
+        resetNavHistory();
+        window.addEventListener('popstate', (event) => {
+          const s = event.state;
+          if (s && s.yasinNav) {
+            applyNavRoute(s);
+          } else {
+            applyNavRoute({ idx: 0, view: NAV_VIEW_FALLBACK, modal: null });
+          }
+        });
+      }
+
+      function switchTab(tabName, options) {
+        const opts = options || {};
+        const changed = state.activeTab !== tabName;
         state.activeTab = tabName;
         ['search', 'sources', 'hubs', 'saved', 'settings'].forEach(t => {
           const sec = document.getElementById(`view-${t}`);
@@ -2955,8 +3143,12 @@
           btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
         });
         saveState();
-        window.scrollTo(0, 0);
+        if (opts.scroll !== false) window.scrollTo(0, 0);
         if (window.lucide) window.lucide.createIcons();
+        if (!navApplying && opts.history !== false && (changed || (navRoute && navRoute.modal))) {
+          writeNavHistory({ view: tabName, modal: null });
+        }
+        syncBackAffordance();
       }
 
       function switchHubSubtab(sub) {
@@ -2981,21 +3173,64 @@
         document.body.classList.toggle('modal-open', anyOpen);
       }
 
-      function openModal(id) {
+      function openModal(id, options) {
         const el = document.getElementById(id);
-        if (el) el.classList.remove('hidden');
+        if (!el) return;
+        const opts = options || {};
+        const wasHidden = el.classList.contains('hidden');
+        el.classList.remove('hidden');
         syncModalBodyLock();
         if (window.lucide) window.lucide.createIcons();
+        if (wasHidden && !navApplying && opts.history !== false) {
+          writeNavHistory({ view: state.activeTab, modal: id });
+        }
       }
 
-      function closeModal(id) {
+      function closeModal(id, options) {
         const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
+        if (!el) return;
+        const opts = options || {};
+        const wasOpen = !el.classList.contains('hidden');
+        el.classList.add('hidden');
         if (id === 'copyLaunchModal') {
           resetCopyLaunchTimerUi();
           pendingCopyLaunch = null;
         }
         syncModalBodyLock();
+        if (!wasOpen) {
+          syncBackAffordance();
+          return;
+        }
+        if (navApplying || opts.history === false) {
+          syncBackAffordance();
+          return;
+        }
+        // Closing a modal behaves exactly like the browser back button:
+        // step back one history entry instead of leaving a dead entry behind.
+        if (navRoute && navRoute.modal === id && navHistoryMatches()) {
+          try { history.back(); return; } catch (e) {}
+        }
+        syncBackAffordance();
+      }
+
+      // Used when a modal closes because the app is leaving for an external
+      // search/AI page. Calling history.back() here could cancel the freshly
+      // started navigation in the APK WebView, so the entry is replaced
+      // instead of popped.
+      function dismissModalForLaunch(id) {
+        closeModal(id, { history: false });
+        if (navRoute && navRoute.idx > 0 && navRoute.modal === id) {
+          navRoute = { idx: navRoute.idx, view: navRoute.view, modal: null };
+          try {
+            history.replaceState({
+              yasinNav: true,
+              idx: navRoute.idx,
+              view: navRoute.view,
+              modal: null
+            }, '', location.href);
+          } catch (e) {}
+          syncBackAffordance();
+        }
       }
 
       // ==================== RENDERERS ====================
@@ -4108,7 +4343,7 @@
         });
         document.getElementById('geminiNormalGoogleBtn').addEventListener('click', () => {
           const saved = saveGeminiPrefIfChecked('normal');
-          closeModal('geminiLaunchModal');
+          dismissModalForLaunch('geminiLaunchModal');
           executeNormalGoogleSearch();
           if (saved) showToast('Saved default — change anytime in Settings');
         });
@@ -4606,10 +4841,15 @@
           }
         });
 
+        // In-app back arrow (also covers the home-screen PWA / APK where no
+        // browser chrome exists to provide a back button).
+        const navBackBtn = document.getElementById('navBackBtn');
+        if (navBackBtn) navBackBtn.addEventListener('click', goBackInApp);
+
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            MODAL_IDS.forEach(closeModal);
+            MODAL_IDS.forEach(mid => closeModal(mid));
             return;
           }
           const tag = (e.target && e.target.tagName) || '';
@@ -4641,7 +4881,8 @@
         renderSavedTab();
         updateSearchPreview();
         initPwaInstall();
-        switchTab(state.activeTab || 'search');
+        initAppHistory();
+        switchTab(state.activeTab || 'search', { history: false });
         switchHubSubtab(state.activeHubSubtab || 'islamqa');
         if (window.lucide) window.lucide.createIcons();
       }

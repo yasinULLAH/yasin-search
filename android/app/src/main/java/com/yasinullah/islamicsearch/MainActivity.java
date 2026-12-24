@@ -58,6 +58,10 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ProgressBar progressBar;
     private FrameLayout rootLayout;
+    private View webBackButton;
+    private long lastBackPressAt = 0;
+    private static final long BACK_EXIT_WINDOW_MS = 2000;
+    private static final String APP_HOST_PREFIX = "https://yasinullah.github.io/yasin-search";
     private ValueCallback<Uri[]> filePathCallback;
     private PermissionRequest pendingPermissionRequest;
     private String userscriptBody = "";
@@ -107,6 +111,16 @@ public class MainActivity extends Activity {
                 Gravity.TOP
         );
         contentFrame.addView(progressBar, barParams);
+
+        webBackButton = buildWebBackButton();
+        FrameLayout.LayoutParams backParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.START
+        );
+        int backMargin = Math.round(16 * getResources().getDisplayMetrics().density);
+        backParams.setMargins(backMargin, 0, 0, backMargin);
+        contentFrame.addView(webBackButton, backParams);
 
         rootLayout.addView(contentFrame, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -179,10 +193,17 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                super.onPageStarted(view, url, favicon);
+                updateWebBackButton();
+            }
+
+            @Override
             public void onPageCommitVisible(WebView view, String url) {
                 super.onPageCommitVisible(view, url);
                 injectSafeAreaVars(view);
                 maybeInjectUserscript(view, url);
+                updateWebBackButton();
             }
 
             @Override
@@ -190,6 +211,7 @@ public class MainActivity extends Activity {
                 super.onPageFinished(view, url);
                 progressBar.setVisibility(View.GONE);
                 injectSafeAreaVars(view);
+                updateWebBackButton();
                 if (url != null && url.startsWith(OFFLINE_URL)) {
                     view.evaluateJavascript(
                             "(function(){var b=document.querySelector('button');if(b){b.onclick=function(){location.href='" + APP_URL + "';};}})();",
@@ -370,6 +392,51 @@ public class MainActivity extends Activity {
         });
     }
 
+    // Floating, app-styled back control shown while the WebView is displaying
+    // an external fatwa/ifta page. The in-app screens use the HTML back arrow,
+    // so this only appears on third-party pages opened in the same WebView.
+    private View buildWebBackButton() {
+        final float density = getResources().getDisplayMetrics().density;
+        int size = Math.round(48 * density);
+
+        FrameLayout holder = new FrameLayout(this);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        bg.setColor(Color.parseColor("#F2FFFFFF"));
+        bg.setStroke(Math.max(1, Math.round(1.2f * density)), Color.parseColor("#B9CEC1"));
+        holder.setBackground(bg);
+        holder.setElevation(10 * density);
+        holder.setContentDescription("Go back");
+        holder.setClickable(true);
+        holder.setFocusable(true);
+
+        android.widget.TextView arrow = new android.widget.TextView(this);
+        arrow.setText("\u2190");
+        arrow.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 24f);
+        arrow.setTextColor(Color.parseColor("#047857"));
+        arrow.setGravity(Gravity.CENTER);
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        holder.addView(arrow, new FrameLayout.LayoutParams(size, size));
+
+        holder.setOnClickListener(v -> {
+            if (webView != null && webView.canGoBack()) {
+                webView.goBack();
+            }
+        });
+        holder.setVisibility(View.GONE);
+        return holder;
+    }
+
+    private void updateWebBackButton() {
+        if (webBackButton == null || webView == null) return;
+        String url = webView.getUrl();
+        boolean externalPage = url != null
+                && (url.startsWith("http://") || url.startsWith("https://"))
+                && !url.startsWith(APP_HOST_PREFIX);
+        boolean show = externalPage && webView.canGoBack();
+        webBackButton.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
     private void showCrashScreen(Throwable t) {
         try {
             String msg = android.util.Log.getStackTraceString(t);
@@ -534,9 +601,15 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
-        } else {
-            super.onBackPressed();
+            return;
         }
+        long now = System.currentTimeMillis();
+        if (now - lastBackPressAt <= BACK_EXIT_WINDOW_MS) {
+            super.onBackPressed();
+            return;
+        }
+        lastBackPressAt = now;
+        Toast.makeText(this, "Press back again to exit", Toast.LENGTH_SHORT).show();
     }
 
     @Override

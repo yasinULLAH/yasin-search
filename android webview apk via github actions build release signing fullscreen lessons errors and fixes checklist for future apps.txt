@@ -110,3 +110,25 @@ Updated: 2026-12-23
   - Never attempt to bypass or automate CAPTCHAs.
   - Enabling cookies lets a manual pass persist; alternatively offer an option
     to open search URLs in the device's default browser.
+
+6. BACK NAVIGATION (FULL-SCREEN SHELL)
+- Always give users a visible way back. Immersive mode hides the system
+  navigation bar, so a full-screen WebView without a back affordance feels
+  broken on external pages.
+- Web side: mirror every in-app screen change (tab switch, modal/sheet) into
+  window.history via pushState, and handle popstate to restore the previous
+  screen. Hardware back, browser back and swipe-back then close the current
+  screen first instead of leaving the app.
+- Show a Material-style back arrow in the app bar whenever history depth > 0
+  and make the app bar sticky while that arrow is visible.
+- WebView side: show a small floating native back button while an external
+  page is displayed (webView.canGoBack() and the URL is not your app URL),
+  since third-party pages cannot host your in-app app bar.
+- At the app root never exit on the first back press: show
+  'Press back again to exit' and finish only on a second press within ~2s.
+- Close dialogs through history.back() so the back stack never keeps a dead
+  overlay entry; but when closing a dialog in order to open an external page,
+  use replaceState instead of back() so the pending navigation is not
+  cancelled.
+- Keep the HTML safety net: an in-page back arrow is the only back control in
+  a full-screen PWA (installed app) where browser chrome is not shown.
