@@ -16,6 +16,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Message;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -35,7 +36,10 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.BufferedReader;
@@ -58,7 +62,10 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ProgressBar progressBar;
     private FrameLayout rootLayout;
-    private View webBackButton;
+    private LinearLayout webToolbar;
+    private TextView webToolbarTitle;
+    private boolean webToolbarVisible = false;
+    private int webToolbarHeightPx = 0;
     private long lastBackPressAt = 0;
     private static final long BACK_EXIT_WINDOW_MS = 2000;
     private static final String APP_HOST_PREFIX = "https://yasinullah.github.io/yasin-search";
@@ -112,15 +119,12 @@ public class MainActivity extends Activity {
         );
         contentFrame.addView(progressBar, barParams);
 
-        webBackButton = buildWebBackButton();
-        FrameLayout.LayoutParams backParams = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM | Gravity.START
-        );
-        int backMargin = Math.round(16 * getResources().getDisplayMetrics().density);
-        backParams.setMargins(backMargin, 0, 0, backMargin);
-        contentFrame.addView(webBackButton, backParams);
+        View toolbarView = buildWebToolbar();
+        contentFrame.addView(toolbarView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                webToolbarHeightPx,
+                Gravity.TOP
+        ));
 
         rootLayout.addView(contentFrame, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -195,7 +199,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
-                updateWebBackButton();
+                updateWebChrome();
             }
 
             @Override
@@ -203,7 +207,7 @@ public class MainActivity extends Activity {
                 super.onPageCommitVisible(view, url);
                 injectSafeAreaVars(view);
                 maybeInjectUserscript(view, url);
-                updateWebBackButton();
+                updateWebChrome();
             }
 
             @Override
@@ -211,7 +215,7 @@ public class MainActivity extends Activity {
                 super.onPageFinished(view, url);
                 progressBar.setVisibility(View.GONE);
                 injectSafeAreaVars(view);
-                updateWebBackButton();
+                updateWebChrome();
                 if (url != null && url.startsWith(OFFLINE_URL)) {
                     view.evaluateJavascript(
                             "(function(){var b=document.querySelector('button');if(b){b.onclick=function(){location.href='" + APP_URL + "';};}})();",
@@ -235,6 +239,12 @@ public class MainActivity extends Activity {
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onReceivedTitle(WebView view, String title) {
+                super.onReceivedTitle(view, title);
+                if (isExternalUrl(view.getUrl())) updateWebToolbarTitle(title);
+            }
+
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
                 if (newProgress < 100) {
@@ -392,49 +402,115 @@ public class MainActivity extends Activity {
         });
     }
 
-    // Floating, app-styled back control shown while the WebView is displaying
-    // an external fatwa/ifta page. The in-app screens use the HTML back arrow,
-    // so this only appears on third-party pages opened in the same WebView.
-    private View buildWebBackButton() {
+    // Native contextual app bar shown only while the WebView displays an
+    // external fatwa/ifta page. It sits above the page (the WebView is laid
+    // out below it) so it never covers site content, and gives users a clear
+    // Material back arrow plus the page title. In-app screens keep the
+    // full-bleed layout and use the HTML back arrow instead.
+    private View buildWebToolbar() {
         final float density = getResources().getDisplayMetrics().density;
-        int size = Math.round(48 * density);
+        final int padH = Math.round(6 * density);
+        final int statusTop = getStatusBarHeightPx();
+        webToolbarHeightPx = statusTop + Math.round(56 * density);
 
-        FrameLayout holder = new FrameLayout(this);
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-        bg.setColor(Color.parseColor("#F2FFFFFF"));
-        bg.setStroke(Math.max(1, Math.round(1.2f * density)), Color.parseColor("#B9CEC1"));
-        holder.setBackground(bg);
-        holder.setElevation(10 * density);
-        holder.setContentDescription("Go back");
-        holder.setClickable(true);
-        holder.setFocusable(true);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackgroundColor(Color.WHITE);
+        bar.setPadding(padH, statusTop, padH, 0);
+        bar.setElevation(6 * density);
 
-        android.widget.TextView arrow = new android.widget.TextView(this);
-        arrow.setText("\u2190");
-        arrow.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 24f);
-        arrow.setTextColor(Color.parseColor("#047857"));
-        arrow.setGravity(Gravity.CENTER);
-        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        holder.addView(arrow, new FrameLayout.LayoutParams(size, size));
-
-        holder.setOnClickListener(v -> {
-            if (webView != null && webView.canGoBack()) {
+        ImageButton back = new ImageButton(this);
+        back.setImageResource(R.drawable.ic_back);
+        back.setScaleType(android.widget.ImageView.ScaleType.CENTER);
+        back.setPadding(0, 0, 0, 0);
+        back.setContentDescription("Back");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            back.setBackground(new android.graphics.drawable.RippleDrawable(
+                    android.content.res.ColorStateList.valueOf(Color.parseColor("#1F047857")),
+                    null, null));
+        }
+        back.setOnClickListener(v -> {
+            if (webView == null) return;
+            if (webView.canGoBack()) {
                 webView.goBack();
+            } else {
+                webView.loadUrl(APP_URL);
             }
         });
-        holder.setVisibility(View.GONE);
-        return holder;
+        int touchSize = Math.round(44 * density);
+        bar.addView(back, new LinearLayout.LayoutParams(touchSize, touchSize));
+
+        webToolbarTitle = new TextView(this);
+        webToolbarTitle.setTextColor(Color.parseColor("#0D1B14"));
+        webToolbarTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f);
+        webToolbarTitle.setSingleLine(true);
+        webToolbarTitle.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        titleParams.setMarginStart(Math.round(4 * density));
+        titleParams.setMarginEnd(Math.round(8 * density));
+        bar.addView(webToolbarTitle, titleParams);
+
+        bar.setVisibility(View.GONE);
+        webToolbar = bar;
+        return bar;
     }
 
-    private void updateWebBackButton() {
-        if (webBackButton == null || webView == null) return;
-        String url = webView.getUrl();
-        boolean externalPage = url != null
+    private int getStatusBarHeightPx() {
+        int resId = getResources().getIdentifier("status_bar_height", "dimen", "android");
+        if (resId > 0) {
+            return getResources().getDimensionPixelSize(resId);
+        }
+        return Math.round(24 * getResources().getDisplayMetrics().density);
+    }
+
+    private boolean isExternalUrl(String url) {
+        return url != null
                 && (url.startsWith("http://") || url.startsWith("https://"))
                 && !url.startsWith(APP_HOST_PREFIX);
-        boolean show = externalPage && webView.canGoBack();
-        webBackButton.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
+    private void setWebToolbarVisible(boolean show) {
+        if (webToolbar == null || webView == null) return;
+        if (webToolbarVisible == show) return;
+        webToolbarVisible = show;
+        webToolbar.setVisibility(show ? View.VISIBLE : View.GONE);
+        int top = show ? webToolbarHeightPx : 0;
+        ViewGroup.LayoutParams webParams = webView.getLayoutParams();
+        if (webParams instanceof FrameLayout.LayoutParams) {
+            ((FrameLayout.LayoutParams) webParams).topMargin = top;
+            webView.setLayoutParams(webParams);
+        }
+        if (progressBar != null) {
+            ViewGroup.LayoutParams barParams = progressBar.getLayoutParams();
+            if (barParams instanceof FrameLayout.LayoutParams) {
+                ((FrameLayout.LayoutParams) barParams).topMargin = top;
+                progressBar.setLayoutParams(barParams);
+            }
+        }
+    }
+
+    private void updateWebChrome() {
+        if (webView == null || webToolbar == null) return;
+        boolean externalPage = isExternalUrl(webView.getUrl());
+        setWebToolbarVisible(externalPage);
+        if (externalPage) updateWebToolbarTitle(null);
+    }
+
+    private void updateWebToolbarTitle(String title) {
+        if (webToolbarTitle == null) return;
+        String text = title != null ? title.trim() : "";
+        if (text.isEmpty()) {
+            String host = null;
+            try {
+                String current = webView != null ? webView.getUrl() : null;
+                host = current != null ? Uri.parse(current).getHost() : null;
+            } catch (Exception ignored) {
+            }
+            text = host != null && !host.isEmpty() ? host : "Browsing";
+        }
+        webToolbarTitle.setText(text);
     }
 
     private void showCrashScreen(Throwable t) {

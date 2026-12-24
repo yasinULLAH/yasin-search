@@ -121,9 +121,14 @@ Updated: 2026-12-23
   screen first instead of leaving the app.
 - Show a Material-style back arrow in the app bar whenever history depth > 0
   and make the app bar sticky while that arrow is visible.
-- WebView side: show a small floating native back button while an external
-  page is displayed (webView.canGoBack() and the URL is not your app URL),
-  since third-party pages cannot host your in-app app bar.
+- WebView side: show a native contextual top bar (back arrow + page title)
+  while an external page is displayed, and lay the WebView out BELOW it so it
+  never covers site content. Do not use floating overlay buttons: they hide
+  page UI, feel broken because they cannot be dragged, and users dislike them.
+  Only show the bar for external URLs (not your app prefix); in-app screens
+  keep their own HTML app bar and full-bleed layout.
+- Draw the back icon from a vector drawable (res/drawable ic_back.xml). Unicode
+  arrows such as '←' render as odd glyphs on some device fonts.
 - At the app root never exit on the first back press: show
   'Press back again to exit' and finish only on a second press within ~2s.
 - Close dialogs through history.back() so the back stack never keeps a dead
