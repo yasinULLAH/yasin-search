@@ -11,10 +11,15 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Message;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -63,6 +68,8 @@ public class MainActivity extends Activity {
     private ProgressBar progressBar;
     private FrameLayout rootLayout;
     private LinearLayout webToolbar;
+    private int coldStartRetries = 0;
+    private final Handler uiHandler = new Handler(Looper.getMainLooper());
     private TextView webToolbarTitle;
     private boolean webToolbarVisible = false;
     private int webToolbarHeightPx = 0;
@@ -223,6 +230,15 @@ public class MainActivity extends Activity {
                     );
                     return;
                 }
+                if (url != null && url.startsWith(APP_URL)) {
+                    coldStartRetries = 0;
+                    if (isNetworkAvailable()) {
+                        try {
+                            view.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                }
                 maybeInjectUserscript(view, url);
             }
 
@@ -232,6 +248,21 @@ public class MainActivity extends Activity {
                 if (request.isForMainFrame()) {
                     String failing = request.getUrl() != null ? request.getUrl().toString() : "";
                     if (failing.startsWith(APP_URL)) {
+                        int code = error != null ? error.getErrorCode() : -1;
+                        if (coldStartRetries < 2 && isRecoverableNetworkError(code)) {
+                            coldStartRetries++;
+                            try {
+                                view.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                            } catch (Throwable ignored) {
+                            }
+                            long delay = coldStartRetries == 1 ? 350L : 900L;
+                            uiHandler.postDelayed(() -> {
+                                if (webView != null) {
+                                    webView.loadUrl(APP_URL);
+                                }
+                            }, delay);
+                            return;
+                        }
                         view.loadUrl(OFFLINE_URL);
                     }
                 }
@@ -343,6 +374,7 @@ public class MainActivity extends Activity {
             }
         });
 
+        applyCacheModeForNetwork();
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
@@ -651,12 +683,49 @@ public class MainActivity extends Activity {
         }
     }
 
+    private boolean isNetworkAvailable() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return false;
+            Network network = cm.getActiveNetwork();
+            if (network == null) return false;
+            NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+            return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
+    private void applyCacheModeForNetwork() {
+        try {
+            if (webView == null) return;
+            webView.getSettings().setCacheMode(isNetworkAvailable()
+                    ? WebSettings.LOAD_DEFAULT
+                    : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private boolean isRecoverableNetworkError(int code) {
+        return code == WebViewClient.ERROR_HOST_LOOKUP
+                || code == WebViewClient.ERROR_CONNECT
+                || code == WebViewClient.ERROR_IO
+                || code == WebViewClient.ERROR_TIMEOUT;
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        applyCacheModeForNetwork();
         if (rootLayout != null) {
             rootLayout.post(this::hideSystemBars);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        uiHandler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 
     @Override
